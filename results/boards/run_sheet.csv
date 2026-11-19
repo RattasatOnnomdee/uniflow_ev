@@ -1,0 +1,272 @@
+﻿day,bus,order,line,label,leave_depot,depart,stops,back_by,at
+จันทร์,1,1,L1,Dorm → LC4_Opp,08:05,08:10,Dorm 08:10 · LC4_Opp 08:13,08:17,Dorm
+จันทร์,1,2,L3,Dorm_C5 → Dorm_C2 → SC1_Opp,,08:18,Dorm_C5 08:18 · Dorm_C2 08:18 · SC1_Opp 08:21,08:24,Dorm_C5
+จันทร์,1,3,L6,Dorm_C1 → Dorm_C5 → Dorm_C2 → LC3_Opp,,08:45,Dorm_C1 08:45 · Dorm_C5 08:46 · Dorm_C2 08:46 · LC3_Opp 08:49,08:53,Dorm_C1
+จันทร์,1,4,L8,Green → SC2,,08:58,Green 08:58 · SC2 08:59,09:01,Green
+จันทร์,1,5,L8,Green → SC2,,09:02,Green 09:02 · SC2 09:03,09:05,Green
+จันทร์,1,6,L9,Dorm → Lecture → LC4_Opp,,09:12,Dorm 09:12 · Lecture 09:14 · LC4_Opp 09:15,09:20,Dorm
+จันทร์,1,7,L11,Dorm → LC3 → LC4_Opp,,12:54,Dorm 12:54 · LC3 12:57 · LC4_Opp 12:57,13:01,Dorm
+จันทร์,2,1,L2,สายเดิม 3,08:09,08:12,Rest3 08:12 · Dome 08:12 · Gate1 08:13 · Gym45 08:14 · LawOpp 08:14 · Station11 08:15 · Library_Opp 08:16 · Green 08:16 · DomeAdmin_Opp 08:17 · PublicBusStop 08:17 · Station13 08:18 · Station18_Opp 08:18 · Dorm_C1 08:19 · Tiwson 08:19 · Dorm 08:20 · Top 08:21 · Station17 08:21 · Station18 08:22 · Station19 08:22 · NSTDA 08:23 · DomeAdmin 08:23 · Green_LC1 08:23 · Library 08:24 · Social 08:25 · Station6 08:25 · JCTheater 08:26 · Gate1_Opp 08:26 · Dome_Opp 08:27,08:30,Rest3
+จันทร์,2,2,L7,Dorm_C9 → LC3_Opp → Library_LC1,,08:49,Dorm_C9 08:49 · LC3_Opp 08:52 · Library_LC1 08:53,08:55,Dorm_C9
+จันทร์,2,3,L7,Dorm_C9 → LC3_Opp → Library_LC1,,08:57,Dorm_C9 08:57 · LC3_Opp 09:00 · Library_LC1 09:01,09:03,Dorm_C9
+จันทร์,2,4,L7,Dorm_C9 → LC3_Opp → Library_LC1,,09:05,Dorm_C9 09:05 · LC3_Opp 09:08 · Library_LC1 09:09,09:11,Dorm_C9
+จันทร์,2,5,L5,Dorm_C2 → Dorm_C9 → SC2_SC3,,09:13,Dorm_C2 09:13 · Dorm_C9 09:14 · SC2_SC3 09:16,09:19,Dorm_C2
+จันทร์,3,1,L2,สายเดิม 3,08:11,08:14,Rest3 08:14 · Dome 08:14 · Gate1 08:15 · Gym45 08:16 · LawOpp 08:16 · Station11 08:17 · Library_Opp 08:18 · Green 08:18 · DomeAdmin_Opp 08:19 · PublicBusStop 08:19 · Station13 08:20 · Station18_Opp 08:20 · Dorm_C1 08:21 · Tiwson 08:21 · Dorm 08:22 · Top 08:23 · Station17 08:23 · Station18 08:24 · Station19 08:24 · NSTDA 08:25 · DomeAdmin 08:25 · Green_LC1 08:25 · Library 08:26 · Social 08:27 · Station6 08:27 · JCTheater 08:28 · Gate1_Opp 08:28 · Dome_Opp 08:29,08:31,Rest3
+จันทร์,3,2,L5,Dorm_C2 → Dorm_C9 → SC2_SC3,,08:40,Dorm_C2 08:40 · Dorm_C9 08:41 · SC2_SC3 08:43,08:46,Dorm_C2
+จันทร์,3,3,L5,Dorm_C2 → Dorm_C9 → SC2_SC3,,08:48,Dorm_C2 08:48 · Dorm_C9 08:49 · SC2_SC3 08:51,08:54,Dorm_C2
+จันทร์,3,4,L9,Dorm → Lecture → LC4_Opp,,09:16,Dorm 09:16 · Lecture 09:18 · LC4_Opp 09:19,09:24,Dorm
+จันทร์,4,1,L4,Green → LC4,08:24,08:27,Green 08:27 · LC4 08:28,08:31,Green
+จันทร์,4,2,L4,Green → LC4,,08:31,Green 08:31 · LC4 08:32,08:35,Green
+จันทร์,4,3,L6,Dorm_C1 → Dorm_C5 → Dorm_C2 → LC3_Opp,,08:47,Dorm_C1 08:47 · Dorm_C5 08:48 · Dorm_C2 08:48 · LC3_Opp 08:51,08:55,Dorm_C1
+จันทร์,4,4,L8,Green → SC2,,09:00,Green 09:00 · SC2 09:01,09:03,Green
+จันทร์,4,5,L9,Dorm → Lecture → LC4_Opp,,09:14,Dorm 09:14 · Lecture 09:16 · LC4_Opp 09:17,09:22,Dorm
+จันทร์,4,6,L10,Green → LC3,,12:48,Green 12:48 · LC3 12:49,12:52,Green
+จันทร์,5,1,L4,Green → LC4,08:26,08:29,Green 08:29 · LC4 08:30,08:33,Green
+จันทร์,5,2,L6,Dorm_C1 → Dorm_C5 → Dorm_C2 → LC3_Opp,,08:43,Dorm_C1 08:43 · Dorm_C5 08:44 · Dorm_C2 08:44 · LC3_Opp 08:47,08:51,Dorm_C1
+จันทร์,5,3,L7,Dorm_C9 → LC3_Opp → Library_LC1,,08:53,Dorm_C9 08:53 · LC3_Opp 08:56 · Library_LC1 08:57,08:59,Dorm_C9
+จันทร์,5,4,L7,Dorm_C9 → LC3_Opp → Library_LC1,,09:01,Dorm_C9 09:01 · LC3_Opp 09:04 · Library_LC1 09:05,09:07,Dorm_C9
+จันทร์,5,5,L5,Dorm_C2 → Dorm_C9 → SC2_SC3,,09:15,Dorm_C2 09:15 · Dorm_C9 09:16 · SC2_SC3 09:18,09:22,Dorm_C2
+จันทร์,5,6,L12,Dorm_C9 → LC3_Opp,,13:06,Dorm_C9 13:06 · LC3_Opp 13:09,13:12,Dorm_C9
+อังคาร,1,1,L1,Green → LC4 → LC3_Opp,07:00,07:03,Green 07:03 · LC4 07:04 · LC3_Opp 07:05,07:06,Green
+อังคาร,1,2,L1,Green → LC4 → LC3_Opp,,07:07,Green 07:07 · LC4 07:08 · LC3_Opp 07:09,07:10,Green
+อังคาร,1,3,L8,Green → LC3,,08:05,Green 08:05 · LC3 08:06,08:08,Green
+อังคาร,1,4,L8,Green → LC3,,08:25,Green 08:25 · LC3 08:26,08:28,Green
+อังคาร,1,5,L12,Green → SC1_Opp,,08:38,Green 08:38 · SC1_Opp 08:39,08:41,Green
+อังคาร,1,6,L12,Green → SC1_Opp,,08:41,Green 08:41 · SC1_Opp 08:42,08:45,Green
+อังคาร,1,7,L15,Green → LC4,,08:49,Green 08:49 · LC4 08:50,08:53,Green
+อังคาร,1,8,L15,Green → LC4,,08:57,Green 08:57 · LC4 08:58,09:01,Green
+อังคาร,1,9,L17,สายเดิม 1B,,09:05,Convention 09:05 · TUPress 09:06 · VanStop 09:06 · Terminal 09:07 · Station8 09:07 · Gym45 09:08 · LawOpp 09:08 · Station11 09:09 · Stadium 09:09 · DLUXX 09:10 · Dorm_C9_Opp 09:11 · Dorm_C5 09:11 · Dorm_C2 09:12 · Tiwson 09:12 · Dorm 09:13 · Top 09:14 · Station17 09:14 · Station18 09:15 · Station19 09:15 · NSTDA 09:16 · DomeAdmin 09:16 · Green_LC1 09:17 · Library 09:17 · Registrar 09:18 · TUMuseum 09:18 · SC1_Opp 09:19 · Engineering_Side 09:19 · Theater_Opp 09:20 · Engineering 09:20 · Terminal_Opp 09:20 · VanStop_Opp 09:21 · Arch 09:21 · Gate2 09:22,09:24,Convention
+อังคาร,2,1,L1,Green → LC4 → LC3_Opp,07:00,07:03,Green 07:03 · LC4 07:04 · LC3_Opp 07:05,07:06,Green
+อังคาร,2,2,L1,Green → LC4 → LC3_Opp,,07:15,Green 07:15 · LC4 07:16 · LC3_Opp 07:17,07:19,Green
+อังคาร,2,3,L5,Dorm_C1 → Dorm_C5 → Dorm_C2 → LC4,,07:36,Dorm_C1 07:36 · Dorm_C5 07:37 · Dorm_C2 07:37 · LC4 07:40,07:43,Dorm_C1
+อังคาร,2,4,L10,Dorm_C1 → Dorm_C2 → LC4,,08:31,Dorm_C1 08:31 · Dorm_C2 08:32 · LC4 08:35,08:38,Dorm_C1
+อังคาร,2,5,L13,Dorm → Lecture → LC4_Opp,,08:40,Dorm 08:40 · Lecture 08:42 · LC4_Opp 08:43,08:47,Dorm
+อังคาร,2,6,L13,Dorm → Lecture → LC4_Opp,,08:49,Dorm 08:49 · Lecture 08:51 · LC4_Opp 08:52,08:56,Dorm
+อังคาร,2,7,L13,Dorm → Lecture → LC4_Opp,,08:58,Dorm 08:58 · Lecture 09:00 · LC4_Opp 09:01,09:05,Dorm
+อังคาร,2,8,L13,Dorm → Lecture → LC4_Opp,,09:07,Dorm 09:07 · Lecture 09:09 · LC4_Opp 09:10,09:14,Dorm
+อังคาร,2,9,L13,Dorm → Lecture → LC4_Opp,,09:16,Dorm 09:16 · Lecture 09:18 · LC4_Opp 09:19,09:23,Dorm
+อังคาร,2,10,L4,Dorm → LC3,,10:14,Dorm 10:14 · LC3 10:17,10:21,Dorm
+อังคาร,2,11,L19,Dorm_C5 → Dorm_C2 → LC3,,10:25,Dorm_C5 10:25 · Dorm_C2 10:25 · LC3 10:28,10:32,Dorm_C5
+อังคาร,2,12,L20,Dorm_C2 → Dorm_C9 → LC3_Opp,,10:43,Dorm_C2 10:43 · Dorm_C9 10:44 · LC3_Opp 10:46,10:50,Dorm_C2
+อังคาร,2,13,L19,Dorm_C5 → Dorm_C2 → LC3,,12:44,Dorm_C5 12:44 · Dorm_C2 12:44 · LC3 12:47,12:51,Dorm_C5
+อังคาร,2,14,L19,Dorm_C5 → Dorm_C2 → LC3,,13:05,Dorm_C5 13:05 · Dorm_C2 13:05 · LC3 13:08,13:12,Dorm_C5
+อังคาร,3,1,L2,Dorm_C5 → Dorm_C2 → LC4 → LC3_Opp,07:24,07:28,Dorm_C5 07:28 · Dorm_C2 07:28 · LC4 07:31 · LC3_Opp 07:32,07:35,Dorm_C5
+อังคาร,3,2,L4,Dorm → LC3,,07:37,Dorm 07:37 · LC3 07:40,07:44,Dorm
+อังคาร,3,3,L6,Dorm_C2 → Dorm_C9 → LC4,,07:45,Dorm_C2 07:45 · Dorm_C9 07:46 · LC4 07:48,07:52,Dorm_C2
+อังคาร,3,4,L11,Dorm_C9 → LC3_Opp,,08:35,Dorm_C9 08:35 · LC3_Opp 08:38,08:41,Dorm_C9
+อังคาร,3,5,L14,Dorm_C9 → LC4,,08:49,Dorm_C9 08:49 · LC4 08:51,08:55,Dorm_C9
+อังคาร,3,6,L16,Dorm_C2 → Dorm_C9 → SC1,,08:59,Dorm_C2 08:59 · Dorm_C9 09:00 · SC1 09:02,09:06,Dorm_C2
+อังคาร,3,7,L18,Dorm_C1 → Library_LC1,,09:15,Dorm_C1 09:15 · Library_LC1 09:17,09:20,Dorm_C1
+อังคาร,3,8,L8,Green → LC3,,10:01,Green 10:01 · LC3 10:02,10:04,Green
+อังคาร,3,9,L8,Green → LC3,,10:11,Green 10:11 · LC3 10:12,10:14,Green
+อังคาร,4,1,L3,สายเดิม 1A,07:28,07:28,Convention 07:28 · TUPress 07:29 · VanStop 07:29 · Terminal 07:30 · Station8 07:30 · SC1 07:31 · PueyMonument 07:32 · Library_Opp 07:32 · Green 07:33 · DomeAdmin_Opp 07:33 · PublicBusStop 07:34 · Station13 07:34 · Station18_Opp 07:35 · Dorm_C1 07:35 · Tiwson 07:36 · Dorm 07:37 · Top 07:37 · Dorm_C2_Opp 07:38 · Dorm_C5_Opp 07:38 · Dorm_C9 07:38 · StaffDorm_Opp 07:39 · Stadium_Opp 07:40 · Social 07:40 · Station6 07:41 · JCTheater 07:42 · Engineering 07:42 · Terminal_Opp 07:43 · VanStop_Opp 07:43 · Arch 07:43 · Gate2 07:44,07:46,Convention
+อังคาร,4,2,L17,สายเดิม 1B,,09:01,Convention 09:01 · TUPress 09:02 · VanStop 09:02 · Terminal 09:03 · Station8 09:03 · Gym45 09:04 · LawOpp 09:04 · Station11 09:05 · Stadium 09:05 · DLUXX 09:06 · Dorm_C9_Opp 09:07 · Dorm_C5 09:07 · Dorm_C2 09:08 · Tiwson 09:08 · Dorm 09:09 · Top 09:10 · Station17 09:10 · Station18 09:11 · Station19 09:11 · NSTDA 09:12 · DomeAdmin 09:12 · Green_LC1 09:13 · Library 09:13 · Registrar 09:14 · TUMuseum 09:14 · SC1_Opp 09:15 · Engineering_Side 09:15 · Theater_Opp 09:16 · Engineering 09:16 · Terminal_Opp 09:16 · VanStop_Opp 09:17 · Arch 09:17 · Gate2 09:18,09:20,Convention
+อังคาร,5,1,L4,Dorm → LC3,07:28,07:33,Dorm 07:33 · LC3 07:36,07:40,Dorm
+อังคาร,5,2,L7,Dorm_C5 → Dorm_C2 → Dorm_C1 → SC1,,07:47,Dorm_C5 07:47 · Dorm_C2 07:47 · Dorm_C1 07:48 · SC1 07:51,07:54,Dorm_C5
+อังคาร,5,3,L9,Dorm_C5 → LC4_Opp,,08:19,Dorm_C5 08:19 · LC4_Opp 08:22,08:26,Dorm_C5
+อังคาร,5,4,L10,Dorm_C1 → Dorm_C2 → LC4,,08:36,Dorm_C1 08:36 · Dorm_C2 08:37 · LC4 08:40,08:43,Dorm_C1
+อังคาร,5,5,L16,Dorm_C2 → Dorm_C9 → SC1,,09:01,Dorm_C2 09:01 · Dorm_C9 09:02 · SC1 09:04,09:07,Dorm_C2
+อังคาร,5,6,L2,Dorm_C5 → Dorm_C2 → LC4 → LC3_Opp,,09:18,Dorm_C5 09:18 · Dorm_C2 09:18 · LC4 09:21 · LC3_Opp 09:22,09:25,Dorm_C5
+อังคาร,5,7,L11,Dorm_C9 → LC3_Opp,,10:21,Dorm_C9 10:21 · LC3_Opp 10:24,10:27,Dorm_C9
+อังคาร,5,8,L11,Dorm_C9 → LC3_Opp,,10:27,Dorm_C9 10:27 · LC3_Opp 10:30,10:33,Dorm_C9
+อังคาร,5,9,L11,Dorm_C9 → LC3_Opp,,10:33,Dorm_C9 10:33 · LC3_Opp 10:36,10:39,Dorm_C9
+อังคาร,5,10,L11,Dorm_C9 → LC3_Opp,,10:39,Dorm_C9 10:39 · LC3_Opp 10:42,10:45,Dorm_C9
+อังคาร,6,1,L3,สายเดิม 1A,07:35,07:35,Convention 07:35 · TUPress 07:36 · VanStop 07:36 · Terminal 07:37 · Station8 07:37 · SC1 07:38 · PueyMonument 07:39 · Library_Opp 07:39 · Green 07:40 · DomeAdmin_Opp 07:40 · PublicBusStop 07:41 · Station13 07:41 · Station18_Opp 07:42 · Dorm_C1 07:42 · Tiwson 07:43 · Dorm 07:44 · Top 07:44 · Dorm_C2_Opp 07:45 · Dorm_C5_Opp 07:45 · Dorm_C9 07:45 · StaffDorm_Opp 07:46 · Stadium_Opp 07:47 · Social 07:47 · Station6 07:48 · JCTheater 07:49 · Engineering 07:49 · Terminal_Opp 07:50 · VanStop_Opp 07:50 · Arch 07:50 · Gate2 07:51,07:53,Convention
+อังคาร,6,2,L8,Green → LC3,,08:15,Green 08:15 · LC3 08:16,08:18,Green
+อังคาร,6,3,L8,Green → LC3,,08:37,Green 08:37 · LC3 08:38,08:40,Green
+อังคาร,6,4,L12,Green → SC1_Opp,,08:40,Green 08:40 · SC1_Opp 08:41,08:44,Green
+อังคาร,6,5,L12,Green → SC1_Opp,,08:44,Green 08:44 · SC1_Opp 08:45,08:48,Green
+อังคาร,6,6,L15,Green → LC4,,08:53,Green 08:53 · LC4 08:54,08:57,Green
+อังคาร,6,7,L17,สายเดิม 1B,,09:03,Convention 09:03 · TUPress 09:04 · VanStop 09:04 · Terminal 09:05 · Station8 09:05 · Gym45 09:06 · LawOpp 09:06 · Station11 09:07 · Stadium 09:07 · DLUXX 09:08 · Dorm_C9_Opp 09:09 · Dorm_C5 09:09 · Dorm_C2 09:10 · Tiwson 09:10 · Dorm 09:11 · Top 09:12 · Station17 09:12 · Station18 09:13 · Station19 09:13 · NSTDA 09:14 · DomeAdmin 09:14 · Green_LC1 09:15 · Library 09:15 · Registrar 09:16 · TUMuseum 09:16 · SC1_Opp 09:17 · Engineering_Side 09:17 · Theater_Opp 09:18 · Engineering 09:18 · Terminal_Opp 09:18 · VanStop_Opp 09:19 · Arch 09:19 · Gate2 09:20,09:22,Convention
+พุธ,1,1,L1,Green → LC3,07:04,07:07,Green 07:07 · LC3 07:08,07:10,Green
+พุธ,1,2,L1,Green → LC3,,07:16,Green 07:16 · LC3 07:17,07:19,Green
+พุธ,1,3,L1,Green → LC3,,07:25,Green 07:25 · LC3 07:26,07:28,Green
+พุธ,1,4,L1,Green → LC3,,07:29,Green 07:29 · LC3 07:30,07:32,Green
+พุธ,1,5,L11,Green → LC4 → Library_LC1,,08:31,Green 08:31 · LC4 08:32 · Library_LC1 08:34,08:34,Green
+พุธ,1,6,L11,Green → LC4 → Library_LC1,,08:34,Green 08:34 · LC4 08:35 · Library_LC1 08:37,08:37,Green
+พุธ,1,7,L11,Green → LC4 → Library_LC1,,08:37,Green 08:37 · LC4 08:38 · Library_LC1 08:40,08:41,Green
+พุธ,1,8,L4,Green → LC4,,08:41,Green 08:41 · LC4 08:42,08:44,Green
+พุธ,1,9,L14,Green → SC1_Opp,,08:44,Green 08:44 · SC1_Opp 08:45,08:47,Green
+พุธ,1,10,L15,Dorm_C1 → LC3 → LC4 → Library_LC1,,08:50,Dorm_C1 08:50 · LC3 08:52 · LC4 08:53 · Library_LC1 08:54,08:57,Dorm_C1
+พุธ,1,11,L18,Dorm_C9 → SC1 → Station11,,09:04,Dorm_C9 09:04 · SC1 09:06 · Station11 09:07,09:09,Dorm_C9
+พุธ,1,12,L18,Dorm_C9 → SC1 → Station11,,09:09,Dorm_C9 09:09 · SC1 09:11 · Station11 09:12,09:14,Dorm_C9
+พุธ,1,13,L18,Dorm_C9 → SC1 → Station11,,09:14,Dorm_C9 09:14 · SC1 09:16 · Station11 09:17,09:20,Dorm_C9
+พุธ,2,1,L2,Dorm_C1 → Dorm_C5 → Dorm_C2 → LC3_Opp,07:03,07:08,Dorm_C1 07:08 · Dorm_C5 07:09 · Dorm_C2 07:09 · LC3_Opp 07:12,07:15,Dorm_C1
+พุธ,2,2,L4,Green → LC4,,07:18,Green 07:18 · LC4 07:19,07:21,Green
+พุธ,2,3,L1,Green → LC3,,07:26,Green 07:26 · LC3 07:27,07:29,Green
+พุธ,2,4,L7,Green → LC4 → LC3_Opp,,07:38,Green 07:38 · LC4 07:39 · LC3_Opp 07:40,07:42,Green
+พุธ,2,5,L8,Dorm_C9 → LC4,,07:48,Dorm_C9 07:48 · LC4 07:50,07:54,Dorm_C9
+พุธ,2,6,L8,Dorm_C9 → LC4,,07:57,Dorm_C9 07:57 · LC4 07:59,08:03,Dorm_C9
+พุธ,2,7,L8,Dorm_C9 → LC4,,08:06,Dorm_C9 08:06 · LC4 08:08,08:12,Dorm_C9
+พุธ,2,8,L8,Dorm_C9 → LC4,,08:15,Dorm_C9 08:15 · LC4 08:17,08:21,Dorm_C9
+พุธ,2,9,L8,Dorm_C9 → LC4,,08:24,Dorm_C9 08:24 · LC4 08:26,08:30,Dorm_C9
+พุธ,2,10,L8,Dorm_C9 → LC4,,08:33,Dorm_C9 08:33 · LC4 08:35,08:39,Dorm_C9
+พุธ,2,11,L11,Green → LC4 → Library_LC1,,08:40,Green 08:40 · LC4 08:41 · Library_LC1 08:43,08:44,Green
+พุธ,2,12,L15,Dorm_C1 → LC3 → LC4 → Library_LC1,,08:45,Dorm_C1 08:45 · LC3 08:47 · LC4 08:48 · Library_LC1 08:49,08:51,Dorm_C1
+พุธ,2,13,L5,Dorm → LC4_Opp,,09:12,Dorm 09:12 · LC4_Opp 09:15,09:19,Dorm
+พุธ,2,14,L5,Dorm → LC4_Opp,,09:20,Dorm 09:20 · LC4_Opp 09:23,09:27,Dorm
+พุธ,2,15,L4,Green → LC4,,10:36,Green 10:36 · LC4 10:37,10:39,Green
+พุธ,2,16,L1,Green → LC3,,12:54,Green 12:54 · LC3 12:55,12:57,Green
+พุธ,2,17,L1,Green → LC3,,12:59,Green 12:59 · LC3 13:00,13:02,Green
+พุธ,3,1,L3,สายเดิม 1A,07:10,07:10,Convention 07:10 · TUPress 07:11 · VanStop 07:11 · Terminal 07:12 · Station8 07:12 · SC1 07:13 · PueyMonument 07:14 · Library_Opp 07:14 · Green 07:15 · DomeAdmin_Opp 07:15 · PublicBusStop 07:16 · Station13 07:16 · Station18_Opp 07:17 · Dorm_C1 07:17 · Tiwson 07:18 · Dorm 07:19 · Top 07:19 · Dorm_C2_Opp 07:20 · Dorm_C5_Opp 07:20 · Dorm_C9 07:20 · StaffDorm_Opp 07:21 · Stadium_Opp 07:22 · Social 07:22 · Station6 07:23 · JCTheater 07:24 · Engineering 07:24 · Terminal_Opp 07:25 · VanStop_Opp 07:25 · Arch 07:25 · Gate2 07:26,07:28,Convention
+พุธ,3,2,L6,สายเดิม 1B,,07:34,Convention 07:34 · TUPress 07:35 · VanStop 07:35 · Terminal 07:36 · Station8 07:36 · Gym45 07:37 · LawOpp 07:37 · Station11 07:38 · Stadium 07:38 · DLUXX 07:39 · Dorm_C9_Opp 07:40 · Dorm_C5 07:40 · Dorm_C2 07:41 · Tiwson 07:41 · Dorm 07:42 · Top 07:43 · Station17 07:43 · Station18 07:44 · Station19 07:44 · NSTDA 07:45 · DomeAdmin 07:45 · Green_LC1 07:46 · Library 07:46 · Registrar 07:47 · TUMuseum 07:47 · SC1_Opp 07:48 · Engineering_Side 07:48 · Theater_Opp 07:49 · Engineering 07:49 · Terminal_Opp 07:49 · VanStop_Opp 07:50 · Arch 07:50 · Gate2 07:51,07:53,Convention
+พุธ,3,3,L4,Green → LC4,,08:32,Green 08:32 · LC4 08:33,08:35,Green
+พุธ,3,4,L4,Green → LC4,,08:35,Green 08:35 · LC4 08:36,08:38,Green
+พุธ,3,5,L4,Green → LC4,,08:38,Green 08:38 · LC4 08:39,08:42,Green
+พุธ,3,6,L17,Green → Station11 → SC1_Opp,,08:55,Green 08:55 · Station11 08:56 · SC1_Opp 08:57,08:59,Green
+พุธ,3,7,L17,Green → Station11 → SC1_Opp,,09:00,Green 09:00 · Station11 09:01 · SC1_Opp 09:02,09:04,Green
+พุธ,3,8,L17,Green → Station11 → SC1_Opp,,09:05,Green 09:05 · Station11 09:06 · SC1_Opp 09:07,09:09,Green
+พุธ,3,9,L5,Dorm → LC4_Opp,,09:16,Dorm 09:16 · LC4_Opp 09:19,09:23,Dorm
+พุธ,3,10,L5,Dorm → LC4_Opp,,10:21,Dorm 10:21 · LC4_Opp 10:24,10:28,Dorm
+พุธ,3,11,L4,Green → LC4,,10:48,Green 10:48 · LC4 10:49,10:52,Green
+พุธ,3,12,L1,Green → LC3,,12:52,Green 12:52 · LC3 12:53,12:55,Green
+พุธ,4,1,L2,Dorm_C1 → Dorm_C5 → Dorm_C2 → LC3_Opp,07:06,07:11,Dorm_C1 07:11 · Dorm_C5 07:12 · Dorm_C2 07:12 · LC3_Opp 07:15,07:18,Dorm_C1
+พุธ,4,2,L5,Dorm → LC4_Opp,,07:19,Dorm 07:19 · LC4_Opp 07:22,07:26,Dorm
+พุธ,4,3,L10,Dorm → SC1_Opp,,08:21,Dorm 08:21 · SC1_Opp 08:24,08:28,Dorm
+พุธ,4,4,L12,Dorm_C5 → SC1_Opp,,08:44,Dorm_C5 08:44 · SC1_Opp 08:46,08:49,Dorm_C5
+พุธ,4,5,L16,Dorm_C5 → Dorm_C2 → LC4 → LC3_Opp,,08:56,Dorm_C5 08:56 · Dorm_C2 08:56 · LC4 08:59 · LC3_Opp 09:00,09:03,Dorm_C5
+พุธ,4,6,L20,Dorm_C2 → Dorm_C9 → LC3_Opp,,09:10,Dorm_C2 09:10 · Dorm_C9 09:11 · LC3_Opp 09:13,09:17,Dorm_C2
+พุธ,4,7,L20,Dorm_C2 → Dorm_C9 → LC3_Opp,,09:18,Dorm_C2 09:18 · Dorm_C9 09:19 · LC3_Opp 09:21,09:25,Dorm_C2
+พุธ,4,8,L20,Dorm_C2 → Dorm_C9 → LC3_Opp,,13:07,Dorm_C2 13:07 · Dorm_C9 13:08 · LC3_Opp 13:10,13:14,Dorm_C2
+พุธ,5,1,L3,สายเดิม 1A,07:14,07:14,Convention 07:14 · TUPress 07:15 · VanStop 07:15 · Terminal 07:16 · Station8 07:16 · SC1 07:17 · PueyMonument 07:18 · Library_Opp 07:18 · Green 07:19 · DomeAdmin_Opp 07:19 · PublicBusStop 07:20 · Station13 07:20 · Station18_Opp 07:21 · Dorm_C1 07:21 · Tiwson 07:22 · Dorm 07:23 · Top 07:23 · Dorm_C2_Opp 07:24 · Dorm_C5_Opp 07:24 · Dorm_C9 07:24 · StaffDorm_Opp 07:25 · Stadium_Opp 07:26 · Social 07:26 · Station6 07:27 · JCTheater 07:28 · Engineering 07:28 · Terminal_Opp 07:29 · VanStop_Opp 07:29 · Arch 07:29 · Gate2 07:30,07:32,Convention
+พุธ,5,2,L6,สายเดิม 1B,,07:37,Convention 07:37 · TUPress 07:38 · VanStop 07:38 · Terminal 07:39 · Station8 07:39 · Gym45 07:40 · LawOpp 07:40 · Station11 07:41 · Stadium 07:41 · DLUXX 07:42 · Dorm_C9_Opp 07:43 · Dorm_C5 07:43 · Dorm_C2 07:44 · Tiwson 07:44 · Dorm 07:45 · Top 07:46 · Station17 07:46 · Station18 07:47 · Station19 07:47 · NSTDA 07:48 · DomeAdmin 07:48 · Green_LC1 07:49 · Library 07:49 · Registrar 07:50 · TUMuseum 07:50 · SC1_Opp 07:51 · Engineering_Side 07:51 · Theater_Opp 07:52 · Engineering 07:52 · Terminal_Opp 07:52 · VanStop_Opp 07:53 · Arch 07:53 · Gate2 07:54,07:56,Convention
+พุธ,5,3,L9,Dorm_C2 → LC4,,08:19,Dorm_C2 08:19 · LC4 08:22,08:25,Dorm_C2
+พุธ,5,4,L9,Dorm_C2 → LC4,,08:26,Dorm_C2 08:26 · LC4 08:29,08:33,Dorm_C2
+พุธ,5,5,L12,Dorm_C5 → SC1_Opp,,08:35,Dorm_C5 08:35 · SC1_Opp 08:37,08:40,Dorm_C5
+พุธ,5,6,L13,Dorm_C5 → Dorm_C2 → SC1_Opp → Social,,08:42,Dorm_C5 08:42 · Dorm_C2 08:42 · SC1_Opp 08:45 · Social 08:46,08:49,Dorm_C5
+พุธ,5,7,L16,Dorm_C5 → Dorm_C2 → LC4 → LC3_Opp,,08:53,Dorm_C5 08:53 · Dorm_C2 08:53 · LC4 08:56 · LC3_Opp 08:57,09:00,Dorm_C5
+พุธ,5,8,L19,Dorm_C2 → Dorm_C1 → SC1 → Social,,09:06,Dorm_C2 09:06 · Dorm_C1 09:07 · SC1 09:10 · Social 09:11,09:13,Dorm_C2
+พุธ,5,9,L20,Dorm_C2 → Dorm_C9 → LC3_Opp,,09:14,Dorm_C2 09:14 · Dorm_C9 09:15 · LC3_Opp 09:17,09:22,Dorm_C2
+พฤหัสบดี,1,1,L1,สายเดิม 1B,07:07,07:07,Convention 07:07 · TUPress 07:08 · VanStop 07:08 · Terminal 07:09 · Station8 07:09 · Gym45 07:10 · LawOpp 07:10 · Station11 07:11 · Stadium 07:11 · DLUXX 07:12 · Dorm_C9_Opp 07:13 · Dorm_C5 07:13 · Dorm_C2 07:14 · Tiwson 07:14 · Dorm 07:15 · Top 07:16 · Station17 07:16 · Station18 07:17 · Station19 07:17 · NSTDA 07:18 · DomeAdmin 07:18 · Green_LC1 07:19 · Library 07:19 · Registrar 07:20 · TUMuseum 07:20 · SC1_Opp 07:21 · Engineering_Side 07:21 · Theater_Opp 07:22 · Engineering 07:22 · Terminal_Opp 07:22 · VanStop_Opp 07:23 · Arch 07:23 · Gate2 07:24,07:25,Convention
+พฤหัสบดี,1,2,L7,สายเดิม 3,,07:30,Rest3 07:30 · Dome 07:30 · Gate1 07:31 · Gym45 07:32 · LawOpp 07:32 · Station11 07:33 · Library_Opp 07:34 · Green 07:34 · DomeAdmin_Opp 07:35 · PublicBusStop 07:35 · Station13 07:36 · Station18_Opp 07:36 · Dorm_C1 07:37 · Tiwson 07:37 · Dorm 07:38 · Top 07:39 · Station17 07:39 · Station18 07:40 · Station19 07:40 · NSTDA 07:41 · DomeAdmin 07:41 · Green_LC1 07:41 · Library 07:42 · Social 07:43 · Station6 07:43 · JCTheater 07:44 · Gate1_Opp 07:44 · Dome_Opp 07:45,07:47,Rest3
+พฤหัสบดี,1,3,L7,สายเดิม 3,,08:17,Rest3 08:17 · Dome 08:17 · Gate1 08:18 · Gym45 08:19 · LawOpp 08:19 · Station11 08:20 · Library_Opp 08:21 · Green 08:21 · DomeAdmin_Opp 08:22 · PublicBusStop 08:22 · Station13 08:23 · Station18_Opp 08:23 · Dorm_C1 08:24 · Tiwson 08:24 · Dorm 08:25 · Top 08:26 · Station17 08:26 · Station18 08:27 · Station19 08:27 · NSTDA 08:28 · DomeAdmin 08:28 · Green_LC1 08:28 · Library 08:29 · Social 08:30 · Station6 08:30 · JCTheater 08:31 · Gate1_Opp 08:31 · Dome_Opp 08:32,08:34,Rest3
+พฤหัสบดี,1,4,L1,สายเดิม 1B,,08:39,Convention 08:39 · TUPress 08:40 · VanStop 08:40 · Terminal 08:41 · Station8 08:41 · Gym45 08:42 · LawOpp 08:42 · Station11 08:43 · Stadium 08:43 · DLUXX 08:44 · Dorm_C9_Opp 08:45 · Dorm_C5 08:45 · Dorm_C2 08:46 · Tiwson 08:46 · Dorm 08:47 · Top 08:48 · Station17 08:48 · Station18 08:49 · Station19 08:49 · NSTDA 08:50 · DomeAdmin 08:50 · Green_LC1 08:51 · Library 08:51 · Registrar 08:52 · TUMuseum 08:52 · SC1_Opp 08:53 · Engineering_Side 08:53 · Theater_Opp 08:54 · Engineering 08:54 · Terminal_Opp 08:54 · VanStop_Opp 08:55 · Arch 08:55 · Gate2 08:56,08:58,Convention
+พฤหัสบดี,1,5,L16,Green → Library_LC1,,09:02,Green 09:02 · Library_LC1 09:03,09:04,Green
+พฤหัสบดี,1,6,L4,Green → LC4,,09:05,Green 09:05 · LC4 09:06,09:09,Green
+พฤหัสบดี,1,7,L16,Green → Library_LC1,,09:10,Green 09:10 · Library_LC1 09:11,09:12,Green
+พฤหัสบดี,1,8,L25,Green → LC3,,10:27,Green 10:27 · LC3 10:28,10:30,Green
+พฤหัสบดี,1,9,L25,Green → LC3,,10:34,Green 10:34 · LC3 10:35,10:37,Green
+พฤหัสบดี,1,10,L4,Green → LC4,,10:45,Green 10:45 · LC4 10:46,10:49,Green
+พฤหัสบดี,1,11,L4,Green → LC4,,12:25,Green 12:25 · LC4 12:26,12:28,Green
+พฤหัสบดี,1,12,L4,Green → LC4,,12:45,Green 12:45 · LC4 12:46,12:48,Green
+พฤหัสบดี,1,13,L26,Green → Station11,,12:52,Green 12:52 · Station11 12:53,12:54,Green
+พฤหัสบดี,1,14,L4,Green → LC4,,13:00,Green 13:00 · LC4 13:01,13:03,Green
+พฤหัสบดี,1,15,L4,Green → LC4,,13:10,Green 13:10 · LC4 13:11,13:13,Green
+พฤหัสบดี,2,1,L2,Green → SC1_Opp,07:08,07:11,Green 07:11 · SC1_Opp 07:12,07:14,Green
+พฤหัสบดี,2,2,L4,Green → LC4,,07:19,Green 07:19 · LC4 07:20,07:23,Green
+พฤหัสบดี,2,3,L4,Green → LC4,,08:04,Green 08:04 · LC4 08:05,08:07,Green
+พฤหัสบดี,2,4,L4,Green → LC4,,08:13,Green 08:13 · LC4 08:14,08:16,Green
+พฤหัสบดี,2,5,L11,Green → SC2,,08:17,Green 08:17 · SC2 08:18,08:20,Green
+พฤหัสบดี,2,6,L11,Green → SC2,,08:21,Green 08:21 · SC2 08:22,08:24,Green
+พฤหัสบดี,2,7,L4,Green → LC4,,08:26,Green 08:26 · LC4 08:27,08:29,Green
+พฤหัสบดี,2,8,L4,Green → LC4,,08:34,Green 08:34 · LC4 08:35,08:37,Green
+พฤหัสบดี,2,9,L4,Green → LC4,,08:42,Green 08:42 · LC4 08:43,08:46,Green
+พฤหัสบดี,2,10,L16,Green → Library_LC1,,08:46,Green 08:46 · Library_LC1 08:47,08:48,Green
+พฤหัสบดี,2,11,L4,Green → LC4,,08:50,Green 08:50 · LC4 08:51,08:54,Green
+พฤหัสบดี,2,12,L16,Green → Library_LC1,,08:54,Green 08:54 · Library_LC1 08:55,08:56,Green
+พฤหัสบดี,2,13,L19,Dorm_C2 → Lecture,,08:59,Dorm_C2 08:59 · Lecture 09:01,09:04,Dorm_C2
+พฤหัสบดี,2,14,L20,Dorm_C9 → LC3_Opp,,09:13,Dorm_C9 09:13 · LC3_Opp 09:16,09:19,Dorm_C9
+พฤหัสบดี,2,15,L1,สายเดิม 1B,,09:43,Convention 09:43 · TUPress 09:44 · VanStop 09:44 · Terminal 09:45 · Station8 09:45 · Gym45 09:46 · LawOpp 09:46 · Station11 09:47 · Stadium 09:47 · DLUXX 09:48 · Dorm_C9_Opp 09:49 · Dorm_C5 09:49 · Dorm_C2 09:50 · Tiwson 09:50 · Dorm 09:51 · Top 09:52 · Station17 09:52 · Station18 09:53 · Station19 09:53 · NSTDA 09:54 · DomeAdmin 09:54 · Green_LC1 09:55 · Library 09:55 · Registrar 09:56 · TUMuseum 09:56 · SC1_Opp 09:57 · Engineering_Side 09:57 · Theater_Opp 09:58 · Engineering 09:58 · Terminal_Opp 09:58 · VanStop_Opp 09:59 · Arch 09:59 · Gate2 10:00,10:01,Convention
+พฤหัสบดี,3,1,L1,สายเดิม 1B,07:15,07:15,Convention 07:15 · TUPress 07:16 · VanStop 07:16 · Terminal 07:17 · Station8 07:17 · Gym45 07:18 · LawOpp 07:18 · Station11 07:19 · Stadium 07:19 · DLUXX 07:20 · Dorm_C9_Opp 07:21 · Dorm_C5 07:21 · Dorm_C2 07:22 · Tiwson 07:22 · Dorm 07:23 · Top 07:24 · Station17 07:24 · Station18 07:25 · Station19 07:25 · NSTDA 07:26 · DomeAdmin 07:26 · Green_LC1 07:27 · Library 07:27 · Registrar 07:28 · TUMuseum 07:28 · SC1_Opp 07:29 · Engineering_Side 07:29 · Theater_Opp 07:30 · Engineering 07:30 · Terminal_Opp 07:30 · VanStop_Opp 07:31 · Arch 07:31 · Gate2 07:32,07:34,Convention
+พฤหัสบดี,3,2,L4,Green → LC4,,08:22,Green 08:22 · LC4 08:23,08:25,Green
+พฤหัสบดี,3,3,L12,Dorm_C1 → SC2,,08:27,Dorm_C1 08:27 · SC2 08:29,08:32,Dorm_C1
+พฤหัสบดี,3,4,L14,Dorm → LC3 → LC4_Opp,,08:36,Dorm 08:36 · LC3 08:39 · LC4_Opp 08:39,08:43,Dorm
+พฤหัสบดี,3,5,L15,Dorm_C5 → Dorm_C2 → LC4 → LC3_Opp → Library_LC1,,08:45,Dorm_C5 08:45 · Dorm_C2 08:45 · LC4 08:48 · LC3_Opp 08:49 · Library_LC1 08:50,08:53,Dorm_C5
+พฤหัสบดี,3,6,L18,Dorm_C1 → Dorm_C5 → LC4 → Library_LC1,,08:56,Dorm_C1 08:56 · Dorm_C5 08:57 · LC4 09:00 · Library_LC1 09:01,09:03,Dorm_C1
+พฤหัสบดี,3,7,L18,Dorm_C1 → Dorm_C5 → LC4 → Library_LC1,,09:06,Dorm_C1 09:06 · Dorm_C5 09:07 · LC4 09:10 · Library_LC1 09:11,09:14,Dorm_C1
+พฤหัสบดี,3,8,L24,Dorm_C5 → Dorm_C2 → LC3,,09:56,Dorm_C5 09:56 · Dorm_C2 09:56 · LC3 09:59,10:03,Dorm_C5
+พฤหัสบดี,3,9,L24,Dorm_C5 → Dorm_C2 → LC3,,10:06,Dorm_C5 10:06 · Dorm_C2 10:06 · LC3 10:09,10:13,Dorm_C5
+พฤหัสบดี,3,10,L24,Dorm_C5 → Dorm_C2 → LC3,,10:45,Dorm_C5 10:45 · Dorm_C2 10:45 · LC3 10:48,10:52,Dorm_C5
+พฤหัสบดี,3,11,L23,Dorm → LC4_Opp,,12:52,Dorm 12:52 · LC4_Opp 12:55,12:59,Dorm
+พฤหัสบดี,4,1,L3,Dorm_C1 → Dorm_C5 → LC3,07:11,07:16,Dorm_C1 07:16 · Dorm_C5 07:17 · LC3 07:19,07:23,Dorm_C1
+พฤหัสบดี,4,2,L6,Dorm_C5 → LC3 → LC4_Opp,,07:29,Dorm_C5 07:29 · LC3 07:32 · LC4_Opp 07:32,07:36,Dorm_C5
+พฤหัสบดี,4,3,L8,Dorm_C9 → SC1,,07:41,Dorm_C9 07:41 · SC1 07:43,07:46,Dorm_C9
+พฤหัสบดี,4,4,L9,Dorm_C2 → Dorm_C9 → LC4 → LC3_Opp,,07:47,Dorm_C2 07:47 · Dorm_C9 07:48 · LC4 07:50 · LC3_Opp 07:51,07:54,Dorm_C2
+พฤหัสบดี,4,5,L10,Dorm_C2 → Dorm_C9 → LC4,,08:24,Dorm_C2 08:24 · Dorm_C9 08:25 · LC4 08:27,08:31,Dorm_C2
+พฤหัสบดี,4,6,L10,Dorm_C2 → Dorm_C9 → LC4,,08:34,Dorm_C2 08:34 · Dorm_C9 08:35 · LC4 08:37,08:42,Dorm_C2
+พฤหัสบดี,4,7,L14,Dorm → LC3 → LC4_Opp,,08:42,Dorm 08:42 · LC3 08:45 · LC4_Opp 08:45,08:49,Dorm
+พฤหัสบดี,4,8,L18,Dorm_C1 → Dorm_C5 → LC4 → Library_LC1,,08:51,Dorm_C1 08:51 · Dorm_C5 08:52 · LC4 08:55 · Library_LC1 08:56,08:58,Dorm_C1
+พฤหัสบดี,4,9,L18,Dorm_C1 → Dorm_C5 → LC4 → Library_LC1,,09:01,Dorm_C1 09:01 · Dorm_C5 09:02 · LC4 09:05 · Library_LC1 09:06,09:08,Dorm_C1
+พฤหัสบดี,4,10,L21,Dorm → SC1_Opp,,09:13,Dorm 09:13 · SC1_Opp 09:16,09:20,Dorm
+พฤหัสบดี,4,11,L23,Dorm → LC4_Opp,,09:51,Dorm 09:51 · LC4_Opp 09:54,09:58,Dorm
+พฤหัสบดี,4,12,L5,Dorm → LC3,,10:46,Dorm 10:46 · LC3 10:49,10:53,Dorm
+พฤหัสบดี,4,13,L23,Dorm → LC4_Opp,,12:56,Dorm 12:56 · LC4_Opp 12:59,13:03,Dorm
+พฤหัสบดี,4,14,L23,Dorm → LC4_Opp,,13:15,Dorm 13:15 · LC4_Opp 13:18,13:22,Dorm
+พฤหัสบดี,5,1,L5,Dorm → LC3,07:19,07:24,Dorm 07:24 · LC3 07:27,07:31,Dorm
+พฤหัสบดี,5,2,L8,Dorm_C9 → SC1,,07:37,Dorm_C9 07:37 · SC1 07:39,07:42,Dorm_C9
+พฤหัสบดี,5,3,L9,Dorm_C2 → Dorm_C9 → LC4 → LC3_Opp,,07:45,Dorm_C2 07:45 · Dorm_C9 07:46 · LC4 07:48 · LC3_Opp 07:49,07:53,Dorm_C2
+พฤหัสบดี,5,4,L10,Dorm_C2 → Dorm_C9 → LC4,,08:14,Dorm_C2 08:14 · Dorm_C9 08:15 · LC4 08:17,08:21,Dorm_C2
+พฤหัสบดี,5,5,L13,Dorm_C2 → SC2_SC3,,08:29,Dorm_C2 08:29 · SC2_SC3 08:31,08:34,Dorm_C2
+พฤหัสบดี,5,6,L14,Dorm → LC3 → LC4_Opp,,08:39,Dorm 08:39 · LC3 08:42 · LC4_Opp 08:42,08:47,Dorm
+พฤหัสบดี,5,7,L17,Dorm_C5 → Dorm_C2 → SC2_SC3,,08:50,Dorm_C5 08:50 · Dorm_C2 08:50 · SC2_SC3 08:53,08:56,Dorm_C5
+พฤหัสบดี,5,8,L19,Dorm_C2 → Lecture,,08:56,Dorm_C2 08:56 · Lecture 08:58,09:01,Dorm_C2
+พฤหัสบดี,5,9,L19,Dorm_C2 → Lecture,,09:02,Dorm_C2 09:02 · Lecture 09:04,09:07,Dorm_C2
+พฤหัสบดี,5,10,L20,Dorm_C9 → LC3_Opp,,09:11,Dorm_C9 09:11 · LC3_Opp 09:14,09:17,Dorm_C9
+พฤหัสบดี,5,11,L22,Dorm_C9 → Lecture,,09:17,Dorm_C9 09:17 · Lecture 09:18,09:22,Dorm_C9
+พฤหัสบดี,5,12,L24,Dorm_C5 → Dorm_C2 → LC3,,09:51,Dorm_C5 09:51 · Dorm_C2 09:51 · LC3 09:54,09:58,Dorm_C5
+พฤหัสบดี,5,13,L24,Dorm_C5 → Dorm_C2 → LC3,,10:01,Dorm_C5 10:01 · Dorm_C2 10:01 · LC3 10:04,10:08,Dorm_C5
+พฤหัสบดี,5,14,L24,Dorm_C5 → Dorm_C2 → LC3,,10:11,Dorm_C5 10:11 · Dorm_C2 10:11 · LC3 10:14,10:18,Dorm_C5
+พฤหัสบดี,5,15,L24,Dorm_C5 → Dorm_C2 → LC3,,10:42,Dorm_C5 10:42 · Dorm_C2 10:42 · LC3 10:45,10:49,Dorm_C5
+พฤหัสบดี,5,16,L4,Green → LC4,,12:35,Green 12:35 · LC4 12:36,12:38,Green
+พฤหัสบดี,5,17,L4,Green → LC4,,12:40,Green 12:40 · LC4 12:41,12:43,Green
+พฤหัสบดี,5,18,L26,Green → Station11,,12:46,Green 12:46 · Station11 12:47,12:48,Green
+พฤหัสบดี,5,19,L4,Green → LC4,,12:50,Green 12:50 · LC4 12:51,12:53,Green
+พฤหัสบดี,5,20,L26,Green → Station11,,12:58,Green 12:58 · Station11 12:59,13:00,Green
+พฤหัสบดี,5,21,L26,Green → Station11,,13:04,Green 13:04 · Station11 13:05,13:06,Green
+พฤหัสบดี,5,22,L26,Green → Station11,,13:10,Green 13:10 · Station11 13:11,13:12,Green
+ศุกร์,1,1,L1,Dorm_C1 → LC3,07:09,07:14,Dorm_C1 07:14 · LC3 07:16,07:20,Dorm_C1
+ศุกร์,1,2,L1,Dorm_C1 → LC3,,07:24,Dorm_C1 07:24 · LC3 07:26,07:30,Dorm_C1
+ศุกร์,1,3,L5,Dorm_C5 → Dorm_C2 → LC4_Opp,,07:32,Dorm_C5 07:32 · Dorm_C2 07:32 · LC4_Opp 07:35,07:39,Dorm_C5
+ศุกร์,1,4,L5,Dorm_C5 → Dorm_C2 → LC4_Opp,,07:40,Dorm_C5 07:40 · Dorm_C2 07:40 · LC4_Opp 07:43,07:47,Dorm_C5
+ศุกร์,1,5,L9,Dorm_C5 → LC4_Opp,,08:01,Dorm_C5 08:01 · LC4_Opp 08:04,08:07,Dorm_C5
+ศุกร์,1,6,L9,Dorm_C5 → LC4_Opp,,08:21,Dorm_C5 08:21 · LC4_Opp 08:24,08:28,Dorm_C5
+ศุกร์,1,7,L12,Dorm_C9 → LC4 → LC3_Opp,,08:58,Dorm_C9 08:58 · LC4 09:00 · LC3_Opp 09:01,09:04,Dorm_C9
+ศุกร์,1,8,L14,Dorm_C2 → Dorm_C9 → SC1,,09:07,Dorm_C2 09:07 · Dorm_C9 09:08 · SC1 09:10,09:13,Dorm_C2
+ศุกร์,1,9,L14,Dorm_C2 → Dorm_C9 → SC1,,09:15,Dorm_C2 09:15 · Dorm_C9 09:16 · SC1 09:18,09:21,Dorm_C2
+ศุกร์,1,10,L14,Dorm_C2 → Dorm_C9 → SC1,,12:43,Dorm_C2 12:43 · Dorm_C9 12:44 · SC1 12:46,12:49,Dorm_C2
+ศุกร์,1,11,L14,Dorm_C2 → Dorm_C9 → SC1,,12:57,Dorm_C2 12:57 · Dorm_C9 12:58 · SC1 13:00,13:03,Dorm_C2
+ศุกร์,1,12,L2,Dorm_C9 → LC3_Opp,,13:10,Dorm_C9 13:10 · LC3_Opp 13:13,13:16,Dorm_C9
+ศุกร์,2,1,L2,Dorm_C9 → LC3_Opp,07:13,07:17,Dorm_C9 07:17 · LC3_Opp 07:20,07:23,Dorm_C9
+ศุกร์,2,2,L6,Green → LC4 → LC3_Opp,,07:36,Green 07:36 · LC4 07:37 · LC3_Opp 07:38,07:40,Green
+ศุกร์,2,3,L7,Green → Engineering,,07:41,Green 07:41 · Engineering 07:43,07:45,Green
+ศุกร์,2,4,L10,สายเดิม 2,,08:37,Convention 08:37 · TUConvention 08:38 · Hospital 08:39 · Health 08:40 · Park 08:41 · LC4 08:42 · LC3_Opp 08:42 · Vitthaya 08:43 · Library_LC1 08:43 · Green 08:44 · DomeAdmin_Opp 08:44 · PublicBusStop 08:45 · Station13 08:45 · Station18_Opp 08:46 · Dorm_C1 08:46 · Tiwson 08:47 · Dorm 08:48 · Top 08:48 · Station17 08:49 · Station18 08:49 · Station19 08:49 · NSTDA 08:50 · DomeAdmin 08:51 · Green_LC1 08:51 · Lecture 08:52 · Vitthaya_Opp 08:52 · LC3 08:53 · LC4_Opp 08:53 · Park_Opp 08:54 · Health_Opp 08:54 · Hospital 08:56 · ResearchCenter 08:57,08:59,Convention
+ศุกร์,2,5,L15,Dorm_C5 → Dorm_C2 → Social,,09:11,Dorm_C5 09:11 · Dorm_C2 09:11 · Social 09:13,09:16,Dorm_C5
+ศุกร์,2,6,L17,Dorm → Social,,09:19,Dorm 09:19 · Social 09:21,09:25,Dorm
+ศุกร์,2,7,L19,Green → SC1_Opp,,12:42,Green 12:42 · SC1_Opp 12:43,12:45,Green
+ศุกร์,2,8,L20,Green → LC3,,12:54,Green 12:54 · LC3 12:55,12:57,Green
+ศุกร์,3,1,L3,Dorm → LC3,07:14,07:19,Dorm 07:19 · LC3 07:22,07:26,Dorm
+ศุกร์,3,2,L5,Dorm_C5 → Dorm_C2 → LC4_Opp,,07:36,Dorm_C5 07:36 · Dorm_C2 07:36 · LC4_Opp 07:39,07:43,Dorm_C5
+ศุกร์,3,3,L8,Dorm_C5 → Dorm_C2 → Engineering,,07:43,Dorm_C5 07:43 · Dorm_C2 07:43 · Engineering 07:46,07:50,Dorm_C5
+ศุกร์,3,4,L9,Dorm_C5 → LC4_Opp,,08:11,Dorm_C5 08:11 · LC4_Opp 08:14,08:17,Dorm_C5
+ศุกร์,3,5,L11,สายเดิม 3,,08:40,Rest3 08:40 · Dome 08:40 · Gate1 08:41 · Gym45 08:42 · LawOpp 08:42 · Station11 08:43 · Library_Opp 08:44 · Green 08:44 · DomeAdmin_Opp 08:45 · PublicBusStop 08:45 · Station13 08:46 · Station18_Opp 08:46 · Dorm_C1 08:47 · Tiwson 08:47 · Dorm 08:48 · Top 08:49 · Station17 08:49 · Station18 08:50 · Station19 08:50 · NSTDA 08:51 · DomeAdmin 08:51 · Green_LC1 08:51 · Library 08:52 · Social 08:53 · Station6 08:53 · JCTheater 08:54 · Gate1_Opp 08:54 · Dome_Opp 08:55,08:57,Rest3
+ศุกร์,3,6,L12,Dorm_C9 → LC4 → LC3_Opp,,09:02,Dorm_C9 09:02 · LC4 09:04 · LC3_Opp 09:05,09:08,Dorm_C9
+ศุกร์,3,7,L14,Dorm_C2 → Dorm_C9 → SC1,,09:11,Dorm_C2 09:11 · Dorm_C9 09:12 · SC1 09:14,09:17,Dorm_C2
+ศุกร์,3,8,L14,Dorm_C2 → Dorm_C9 → SC1,,09:19,Dorm_C2 09:19 · Dorm_C9 09:20 · SC1 09:22,09:25,Dorm_C2
+ศุกร์,3,9,L14,Dorm_C2 → Dorm_C9 → SC1,,12:50,Dorm_C2 12:50 · Dorm_C9 12:51 · SC1 12:53,12:56,Dorm_C2
+ศุกร์,3,10,L2,Dorm_C9 → LC3_Opp,,13:17,Dorm_C9 13:17 · LC3_Opp 13:20,13:23,Dorm_C9
+ศุกร์,4,1,L4,สายเดิม 1A,07:24,07:24,Convention 07:24 · TUPress 07:25 · VanStop 07:25 · Terminal 07:26 · Station8 07:26 · SC1 07:27 · PueyMonument 07:28 · Library_Opp 07:28 · Green 07:29 · DomeAdmin_Opp 07:29 · PublicBusStop 07:30 · Station13 07:30 · Station18_Opp 07:31 · Dorm_C1 07:31 · Tiwson 07:32 · Dorm 07:33 · Top 07:33 · Dorm_C2_Opp 07:34 · Dorm_C5_Opp 07:34 · Dorm_C9 07:34 · StaffDorm_Opp 07:35 · Stadium_Opp 07:36 · Social 07:36 · Station6 07:37 · JCTheater 07:38 · Engineering 07:38 · Terminal_Opp 07:39 · VanStop_Opp 07:39 · Arch 07:39 · Gate2 07:40,07:42,Convention
+ศุกร์,4,2,L10,สายเดิม 2,,08:33,Convention 08:33 · TUConvention 08:34 · Hospital 08:35 · Health 08:36 · Park 08:37 · LC4 08:38 · LC3_Opp 08:38 · Vitthaya 08:39 · Library_LC1 08:39 · Green 08:40 · DomeAdmin_Opp 08:40 · PublicBusStop 08:41 · Station13 08:41 · Station18_Opp 08:42 · Dorm_C1 08:42 · Tiwson 08:43 · Dorm 08:44 · Top 08:44 · Station17 08:45 · Station18 08:45 · Station19 08:45 · NSTDA 08:46 · DomeAdmin 08:47 · Green_LC1 08:47 · Lecture 08:48 · Vitthaya_Opp 08:48 · LC3 08:49 · LC4_Opp 08:49 · Park_Opp 08:50 · Health_Opp 08:50 · Hospital 08:52 · ResearchCenter 08:53,08:55,Convention
+ศุกร์,4,3,L13,Dorm → LC3 → LC4_Opp,,09:08,Dorm 09:08 · LC3 09:11 · LC4_Opp 09:11,09:15,Dorm
+ศุกร์,4,4,L17,Dorm → Social,,09:15,Dorm 09:15 · Social 09:17,09:21,Dorm
+ศุกร์,4,5,L1,Dorm_C1 → LC3,,15:40,Dorm_C1 15:40 · LC3 15:42,15:46,Dorm_C1
+ศุกร์,5,1,L10,สายเดิม 2,08:35,08:35,Convention 08:35 · TUConvention 08:36 · Hospital 08:37 · Health 08:38 · Park 08:39 · LC4 08:40 · LC3_Opp 08:40 · Vitthaya 08:41 · Library_LC1 08:41 · Green 08:42 · DomeAdmin_Opp 08:42 · PublicBusStop 08:43 · Station13 08:43 · Station18_Opp 08:44 · Dorm_C1 08:44 · Tiwson 08:45 · Dorm 08:46 · Top 08:46 · Station17 08:47 · Station18 08:47 · Station19 08:47 · NSTDA 08:48 · DomeAdmin 08:49 · Green_LC1 08:49 · Lecture 08:50 · Vitthaya_Opp 08:50 · LC3 08:51 · LC4_Opp 08:51 · Park_Opp 08:52 · Health_Opp 08:52 · Hospital 08:54 · ResearchCenter 08:55,08:57,Convention
+ศุกร์,5,2,L13,Dorm → LC3 → LC4_Opp,,09:04,Dorm 09:04 · LC3 09:07 · LC4_Opp 09:07,09:12,Dorm
+ศุกร์,5,3,L16,Dorm_C5 → Dorm_C2 → LC4 → LC3_Opp,,09:14,Dorm_C5 09:14 · Dorm_C2 09:14 · LC4 09:17 · LC3_Opp 09:18,09:21,Dorm_C5
+ศุกร์,5,4,L21,Dorm_C5 → LC3,,13:03,Dorm_C5 13:03 · LC3 13:06,13:09,Dorm_C5
+ศุกร์,5,5,L21,Dorm_C5 → LC3,,16:01,Dorm_C5 16:01 · LC3 16:04,16:07,Dorm_C5
+ศุกร์,5,6,L22,Dorm_C5 → Dorm_C2 → LC3,,16:12,Dorm_C5 16:12 · Dorm_C2 16:12 · LC3 16:15,16:19,Dorm_C5
+ศุกร์,6,1,L10,สายเดิม 2,08:39,08:39,Convention 08:39 · TUConvention 08:40 · Hospital 08:41 · Health 08:42 · Park 08:43 · LC4 08:44 · LC3_Opp 08:44 · Vitthaya 08:45 · Library_LC1 08:45 · Green 08:46 · DomeAdmin_Opp 08:46 · PublicBusStop 08:47 · Station13 08:47 · Station18_Opp 08:48 · Dorm_C1 08:48 · Tiwson 08:49 · Dorm 08:50 · Top 08:50 · Station17 08:51 · Station18 08:51 · Station19 08:51 · NSTDA 08:52 · DomeAdmin 08:53 · Green_LC1 08:53 · Lecture 08:54 · Vitthaya_Opp 08:54 · LC3 08:55 · LC4_Opp 08:55 · Park_Opp 08:56 · Health_Opp 08:56 · Hospital 08:58 · ResearchCenter 08:59,09:01,Convention
+ศุกร์,6,2,L13,Dorm → LC3 → LC4_Opp,,09:06,Dorm 09:06 · LC3 09:09 · LC4_Opp 09:09,09:14,Dorm
+ศุกร์,6,3,L15,Dorm_C5 → Dorm_C2 → Social,,09:14,Dorm_C5 09:14 · Dorm_C2 09:14 · Social 09:16,09:19,Dorm_C5
+ศุกร์,6,4,L16,Dorm_C5 → Dorm_C2 → LC4 → LC3_Opp,,09:20,Dorm_C5 09:20 · Dorm_C2 09:20 · LC4 09:23 · LC3_Opp 09:24,09:27,Dorm_C5
+ศุกร์,6,5,L9,Dorm_C5 → LC4_Opp,,10:28,Dorm_C5 10:28 · LC4_Opp 10:31,10:34,Dorm_C5
+ศุกร์,6,6,L22,Dorm_C5 → Dorm_C2 → LC3,,16:05,Dorm_C5 16:05 · Dorm_C2 16:05 · LC3 16:08,16:12,Dorm_C5
+ศุกร์,7,1,L10,สายเดิม 2,08:41,08:41,Convention 08:41 · TUConvention 08:42 · Hospital 08:43 · Health 08:44 · Park 08:45 · LC4 08:46 · LC3_Opp 08:46 · Vitthaya 08:47 · Library_LC1 08:47 · Green 08:48 · DomeAdmin_Opp 08:48 · PublicBusStop 08:49 · Station13 08:49 · Station18_Opp 08:50 · Dorm_C1 08:50 · Tiwson 08:51 · Dorm 08:52 · Top 08:52 · Station17 08:53 · Station18 08:53 · Station19 08:53 · NSTDA 08:54 · DomeAdmin 08:55 · Green_LC1 08:55 · Lecture 08:56 · Vitthaya_Opp 08:56 · LC3 08:57 · LC4_Opp 08:57 · Park_Opp 08:58 · Health_Opp 08:58 · Hospital 09:00 · ResearchCenter 09:01,09:03,Convention
+ศุกร์,7,2,L6,Green → LC4 → LC3_Opp,,09:12,Green 09:12 · LC4 09:13 · LC3_Opp 09:14,09:16,Green
+ศุกร์,7,3,L6,Green → LC4 → LC3_Opp,,09:16,Green 09:16 · LC4 09:17 · LC3_Opp 09:18,09:20,Green
+ศุกร์,7,4,L6,Green → LC4 → LC3_Opp,,09:20,Green 09:20 · LC4 09:21 · LC3_Opp 09:22,09:24,Green
+ศุกร์,7,5,L18,Green → LC4,,10:38,Green 10:38 · LC4 10:39,10:41,Green
+ศุกร์,7,6,L18,Green → LC4,,10:41,Green 10:41 · LC4 10:42,10:44,Green
+ศุกร์,7,7,L19,Green → SC1_Opp,,12:39,Green 12:39 · SC1_Opp 12:40,12:42,Green
+ศุกร์,7,8,L19,Green → SC1_Opp,,12:55,Green 12:55 · SC1_Opp 12:56,12:58,Green
+ศุกร์,7,9,L20,Green → LC3,,12:59,Green 12:59 · LC3 13:00,13:02,Green

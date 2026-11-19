@@ -1,0 +1,16 @@
+# OS / editor
+.DS_Store
+
+# web: installed packages and build output (recreated by npm install / npm run build)
+scripts/8_web/node_modules/
+scripts/8_web/.next/
+scripts/8_web/out/
+scripts/8_web/tsconfig.tsbuildinfo
+scripts/8_web/.vercel/
+
+# Python
+__pycache__/
+*.pyc
+
+# too big for GitHub (115 MB, limit 100 MB); recreated by scripts/6_experiment/run_experiment.py
+results/experiment/passengers.csv

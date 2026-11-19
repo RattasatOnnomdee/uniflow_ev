@@ -1,0 +1,11 @@
+building,dest_stop,dest_alt_stops,confidence,note
+SC,SC1,SC1_Opp,sure,SC = SC1 (user)
+LI,Social,Station11,sure,LI = social sciences lecture building (user); Station11 is across the road
+SC3,SC2_SC3,SC2,sure,stop in front of SC3
+LC1,Lecture,Green_LC1|Library_LC1,sure,Green_LC1 is on the LC1 side (user)
+LC2,LC3,LC3_Opp,sure,LC2 and LC3 are joined; walk through (user)
+LC3,LC3,LC3_Opp,sure,
+LC4,LC4,LC4_Opp,sure,
+LC5,LC4,LC4_Opp,sure,LC4 and LC5 are joined; walk through (user)
+EGR,Engineering,Station8,sure,
+UNKNOWN,LC3,LC3_Opp,assumed,3 CS special sessions with no building: use LC2 (user) -> stop LC3

@@ -1,0 +1,35 @@
+﻿part,measure,scenario,ACO,ACO+h,PSO,SA
+fixed,late,base,same,same,better,same
+fixed,late,demand+20,worse,worse,worse,worse
+fixed,late,demand-20,same,better,better,same
+fixed,late,dwell+20,same,same,better,same
+fixed,late,dwell-20,same,worse,better,same
+fixed,late,dwell-20 hold,same,worse,same,same
+fixed,late,speed+20,same,worse,better,same
+fixed,late,speed+20 hold,same,worse,same,same
+fixed,late,speed-20,same,same,same,same
+fixed,late,worst,worse,worse,worse,worse
+reopt,buses,base,better,,better,better
+reopt,buses,demand+20,better,,better,better
+reopt,buses,demand-20,better,,better,better
+reopt,buses,dwell+20,better,,better,better
+reopt,buses,dwell-20,better,,better,
+reopt,buses,speed+20,better,,better,
+reopt,buses,speed-20,better,,better,better
+reopt,buses,worst,better,,better,better
+reopt,km,base,better,,better,better
+reopt,km,demand+20,better,,better,better
+reopt,km,demand-20,better,,better,better
+reopt,km,dwell+20,better,,better,better
+reopt,km,dwell-20,better,,better,
+reopt,km,speed+20,better,,better,
+reopt,km,speed-20,better,,better,better
+reopt,km,worst,better,,better,better
+reopt,late,base,same,,better,same
+reopt,late,demand+20,same,,better,same
+reopt,late,demand-20,same,,same,same
+reopt,late,dwell+20,worse,,better,same
+reopt,late,dwell-20,worse,,better,
+reopt,late,speed+20,worse,,same,
+reopt,late,speed-20,worse,,same,same
+reopt,late,worst,worse,,better,worse

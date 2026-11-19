@@ -1,0 +1,50 @@
+[1/20   573s] hold+robust  จันทร์ run1 (569s)
+[2/20   647s] hold+robust  จันทร์ run2 (644s)
+[3/20   824s] hold+robust  พฤหัสบดี run1 (820s)
+[4/20   841s] hold+robust  อังคาร run2 (838s)
+[5/20   843s] hold+robust  พุธ run1 (839s)
+[6/20   853s] hold+robust  พุธ run2 (849s)
+[7/20   861s] hold+robust  อังคาร run1 (858s)
+[8/20   869s] hold+robust  ศุกร์ run1 (865s)
+[9/20   884s] hold+robust  พฤหัสบดี run2 (880s)
+[10/20   914s] hold         จันทร์ run1 (340s)
+[11/20   950s] hold+robust  ศุกร์ run2 (946s)
+[12/20  1039s] hold         จันทร์ run2 (392s)
+[13/20  1241s] hold         พุธ run1 (398s)
+[14/20  1244s] hold         อังคาร run2 (402s)
+[15/20  1248s] hold         อังคาร run1 (424s)
+[16/20  1267s] hold         พุธ run2 (414s)
+[17/20  1275s] hold         พฤหัสบดี run1 (413s)
+[18/20  1285s] hold         พฤหัสบดี run2 (416s)
+[19/20  1297s] hold         ศุกร์ run1 (413s)
+[20/20  1306s] hold         ศุกร์ run2 (392s)
+variant    current   hold  hold+robust
+scenario                              
+base           3.4    3.4          0.4
+demand-20      0.4    0.4          0.0
+demand+20    152.8  152.8         60.4
+speed-20      23.5   23.5         15.3
+speed+20       6.8    6.8          1.6
+dwell-20       5.2    5.2          1.5
+dwell+20       9.5    9.5          3.0
+worst        209.4  209.4        113.6
+variant    current  hold  hold+robust
+scenario                             
+base           6.4   6.4          7.7
+demand-20      6.4   6.4          7.7
+demand+20      6.5   6.5          7.8
+speed-20       7.3   7.3          9.3
+speed+20       6.2   6.2          7.3
+dwell-20       6.3   6.3          7.7
+dwell+20       6.6   6.6          8.1
+worst          7.5   7.5          9.6
+variant    current   hold  hold+robust
+scenario                              
+base         222.0  222.0        234.0
+demand-20    221.0  221.0        234.0
+demand+20    221.0  221.0        234.0
+speed-20     225.0  225.0        239.0
+speed+20     219.0  219.0        233.0
+dwell-20     221.0  221.0        233.0
+dwell+20     222.0  222.0        234.0
+worst        226.0  226.0        239.0

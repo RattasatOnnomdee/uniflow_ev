@@ -1,0 +1,27 @@
+dorm,zone,home_stop,alt_stop,note
+B03,Asian Games (B),Dorm,,all B buildings wait at the Asian Games dorm stop; no stop across the road
+B04,Asian Games (B),Dorm,,
+B05,Asian Games (B),Dorm,,
+B06,Asian Games (B),Dorm,,
+B07,Asian Games (B),Dorm,,
+B08,Asian Games (B),Dorm,,
+C01,C row,Dorm_C1,Station17,C01 uses the stop behind C1; Station17 is across the road
+C02,C row,Dorm_C2,Dorm_C2_Opp,wait on the normal side; cross only if no bus from the normal side goes to the class building
+C03,C row,Dorm_C2,Dorm_C2_Opp,
+C04,C row,Dorm_C5,Dorm_C5_Opp,
+C05,C row,Dorm_C5,Dorm_C5_Opp,
+C06,C row,Dorm_C5,Dorm_C5_Opp,
+C07,C row,Dorm_C9,Dorm_C9_Opp,
+C08,C row,Dorm_C9,Dorm_C9_Opp,
+C09,C row,Dorm_C9,Dorm_C9_Opp,
+C10,C row,Dorm_C9,Dorm_C9_Opp,
+C11,C row,Dorm_C9,Dorm_C9_Opp,
+E01,E/F/M,Green,Green_LC1,E is next to M (user checked); E F and M wait at Green; Green_LC1 is across the road (LC1 side)
+E02,E/F/M,Green,Green_LC1,
+F03,E/F/M,Green,Green_LC1,
+F04,E/F/M,Green,Green_LC1,
+F05,E/F/M,Green,Green_LC1,
+F06,E/F/M,Green,Green_LC1,
+F07,E/F/M,Green,Green_LC1,
+M01,E/F/M,Green,Green_LC1,
+M02,E/F/M,Green,Green_LC1,

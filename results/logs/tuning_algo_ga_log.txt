@@ -1,0 +1,56 @@
+[ga 1/44   295s] pop20        จันทร์ run2: late 2.00 buses 5 km 139 evals 4000 (286.2s)
+[ga 2/44   320s] base         จันทร์ run1: late 0.00 buses 7 km 191 evals 4000 (312.3s)
+[ga 3/44   333s] pop20        พฤหัสบดี run2: late 0.00 buses 7 km 186 evals 4000 (324.6s)
+[ga 4/44   338s] pop20        จันทร์ run1: late 1.00 buses 9 km 157 evals 4000 (329.6s)
+[ga 5/44   343s] base         จันทร์ run2: late 1.00 buses 7 km 196 evals 4000 (334.2s)
+[ga 6/44   377s] pop80        จันทร์ run1: late 0.33 buses 8 km 271 evals 4000 (368.3s)
+[ga 7/44   404s] pop20        พฤหัสบดี run1: late 5.67 buses 7 km 205 evals 4000 (395.8s)
+[ga 8/44   439s] base         พฤหัสบดี run2: late 0.67 buses 7 km 325 evals 4000 (430.9s)
+[ga 9/44   448s] pop80        จันทร์ run2: late 0.33 buses 9 km 361 evals 4000 (438.8s)
+[ga 10/44   468s] base         พฤหัสบดี run1: late 0.67 buses 8 km 293 evals 4000 (459.7s)
+[ga 11/44   615s] pc0.7        จันทร์ run1: late 0.00 buses 5 km 158 evals 4000 (281.7s)
+[ga 12/44   635s] pc0.7        จันทร์ run2: late 0.33 buses 7 km 149 evals 4000 (296.6s)
+[ga 13/44   700s] pc1.0        จันทร์ run1: late 0.33 buses 6 km 154 evals 4000 (295.8s)
+[ga 14/44   799s] pc1.0        จันทร์ run2: late 2.67 buses 6 km 162 evals 4000 (359.3s)
+[ga 15/44   818s] pc0.7        พฤหัสบดี run1: late 0.00 buses 5 km 241 evals 4000 (475.5s)
+[ga 16/44   870s] pop80        พฤหัสบดี run2: late 4.00 buses 9 km 403 evals 4000 (549.3s)
+[ga 17/44   886s] pc0.7        พฤหัสบดี run2: late 2.67 buses 10 km 267 evals 4000 (509.4s)
+[ga 18/44   910s] pc1.0        พฤหัสบดี run1: late 0.00 buses 5 km 259 evals 4000 (462.5s)
+[ga 19/44   917s] pop80        พฤหัสบดี run1: late 0.33 buses 10 km 498 evals 4000 (622.5s)
+[ga 20/44   943s] pc1.0        พฤหัสบดี run2: late 1.33 buses 6 km 269 evals 4000 (475.1s)
+[ga 21/44   972s] mut0.5       จันทร์ run2: late 0.00 buses 7 km 160 evals 4000 (336.6s)
+[ga 22/44   978s] mut0.5       จันทร์ run1: late 0.33 buses 7 km 165 evals 4000 (362.7s)
+[ga 23/44  1141s] mut2         จันทร์ run1: late 1.67 buses 6 km 162 evals 4000 (322.8s)
+[ga 24/44  1144s] mut0.5       พฤหัสบดี run1: late 0.00 buses 5 km 291 evals 4000 (443.2s)
+[ga 25/44  1240s] tour2        จันทร์ run1: late 0.33 buses 7 km 191 evals 4000 (322.1s)
+[ga 26/44  1241s] mut0.5       พฤหัสบดี run2: late 1.67 buses 7 km 286 evals 4000 (442.3s)
+[ga 27/44  1269s] mut2         จันทร์ run2: late 1.33 buses 7 km 215 evals 4000 (398.7s)
+[ga 28/44  1359s] mut2         พฤหัสบดี run1: late 0.00 buses 7 km 270 evals 4000 (472.0s)
+[ga 29/44  1383s] tour2        จันทร์ run2: late 2.00 buses 9 km 238 evals 4000 (439.5s)
+[ga 30/44  1385s] mut2         พฤหัสบดี run2: late 0.00 buses 8 km 268 evals 4000 (474.5s)
+[ga 31/44  1507s] tour5        จันทร์ run1: late 1.67 buses 6 km 133 evals 4000 (366.0s)
+[ga 32/44  1580s] tour5        จันทร์ run2: late 7.00 buses 9 km 182 evals 4000 (436.1s)
+[ga 33/44  1584s] tour2        พฤหัสบดี run1: late 1.00 buses 9 km 409 evals 4000 (611.8s)
+[ga 34/44  1591s] tour2        พฤหัสบดี run2: late 0.00 buses 9 km 501 evals 4000 (613.1s)
+[ga 35/44  1677s] elite1       จันทร์ run1: late 0.33 buses 6 km 180 evals 4000 (407.9s)
+[ga 36/44  1727s] tour5        พฤหัสบดี run1: late 0.33 buses 5 km 224 evals 4000 (487.1s)
+[ga 37/44  1761s] elite1       จันทร์ run2: late 2.00 buses 6 km 214 evals 4000 (402.4s)
+[ga 38/44  1781s] tour5        พฤหัสบดี run2: late 0.00 buses 10 km 260 evals 4000 (540.0s)
+[ga 39/44  1833s] elite1       พฤหัสบดี run1: late 0.00 buses 6 km 298 evals 4000 (449.4s)
+[ga 40/44  1836s] elite4       จันทร์ run1: late 3.00 buses 8 km 155 evals 4000 (328.9s)
+[ga 41/44  1884s] elite4       จันทร์ run2: late 0.67 buses 9 km 203 evals 4000 (304.2s)
+[ga 42/44  1892s] elite1       พฤหัสบดี run2: late 1.33 buses 7 km 327 evals 4000 (506.6s)
+[ga 43/44  1909s] elite4       พฤหัสบดี run1: late 0.00 buses 5 km 227 evals 4000 (325.4s)
+[ga 44/44  1929s] elite4       พฤหัสบดี run2: late 2.00 buses 10 km 268 evals 4000 (337.4s)
+  name       params  late_mean  late_worst  buses_mean  buses_max     km  evaluations  seconds
+mut0.5 {'mut': 0.5}       0.50           3        6.50          7 225.69       4000.0   396.20
+  base           {}       0.58           3        7.25          8 251.30       4000.0   384.28
+ pc0.7  {'pc': 0.7}       0.75           6        6.75         10 203.80       4000.0   390.80
+  mut2 {'mut': 2.0}       0.75           4        7.00          8 229.04       4000.0   417.00
+ tour2  {'tour': 2}       0.83           5        8.50          9 334.50       4000.0   496.62
+elite1 {'elite': 1}       0.92           5        6.25          7 254.75       4000.0   441.58
+ pc1.0  {'pc': 1.0}       1.08           6        5.75          6 210.96       4000.0   398.18
+ pop80  {'pop': 80}       1.25           8        9.00         10 383.12       4000.0   494.72
+elite4 {'elite': 4}       1.42           5        8.00         10 213.40       4000.0   323.97
+ pop20  {'pop': 20}       2.17           7        7.00          9 171.83       4000.0   334.05
+ tour5  {'tour': 5}       2.25          15        7.50         10 199.77       4000.0   457.30

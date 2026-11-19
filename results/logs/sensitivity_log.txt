@@ -1,0 +1,134 @@
+[1/105    399s] worst      จันทร์ run2: late 1.8 buses 9 (396s)
+[2/105    417s] worst      จันทร์ run1: late 1.2 buses 7 (414s)
+[3/105    424s] worst      อังคาร run3: late 1.4 buses 7 (422s)
+[4/105    427s] worst      จันทร์ run3: late 1.6 buses 11 (424s)
+[5/105    439s] worst      พุธ run1: late 0.4 buses 7 (436s)
+[6/105    474s] worst      พุธ run2: late 0.4 buses 8 (471s)
+[7/105    526s] worst      พฤหัสบดี run1: late 2.8 buses 12 (523s)
+[8/105    545s] worst      อังคาร run2: late 0.0 buses 8 (542s)
+[9/105    571s] worst      อังคาร run1: late 1.6 buses 8 (568s)
+[10/105    641s] worst      พุธ run3: late 0.8 buses 9 (638s)
+[11/105    884s] demand+20  จันทร์ run1: late 1.0 buses 5 (410s)
+[12/105    944s] worst      พฤหัสบดี run3: late 0.0 buses 7 (526s)
+[13/105    960s] worst      พฤหัสบดี run2: late 1.0 buses 6 (561s)
+[14/105    960s] demand+20  จันทร์ run3: late 1.0 buses 7 (415s)
+[15/105    964s] demand+20  จันทร์ run2: late 0.2 buses 8 (438s)
+[16/105    966s] worst      ศุกร์ run3: late 0.4 buses 7 (526s)
+[17/105    973s] worst      ศุกร์ run2: late 0.2 buses 8 (546s)
+[18/105   1036s] worst      ศุกร์ run1: late 0.4 buses 9 (612s)
+[19/105   1164s] demand+20  อังคาร run2: late 0.0 buses 7 (523s)
+[20/105   1290s] demand+20  อังคาร run1: late 0.4 buses 9 (719s)
+[21/105   1551s] demand+20  พุธ run1: late 1.6 buses 7 (607s)
+[22/105   1558s] demand+20  อังคาร run3: late 0.0 buses 7 (674s)
+[23/105   1593s] demand+20  พุธ run3: late 0.6 buses 8 (633s)
+[24/105   1603s] demand+20  พุธ run2: late 0.0 buses 6 (643s)
+[25/105   1612s] demand+20  พฤหัสบดี run1: late 0.6 buses 9 (648s)
+[26/105   1622s] demand+20  พฤหัสบดี run2: late 2.6 buses 7 (656s)
+[27/105   1636s] demand+20  พฤหัสบดี run3: late 0.4 buses 6 (663s)
+[28/105   1659s] demand+20  ศุกร์ run1: late 0.2 buses 5 (623s)
+[29/105   1887s] demand+20  ศุกร์ run2: late 0.6 buses 5 (723s)
+[30/105   1957s] demand+20  ศุกร์ run3: late 0.0 buses 5 (667s)
+[31/105   2018s] speed-20   จันทร์ run1: late 0.2 buses 5 (467s)
+[32/105   2048s] speed-20   จันทร์ run2: late 1.8 buses 7 (489s)
+[33/105   2125s] speed-20   จันทร์ run3: late 2.4 buses 8 (532s)
+[34/105   2167s] speed-20   อังคาร run2: late 0.6 buses 7 (554s)
+[35/105   2168s] speed-20   อังคาร run1: late 0.2 buses 6 (565s)
+[36/105   2199s] speed-20   พุธ run2: late 2.0 buses 5 (539s)
+[37/105   2221s] speed-20   อังคาร run3: late 0.2 buses 8 (599s)
+[38/105   2277s] speed-20   พุธ run1: late 0.8 buses 7 (641s)
+[39/105   2442s] speed-20   พุธ run3: late 0.0 buses 8 (554s)
+[40/105   2499s] speed-20   พฤหัสบดี run1: late 1.0 buses 8 (542s)
+[41/105   2546s] speed-20   พฤหัสบดี run2: late 0.0 buses 5 (528s)
+[42/105   2574s] dwell+20   จันทร์ run1: late 0.0 buses 5 (375s)
+[43/105   2613s] speed-20   พฤหัสบดี run3: late 0.4 buses 7 (566s)
+[44/105   2639s] dwell+20   จันทร์ run2: late 3.6 buses 6 (419s)
+[45/105   2698s] speed-20   ศุกร์ run1: late 0.0 buses 8 (573s)
+[46/105   2702s] speed-20   ศุกร์ run3: late 0.0 buses 6 (534s)
+[47/105   2715s] speed-20   ศุกร์ run2: late 0.4 buses 7 (548s)
+[48/105   2752s] dwell+20   จันทร์ run3: late 4.4 buses 9 (475s)
+[49/105   2949s] dwell+20   อังคาร run1: late 0.2 buses 7 (508s)
+[50/105   2959s] dwell+20   อังคาร run2: late 1.6 buses 5 (459s)
+[51/105   3013s] dwell+20   อังคาร run3: late 0.4 buses 9 (467s)
+[52/105   3041s] dwell+20   พุธ run1: late 2.8 buses 6 (467s)
+[53/105   3081s] dwell+20   พุธ run2: late 0.2 buses 6 (468s)
+[54/105   3147s] dwell+20   พุธ run3: late 1.4 buses 6 (508s)
+[55/105   3151s] dwell+20   พฤหัสบดี run1: late 1.2 buses 10 (454s)
+[56/105   3158s] dwell+20   พฤหัสบดี run2: late 0.4 buses 5 (455s)
+[57/105   3191s] dwell+20   พฤหัสบดี run3: late 0.0 buses 5 (476s)
+[58/105   3220s] dwell+20   ศุกร์ run1: late 0.4 buses 10 (468s)
+[59/105   3258s] demand-20  จันทร์ run1: late 0.0 buses 5 (245s)
+[60/105   3335s] demand-20  จันทร์ run2: late 1.4 buses 8 (294s)
+[61/105   3360s] dwell+20   ศุกร์ run3: late 0.0 buses 7 (401s)
+[62/105   3376s] dwell+20   ศุกร์ run2: late 0.2 buses 8 (427s)
+[63/105   3389s] demand-20  จันทร์ run3: late 1.4 buses 7 (308s)
+[64/105   3461s] demand-20  อังคาร run2: late 0.0 buses 5 (309s)
+[65/105   3484s] demand-20  อังคาร run3: late 1.2 buses 5 (326s)
+[66/105   3509s] demand-20  พุธ run1: late 4.2 buses 5 (318s)
+[67/105   3539s] demand-20  อังคาร run1: late 0.6 buses 5 (392s)
+[68/105   3542s] demand-20  พุธ run2: late 0.0 buses 5 (322s)
+[69/105   3587s] demand-20  พุธ run3: late 0.4 buses 4 (328s)
+[70/105   3624s] demand-20  พฤหัสบดี run1: late 1.0 buses 5 (289s)
+[71/105   3684s] demand-20  ศุกร์ run1: late 0.0 buses 5 (295s)
+[72/105   3687s] demand-20  พฤหัสบดี run3: late 2.4 buses 4 (311s)
+[73/105   3699s] demand-20  พฤหัสบดี run2: late 0.0 buses 4 (339s)
+[74/105   3762s] demand-20  ศุกร์ run2: late 0.8 buses 5 (301s)
+[75/105   3797s] speed+20   จันทร์ run1: late 0.2 buses 6 (288s)
+[76/105   3798s] demand-20  ศุกร์ run3: late 0.0 buses 5 (314s)
+[77/105   3818s] speed+20   จันทร์ run2: late 1.4 buses 5 (280s)
+[78/105   3822s] speed+20   จันทร์ run3: late 3.4 buses 5 (279s)
+[79/105   3944s] speed+20   อังคาร run2: late 1.2 buses 7 (319s)
+[80/105   3945s] speed+20   อังคาร run1: late 3.0 buses 7 (359s)
+[81/105   4014s] speed+20   อังคาร run3: late 0.8 buses 6 (330s)
+[82/105   4032s] speed+20   พุธ run1: late 0.0 buses 5 (345s)
+[83/105   4044s] speed+20   พุธ run2: late 0.8 buses 5 (345s)
+[84/105   4161s] speed+20   พฤหัสบดี run1: late 2.6 buses 8 (364s)
+[85/105   4166s] speed+20   พฤหัสบดี run2: late 0.0 buses 5 (368s)
+[86/105   4173s] speed+20   พุธ run3: late 0.2 buses 8 (411s)
+[87/105   4180s] speed+20   ศุกร์ run1: late 0.6 buses 10 (358s)
+[88/105   4227s] speed+20   พฤหัสบดี run3: late 2.8 buses 6 (408s)
+[89/105   4268s] dwell-20   จันทร์ run1: late 2.8 buses 5 (253s)
+[90/105   4302s] speed+20   ศุกร์ run3: late 1.6 buses 5 (356s)
+[91/105   4321s] speed+20   ศุกร์ run2: late 1.0 buses 5 (378s)
+[92/105   4324s] dwell-20   จันทร์ run3: late 2.8 buses 6 (281s)
+[93/105   4327s] dwell-20   จันทร์ run2: late 0.0 buses 6 (294s)
+[94/105   4475s] dwell-20   อังคาร run2: late 3.4 buses 9 (309s)
+[95/105   4498s] dwell-20   อังคาร run3: late 1.2 buses 6 (325s)
+[96/105   4503s] dwell-20   พุธ run1: late 2.0 buses 5 (324s)
+[97/105   4521s] dwell-20   อังคาร run1: late 0.2 buses 5 (359s)
+[98/105   4552s] dwell-20   พุธ run2: late 1.0 buses 6 (325s)
+[99/105   4608s] dwell-20   พุธ run3: late 0.0 buses 6 (340s)
+[100/105   4626s] dwell-20   พฤหัสบดี run1: late 3.0 buses 8 (324s)
+[101/105   4638s] dwell-20   พฤหัสบดี run2: late 0.0 buses 5 (317s)
+[102/105   4644s] dwell-20   ศุกร์ run1: late 4.8 buses 8 (317s)
+[103/105   4655s] dwell-20   พฤหัสบดี run3: late 0.0 buses 6 (330s)
+[104/105   4716s] dwell-20   ศุกร์ run2: late 1.0 buses 7 (241s)
+[105/105   4716s] dwell-20   ศุกร์ run3: late 0.2 buses 7 (218s)
+          label      scenario  late_week  n  riders_week  km_day  late_ci95  late_pct  buses_max  buses_day
+       GA fixed          base      26.20 25      15340.0 3089.02       3.85      0.17      22.20      19.80
+       GA fixed     demand-20       7.92 25      12325.0 3089.02       1.91      0.06      22.20      19.80
+       GA fixed     demand+20     413.40 25      18355.0 3089.13      13.88      2.25      22.20      19.80
+       GA fixed      speed-20     102.32 25      15340.0 3113.80       8.46      0.67      26.40      22.84
+       GA fixed      speed+20     138.28 25      15340.0 3064.22      13.78      0.90      20.80      18.40
+       GA fixed      dwell-20      87.24 25      15340.0 3084.32       8.56      0.57      21.60      19.20
+       GA fixed      dwell+20      54.84 25      15340.0 3091.65       4.83      0.36      23.60      21.12
+       GA fixed         worst     650.88 25      18355.0 3116.69      21.86      3.55      26.60      23.48
+       GA fixed speed+20 hold      45.80 25      15340.0 3067.91       5.87      0.30      21.60      19.32
+       GA fixed dwell-20 hold      41.44 25      15340.0 3085.59       5.68      0.27      22.20      19.68
+       GA reopt          base       4.47 15       3068.0  222.74       1.72      0.15       8.00       6.47
+       GA reopt     demand-20       4.47 15       2465.0  187.00       2.29      0.18       6.67       5.20
+       GA reopt     demand+20       3.07 15       3671.0  257.18       1.55      0.08       8.33       6.73
+       GA reopt      speed-20       3.33 15       3068.0  233.56       1.35      0.11       8.00       6.87
+       GA reopt      speed+20       6.53 15       3068.0  226.01       2.04      0.21       8.33       6.20
+       GA reopt      dwell-20       7.47 15       3068.0  230.25       2.39      0.24       8.00       6.40
+       GA reopt      dwell+20       5.60 15       3068.0  223.85       2.09      0.18       9.00       6.93
+       GA reopt         worst       4.67 15       3671.0  261.51       1.48      0.13      10.67       8.20
+old-mid (fixed)          base    1139.00  5       3068.0 1854.14      14.52     37.13       8.00       8.00
+old-mid (fixed)     demand-20     761.20  5       2465.0 1854.14       8.69     30.88       8.00       8.00
+old-mid (fixed)     demand+20    1572.20  5       3671.0 1854.14       7.21     42.83       8.00       8.00
+old-mid (fixed)      speed-20    1286.80  5       3068.0 1854.14      17.64     41.94       9.00       9.00
+old-mid (fixed)      speed+20    1029.80  5       3068.0 1854.14       7.95     33.57       7.00       7.00
+old-mid (fixed)      dwell-20    1037.80  5       3068.0 1854.14      10.19     33.83       7.00       7.00
+old-mid (fixed)      dwell+20    1226.20  5       3068.0 1854.14      16.62     39.97       8.00       8.00
+old-mid (fixed)         worst    1849.80  5       3671.0 1854.14       8.60     50.39      10.00      10.00
+old-mid (fixed) speed+20 hold    1081.40  5       3068.0 1854.14      10.64     35.25       7.00       7.00
+old-mid (fixed) dwell-20 hold    1083.00  5       3068.0 1854.14      10.17     35.30       7.00       7.00

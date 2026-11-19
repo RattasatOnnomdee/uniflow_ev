@@ -1,0 +1,51 @@
+﻿name,type,stops,loop_km,loop_min,riders_per_week
+OLD-1A,old,Convention → TUPress → VanStop → Terminal → Station8 → SC1 → PueyMonument → Library_Opp → Green → DomeAdmin_Opp → PublicBusStop → Station13 → Station18_Opp → Dorm_C1 → Tiwson → Dorm → Top → Dorm_C2_Opp → Dorm_C5_Opp → Dorm_C9 → StaffDorm_Opp → Stadium_Opp → Social → Station6 → JCTheater → Engineering → Terminal_Opp → VanStop_Opp → Arch → Gate2,6.442,16.9,
+OLD-1B,old,Convention → TUPress → VanStop → Terminal → Station8 → Gym45 → LawOpp → Station11 → Stadium → DLUXX → Dorm_C9_Opp → Dorm_C5 → Dorm_C2 → Tiwson → Dorm → Top → Station17 → Station18 → Station19 → NSTDA → DomeAdmin → Green_LC1 → Library → Registrar → TUMuseum → SC1_Opp → Engineering_Side → Theater_Opp → Engineering → Terminal_Opp → VanStop_Opp → Arch → Gate2,6.444,17.7,
+OLD-2,old,Convention → TUConvention → Hospital → Health → Park → LC4 → LC3_Opp → Vitthaya → Library_LC1 → Green → DomeAdmin_Opp → PublicBusStop → Station13 → Station18_Opp → Dorm_C1 → Tiwson → Dorm → Top → Station17 → Station18 → Station19 → NSTDA → DomeAdmin → Green_LC1 → Lecture → Vitthaya_Opp → LC3 → LC4_Opp → Park_Opp → Health_Opp → Hospital → ResearchCenter,8.702,20.8,
+OLD-3,old,Rest3 → Dome → Gate1 → Gym45 → LawOpp → Station11 → Library_Opp → Green → DomeAdmin_Opp → PublicBusStop → Station13 → Station18_Opp → Dorm_C1 → Tiwson → Dorm → Top → Station17 → Station18 → Station19 → NSTDA → DomeAdmin → Green_LC1 → Library → Social → Station6 → JCTheater → Gate1_Opp → Dome_Opp,6.236,16.1,
+OLD-5,old,Convention → TUPress → VanStop → Terminal → Station8 → SC1 → SC2 → LSED_Opp → Vitthaya_Opp → LC3 → LC4_Opp → Park_Opp → Health_Opp → Hospital → Health → Park → LC4 → LC3_Opp → Vitthaya → LSED → SC2_SC3 → SC1_Opp → Engineering_Side → Theater_Opp → Engineering → Terminal_Opp → VanStop_Opp → Arch → Gate2,6.416,16.6,
+X-B>SC1+SC3,express,Dorm → SC1_Opp → SC2,4.096,6.6,198
+X-B>SC1+SOC,express,Dorm → SC1_Opp → Social,4.174,6.8,212
+X-B>SOC+SC3,express,Dorm → Social → SC2,3.816,6.2,34
+X-B>LC3+LC4,express,Dorm → LC3 → LC4_Opp,4.084,6.6,499
+X-B>LC3+LC1,express,Dorm → LC3_Opp → Library_LC1,3.981,6.5,221
+X-B>LC1+LC4,express,Dorm → Lecture → LC4_Opp,4.083,6.6,302
+X-B>EGR,direct,Dorm → Engineering,4.465,6.9,32
+X-C1>SC1+SC3,express,Dorm_C1 → SC1 → SC2,3.461,5.7,31
+X-C1>SC1+SOC,express,Dorm_C1 → SC1 → Social,3.588,5.9,33
+X-C1>LC3+LC4,express,Dorm_C1 → LC3 → LC4,3.472,5.7,80
+X-C1>LC4+LC1,express,Dorm_C1 → LC4 → Library_LC1,3.472,5.7,58
+X-C9>SC1+SC3,express,Dorm_C9 → SC1 → SC2,2.996,5.0,166
+X-C9>SC1+SOC,express,Dorm_C9 → SC1 → Station11,2.765,4.6,169
+X-C9>LC4+LC3,express,Dorm_C9 → LC4 → LC3_Opp,3.288,5.4,396
+X-C9>LC3+LC1,express,Dorm_C9 → LC3_Opp → Library_LC1,3.185,5.3,181
+X-C9>LC4+LC1,express,Dorm_C9 → LC4_Opp → Library_LC1,3.288,5.4,243
+X-EFM>SC1+SC3,express,Green → SC1 → SC2,1.724,3.1,285
+X-EFM>SOC+SC1,express,Green → Station11 → SC1_Opp,1.85,3.3,269
+X-EFM>LC4+LC3,express,Green → LC4 → LC3_Opp,1.658,3.0,648
+X-EFM>LC3+LC1,express,Green → LC3 → Library_LC1,1.556,2.8,213
+X-EFM>LC4+LC1,express,Green → LC4 → Library_LC1,1.658,3.0,435
+X-C1+C2>SC1+SC3,express,Dorm_C1 → Dorm_C2 → SC1_Opp → SC2,3.793,6.4,103
+X-C2+C1>SC1+SOC,express,Dorm_C2 → Dorm_C1 → SC1 → Social,3.876,6.6,111
+X-C1+C2>LC4+LC3,express,Dorm_C1 → Dorm_C2 → LC4 → LC3_Opp,3.989,6.7,258
+X-C1+C2>LC3+LC1,express,Dorm_C1 → Dorm_C2 → LC3_Opp → Library_LC1,3.886,6.6,102
+X-C1+C2>LC4+LC1,express,Dorm_C1 → Dorm_C2 → LC4 → Library_LC1,3.989,6.7,166
+X-C1+C5>SC1+SC3,express,Dorm_C1 → Dorm_C5 → SC1_Opp → SC2,3.793,6.4,135
+X-C5+C1>SC1+SOC,express,Dorm_C5 → Dorm_C1 → SC1 → Social,3.875,6.6,132
+X-C1+C5>LC3+LC4,express,Dorm_C1 → Dorm_C5 → LC3 → LC4,3.99,6.7,292
+X-C1+C5>LC3+LC1,express,Dorm_C1 → Dorm_C5 → LC3 → Library_LC1,3.887,6.6,106
+X-C1+C5>LC4+LC1,express,Dorm_C1 → Dorm_C5 → LC4 → Library_LC1,3.99,6.7,206
+X-C5+C2>SC1,express,Dorm_C5 → Dorm_C2 → SC1_Opp,3.143,5.2,161
+X-C5+C2>SC3+SC1,express,Dorm_C5 → Dorm_C2 → SC2_SC3 → SC1_Opp,3.489,6.0,176
+X-C5+C2>SC1+SOC,express,Dorm_C5 → Dorm_C2 → SC1_Opp → Social,3.353,5.8,177
+X-C5+C2>SC3+SOC,express,Dorm_C5 → Dorm_C2 → SC2_SC3 → Social,3.209,5.6,31
+X-C5+C2>LC4+LC3,express,Dorm_C5 → Dorm_C2 → LC4 → LC3_Opp,3.781,6.4,390
+X-C5+C2>LC3+LC1,express,Dorm_C5 → Dorm_C2 → LC3_Opp → Library_LC1,3.678,6.3,160
+X-C5+C2>LC1+LC4,express,Dorm_C5 → Dorm_C2 → Lecture → LC4_Opp,3.78,6.4,256
+X-C2+C9>SC1,express,Dorm_C2 → Dorm_C9 → SC1,3.142,5.2,224
+X-C2+C9>SC1+SC3,express,Dorm_C2 → Dorm_C9 → SC1 → SC2,3.584,6.1,238
+X-C2+C9>SC1+SOC,express,Dorm_C2 → Dorm_C9 → SC1 → Social,3.352,5.8,247
+X-C2+C9>SOC+SC3,express,Dorm_C2 → Dorm_C9 → Station11 → SC2,3.303,5.7,37
+X-C2+C9>LC4+LC3,express,Dorm_C2 → Dorm_C9 → LC4 → LC3_Opp,3.875,6.6,574
+X-C2+C9>LC1+LC3,express,Dorm_C2 → Dorm_C9 → Lecture → LC3_Opp,3.772,6.4,259
+X-C2+C9>LC1+LC4,express,Dorm_C2 → Dorm_C9 → Lecture → LC4,3.875,6.6,351

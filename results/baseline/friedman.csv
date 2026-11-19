@@ -1,0 +1,5 @@
+﻿method,mean_rank (1 = fewest late),friedman_chi2,friedman_p
+old-best,2.0,70.2,3.867512793106833e-15
+old-mid,3.8,70.2,3.867512793106833e-15
+old-worst,3.2,70.2,3.867512793106833e-15
+old-30bus,1.0,70.2,3.867512793106833e-15

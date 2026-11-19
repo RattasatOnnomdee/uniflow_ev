@@ -1,0 +1,1125 @@
+﻿student_id,program,year,has_timetable,dorm,home_stop,alt_stop
+S0001,เคมี,1,True,C02,Dorm_C2,Dorm_C2_Opp
+S0002,เคมี,1,True,E01,Green,Green_LC1
+S0003,เคมี,1,True,C03,Dorm_C2,Dorm_C2_Opp
+S0004,เคมี,1,True,F07,Green,Green_LC1
+S0005,เคมี,1,True,C02,Dorm_C2,Dorm_C2_Opp
+S0006,เคมี,1,True,C05,Dorm_C5,Dorm_C5_Opp
+S0007,เคมี,1,True,M01,Green,Green_LC1
+S0008,เคมี,1,True,C09,Dorm_C9,Dorm_C9_Opp
+S0009,เคมี,1,True,C11,Dorm_C9,Dorm_C9_Opp
+S0010,เคมี,1,True,F05,Green,Green_LC1
+S0011,เคมี,1,True,C04,Dorm_C5,Dorm_C5_Opp
+S0012,เคมี,1,True,B03,Dorm,
+S0013,เคมี,1,True,B04,Dorm,
+S0014,เคมี,1,True,E01,Green,Green_LC1
+S0015,เคมี,1,True,F03,Green,Green_LC1
+S0016,เคมี,1,True,M01,Green,Green_LC1
+S0017,เคมี,1,True,B04,Dorm,
+S0018,เคมี,1,True,F06,Green,Green_LC1
+S0019,เคมี,1,True,C09,Dorm_C9,Dorm_C9_Opp
+S0020,เคมี,1,True,M01,Green,Green_LC1
+S0021,เคมี,1,True,C06,Dorm_C5,Dorm_C5_Opp
+S0022,เคมี,1,True,F05,Green,Green_LC1
+S0023,เคมี,1,True,B08,Dorm,
+S0024,เคมี,1,True,C02,Dorm_C2,Dorm_C2_Opp
+S0025,เคมี,1,True,C05,Dorm_C5,Dorm_C5_Opp
+S0026,เคมี,1,True,M02,Green,Green_LC1
+S0027,เคมี,2,True,B08,Dorm,
+S0028,เคมี,2,True,B06,Dorm,
+S0029,เคมี,2,True,B06,Dorm,
+S0030,เคมี,2,True,E01,Green,Green_LC1
+S0031,เคมี,2,True,B06,Dorm,
+S0032,เคมี,2,True,E02,Green,Green_LC1
+S0033,เคมี,2,True,C06,Dorm_C5,Dorm_C5_Opp
+S0034,เคมี,2,True,C02,Dorm_C2,Dorm_C2_Opp
+S0035,เคมี,2,True,E02,Green,Green_LC1
+S0036,เคมี,2,True,C04,Dorm_C5,Dorm_C5_Opp
+S0037,เคมี,2,True,C01,Dorm_C1,Station17
+S0038,เคมี,2,True,C08,Dorm_C9,Dorm_C9_Opp
+S0039,เคมี,2,True,C07,Dorm_C9,Dorm_C9_Opp
+S0040,เคมี,2,True,C07,Dorm_C9,Dorm_C9_Opp
+S0041,เคมี,2,True,M02,Green,Green_LC1
+S0042,เคมี,2,True,F06,Green,Green_LC1
+S0043,เคมี,2,True,C11,Dorm_C9,Dorm_C9_Opp
+S0044,เคมี,2,True,C04,Dorm_C5,Dorm_C5_Opp
+S0045,เคมี,2,True,B03,Dorm,
+S0046,เคมี,2,True,C03,Dorm_C2,Dorm_C2_Opp
+S0047,เคมี,2,True,C04,Dorm_C5,Dorm_C5_Opp
+S0048,เคมี,2,True,F04,Green,Green_LC1
+S0049,เคมี,2,True,F05,Green,Green_LC1
+S0050,เคมี,2,True,B08,Dorm,
+S0051,เคมี,2,True,B03,Dorm,
+S0052,เคมี,2,True,M02,Green,Green_LC1
+S0053,เคมี,3,True,C04,Dorm_C5,Dorm_C5_Opp
+S0054,เคมี,3,True,B06,Dorm,
+S0055,เคมี,3,True,B05,Dorm,
+S0056,เคมี,3,True,C05,Dorm_C5,Dorm_C5_Opp
+S0057,เคมี,3,True,F03,Green,Green_LC1
+S0058,เคมี,3,True,F07,Green,Green_LC1
+S0059,เคมี,3,True,C04,Dorm_C5,Dorm_C5_Opp
+S0060,เคมี,3,True,C01,Dorm_C1,Station17
+S0061,เคมี,3,True,E02,Green,Green_LC1
+S0062,เคมี,3,True,C06,Dorm_C5,Dorm_C5_Opp
+S0063,เคมี,3,True,F07,Green,Green_LC1
+S0064,เคมี,3,True,C08,Dorm_C9,Dorm_C9_Opp
+S0065,เคมี,3,True,C08,Dorm_C9,Dorm_C9_Opp
+S0066,เคมี,3,True,B06,Dorm,
+S0067,เคมี,3,True,M01,Green,Green_LC1
+S0068,เคมี,3,True,F04,Green,Green_LC1
+S0069,เคมี,3,True,F03,Green,Green_LC1
+S0070,เคมี,3,True,M01,Green,Green_LC1
+S0071,เคมี,3,True,C04,Dorm_C5,Dorm_C5_Opp
+S0072,เคมี,3,True,F04,Green,Green_LC1
+S0073,เคมี,3,True,B08,Dorm,
+S0074,เคมี,3,True,C02,Dorm_C2,Dorm_C2_Opp
+S0075,เคมี,3,True,M01,Green,Green_LC1
+S0076,เคมี,3,True,M01,Green,Green_LC1
+S0077,เคมี,3,True,E01,Green,Green_LC1
+S0078,เคมี,3,True,F07,Green,Green_LC1
+S0079,เคมี,4,True,F03,Green,Green_LC1
+S0080,เคมี,4,True,F07,Green,Green_LC1
+S0081,เคมี,4,True,B06,Dorm,
+S0082,เคมี,4,True,M01,Green,Green_LC1
+S0083,เคมี,4,True,C05,Dorm_C5,Dorm_C5_Opp
+S0084,เคมี,4,True,C07,Dorm_C9,Dorm_C9_Opp
+S0085,เคมี,4,True,B03,Dorm,
+S0086,เคมี,4,True,M01,Green,Green_LC1
+S0087,เคมี,4,True,C10,Dorm_C9,Dorm_C9_Opp
+S0088,เคมี,4,True,C11,Dorm_C9,Dorm_C9_Opp
+S0089,เคมี,4,True,C02,Dorm_C2,Dorm_C2_Opp
+S0090,เคมี,4,True,C01,Dorm_C1,Station17
+S0091,เคมี,4,True,E02,Green,Green_LC1
+S0092,เคมี,4,True,B07,Dorm,
+S0093,เคมี,4,True,B05,Dorm,
+S0094,เคมี,4,True,M01,Green,Green_LC1
+S0095,เคมี,4,True,C05,Dorm_C5,Dorm_C5_Opp
+S0096,เคมี,4,True,C11,Dorm_C9,Dorm_C9_Opp
+S0097,เคมี,4,True,M01,Green,Green_LC1
+S0098,เคมี,4,True,B04,Dorm,
+S0099,เคมี,4,True,B05,Dorm,
+S0100,เคมี,4,True,C09,Dorm_C9,Dorm_C9_Opp
+S0101,เคมี,4,True,B06,Dorm,
+S0102,เคมี,4,True,F07,Green,Green_LC1
+S0103,เคมี,4,True,C06,Dorm_C5,Dorm_C5_Opp
+S0104,ฟิสิกส์,1,True,C11,Dorm_C9,Dorm_C9_Opp
+S0105,ฟิสิกส์,1,True,M02,Green,Green_LC1
+S0106,ฟิสิกส์,1,True,B04,Dorm,
+S0107,ฟิสิกส์,1,True,F05,Green,Green_LC1
+S0108,ฟิสิกส์,1,True,E01,Green,Green_LC1
+S0109,ฟิสิกส์,1,True,C07,Dorm_C9,Dorm_C9_Opp
+S0110,ฟิสิกส์,1,True,C09,Dorm_C9,Dorm_C9_Opp
+S0111,ฟิสิกส์,1,True,C01,Dorm_C1,Station17
+S0112,ฟิสิกส์,1,True,F04,Green,Green_LC1
+S0113,ฟิสิกส์,1,True,C07,Dorm_C9,Dorm_C9_Opp
+S0114,ฟิสิกส์,1,True,C09,Dorm_C9,Dorm_C9_Opp
+S0115,ฟิสิกส์,1,True,B03,Dorm,
+S0116,ฟิสิกส์,1,True,C04,Dorm_C5,Dorm_C5_Opp
+S0117,ฟิสิกส์,1,True,C02,Dorm_C2,Dorm_C2_Opp
+S0118,ฟิสิกส์,1,True,C05,Dorm_C5,Dorm_C5_Opp
+S0119,ฟิสิกส์,1,True,E02,Green,Green_LC1
+S0120,ฟิสิกส์,1,True,M02,Green,Green_LC1
+S0121,ฟิสิกส์,1,True,B05,Dorm,
+S0122,ฟิสิกส์,1,True,F06,Green,Green_LC1
+S0123,ฟิสิกส์,1,True,C05,Dorm_C5,Dorm_C5_Opp
+S0124,ฟิสิกส์,1,True,C09,Dorm_C9,Dorm_C9_Opp
+S0125,ฟิสิกส์,1,True,C04,Dorm_C5,Dorm_C5_Opp
+S0126,ฟิสิกส์,1,True,F05,Green,Green_LC1
+S0127,ฟิสิกส์,1,True,C01,Dorm_C1,Station17
+S0128,ฟิสิกส์,1,True,C06,Dorm_C5,Dorm_C5_Opp
+S0129,ฟิสิกส์,1,True,C11,Dorm_C9,Dorm_C9_Opp
+S0130,ฟิสิกส์,2,True,M02,Green,Green_LC1
+S0131,ฟิสิกส์,2,True,E01,Green,Green_LC1
+S0132,ฟิสิกส์,2,True,B06,Dorm,
+S0133,ฟิสิกส์,2,True,E01,Green,Green_LC1
+S0134,ฟิสิกส์,2,True,F03,Green,Green_LC1
+S0135,ฟิสิกส์,2,True,B06,Dorm,
+S0136,ฟิสิกส์,2,True,C10,Dorm_C9,Dorm_C9_Opp
+S0137,ฟิสิกส์,2,True,C07,Dorm_C9,Dorm_C9_Opp
+S0138,ฟิสิกส์,2,True,C07,Dorm_C9,Dorm_C9_Opp
+S0139,ฟิสิกส์,2,True,F03,Green,Green_LC1
+S0140,ฟิสิกส์,2,True,C04,Dorm_C5,Dorm_C5_Opp
+S0141,ฟิสิกส์,2,True,F03,Green,Green_LC1
+S0142,ฟิสิกส์,2,True,B04,Dorm,
+S0143,ฟิสิกส์,2,True,B08,Dorm,
+S0144,ฟิสิกส์,2,True,C01,Dorm_C1,Station17
+S0145,ฟิสิกส์,2,True,B07,Dorm,
+S0146,ฟิสิกส์,2,True,C02,Dorm_C2,Dorm_C2_Opp
+S0147,ฟิสิกส์,2,True,C07,Dorm_C9,Dorm_C9_Opp
+S0148,ฟิสิกส์,2,True,B06,Dorm,
+S0149,ฟิสิกส์,2,True,B07,Dorm,
+S0150,ฟิสิกส์,2,True,C02,Dorm_C2,Dorm_C2_Opp
+S0151,ฟิสิกส์,2,True,B07,Dorm,
+S0152,ฟิสิกส์,2,True,M01,Green,Green_LC1
+S0153,ฟิสิกส์,2,True,C07,Dorm_C9,Dorm_C9_Opp
+S0154,ฟิสิกส์,2,True,F07,Green,Green_LC1
+S0155,ฟิสิกส์,2,True,F06,Green,Green_LC1
+S0156,ฟิสิกส์,3,True,B03,Dorm,
+S0157,ฟิสิกส์,3,True,C03,Dorm_C2,Dorm_C2_Opp
+S0158,ฟิสิกส์,3,True,C01,Dorm_C1,Station17
+S0159,ฟิสิกส์,3,True,C11,Dorm_C9,Dorm_C9_Opp
+S0160,ฟิสิกส์,3,True,C11,Dorm_C9,Dorm_C9_Opp
+S0161,ฟิสิกส์,3,True,E01,Green,Green_LC1
+S0162,ฟิสิกส์,3,True,B05,Dorm,
+S0163,ฟิสิกส์,3,True,M01,Green,Green_LC1
+S0164,ฟิสิกส์,3,True,C10,Dorm_C9,Dorm_C9_Opp
+S0165,ฟิสิกส์,3,True,C07,Dorm_C9,Dorm_C9_Opp
+S0166,ฟิสิกส์,3,True,C10,Dorm_C9,Dorm_C9_Opp
+S0167,ฟิสิกส์,3,True,C08,Dorm_C9,Dorm_C9_Opp
+S0168,ฟิสิกส์,3,True,B06,Dorm,
+S0169,ฟิสิกส์,3,True,C08,Dorm_C9,Dorm_C9_Opp
+S0170,ฟิสิกส์,3,True,M02,Green,Green_LC1
+S0171,ฟิสิกส์,3,True,B05,Dorm,
+S0172,ฟิสิกส์,3,True,C04,Dorm_C5,Dorm_C5_Opp
+S0173,ฟิสิกส์,3,True,B07,Dorm,
+S0174,ฟิสิกส์,3,True,E02,Green,Green_LC1
+S0175,ฟิสิกส์,3,True,C11,Dorm_C9,Dorm_C9_Opp
+S0176,ฟิสิกส์,3,True,C07,Dorm_C9,Dorm_C9_Opp
+S0177,ฟิสิกส์,3,True,M01,Green,Green_LC1
+S0178,ฟิสิกส์,3,True,F05,Green,Green_LC1
+S0179,ฟิสิกส์,3,True,C02,Dorm_C2,Dorm_C2_Opp
+S0180,ฟิสิกส์,3,True,B07,Dorm,
+S0181,ฟิสิกส์,3,True,C11,Dorm_C9,Dorm_C9_Opp
+S0182,ฟิสิกส์,4,True,C10,Dorm_C9,Dorm_C9_Opp
+S0183,ฟิสิกส์,4,True,F04,Green,Green_LC1
+S0184,ฟิสิกส์,4,True,C05,Dorm_C5,Dorm_C5_Opp
+S0185,ฟิสิกส์,4,True,B04,Dorm,
+S0186,ฟิสิกส์,4,True,C09,Dorm_C9,Dorm_C9_Opp
+S0187,ฟิสิกส์,4,True,C03,Dorm_C2,Dorm_C2_Opp
+S0188,ฟิสิกส์,4,True,E02,Green,Green_LC1
+S0189,ฟิสิกส์,4,True,M01,Green,Green_LC1
+S0190,ฟิสิกส์,4,True,C09,Dorm_C9,Dorm_C9_Opp
+S0191,ฟิสิกส์,4,True,C11,Dorm_C9,Dorm_C9_Opp
+S0192,ฟิสิกส์,4,True,B03,Dorm,
+S0193,ฟิสิกส์,4,True,B06,Dorm,
+S0194,ฟิสิกส์,4,True,B03,Dorm,
+S0195,ฟิสิกส์,4,True,C07,Dorm_C9,Dorm_C9_Opp
+S0196,ฟิสิกส์,4,True,C08,Dorm_C9,Dorm_C9_Opp
+S0197,ฟิสิกส์,4,True,F07,Green,Green_LC1
+S0198,ฟิสิกส์,4,True,F04,Green,Green_LC1
+S0199,ฟิสิกส์,4,True,C04,Dorm_C5,Dorm_C5_Opp
+S0200,ฟิสิกส์,4,True,C04,Dorm_C5,Dorm_C5_Opp
+S0201,ฟิสิกส์,4,True,F05,Green,Green_LC1
+S0202,ฟิสิกส์,4,True,F05,Green,Green_LC1
+S0203,ฟิสิกส์,4,True,M02,Green,Green_LC1
+S0204,ฟิสิกส์,4,True,F07,Green,Green_LC1
+S0205,ฟิสิกส์,4,True,C10,Dorm_C9,Dorm_C9_Opp
+S0206,ฟิสิกส์,4,True,E02,Green,Green_LC1
+S0207,ฟิสิกส์อิเล็กทรอนิกส์,1,True,C08,Dorm_C9,Dorm_C9_Opp
+S0208,ฟิสิกส์อิเล็กทรอนิกส์,1,True,B03,Dorm,
+S0209,ฟิสิกส์อิเล็กทรอนิกส์,1,True,F07,Green,Green_LC1
+S0210,ฟิสิกส์อิเล็กทรอนิกส์,1,True,C11,Dorm_C9,Dorm_C9_Opp
+S0211,ฟิสิกส์อิเล็กทรอนิกส์,1,True,F04,Green,Green_LC1
+S0212,ฟิสิกส์อิเล็กทรอนิกส์,1,True,C03,Dorm_C2,Dorm_C2_Opp
+S0213,ฟิสิกส์อิเล็กทรอนิกส์,1,True,F03,Green,Green_LC1
+S0214,ฟิสิกส์อิเล็กทรอนิกส์,1,True,B07,Dorm,
+S0215,ฟิสิกส์อิเล็กทรอนิกส์,1,True,C11,Dorm_C9,Dorm_C9_Opp
+S0216,ฟิสิกส์อิเล็กทรอนิกส์,1,True,C08,Dorm_C9,Dorm_C9_Opp
+S0217,ฟิสิกส์อิเล็กทรอนิกส์,1,True,C05,Dorm_C5,Dorm_C5_Opp
+S0218,ฟิสิกส์อิเล็กทรอนิกส์,1,True,E02,Green,Green_LC1
+S0219,ฟิสิกส์อิเล็กทรอนิกส์,1,True,F04,Green,Green_LC1
+S0220,ฟิสิกส์อิเล็กทรอนิกส์,1,True,E02,Green,Green_LC1
+S0221,ฟิสิกส์อิเล็กทรอนิกส์,1,True,F05,Green,Green_LC1
+S0222,ฟิสิกส์อิเล็กทรอนิกส์,1,True,C02,Dorm_C2,Dorm_C2_Opp
+S0223,ฟิสิกส์อิเล็กทรอนิกส์,1,True,B07,Dorm,
+S0224,ฟิสิกส์อิเล็กทรอนิกส์,1,True,C02,Dorm_C2,Dorm_C2_Opp
+S0225,ฟิสิกส์อิเล็กทรอนิกส์,1,True,B05,Dorm,
+S0226,ฟิสิกส์อิเล็กทรอนิกส์,1,True,B03,Dorm,
+S0227,ฟิสิกส์อิเล็กทรอนิกส์,1,True,F06,Green,Green_LC1
+S0228,ฟิสิกส์อิเล็กทรอนิกส์,1,True,B07,Dorm,
+S0229,ฟิสิกส์อิเล็กทรอนิกส์,1,True,C06,Dorm_C5,Dorm_C5_Opp
+S0230,ฟิสิกส์อิเล็กทรอนิกส์,1,True,M02,Green,Green_LC1
+S0231,ฟิสิกส์อิเล็กทรอนิกส์,1,True,C03,Dorm_C2,Dorm_C2_Opp
+S0232,ฟิสิกส์อิเล็กทรอนิกส์,1,True,C09,Dorm_C9,Dorm_C9_Opp
+S0233,ฟิสิกส์อิเล็กทรอนิกส์,2,True,B06,Dorm,
+S0234,ฟิสิกส์อิเล็กทรอนิกส์,2,True,F05,Green,Green_LC1
+S0235,ฟิสิกส์อิเล็กทรอนิกส์,2,True,B07,Dorm,
+S0236,ฟิสิกส์อิเล็กทรอนิกส์,2,True,C07,Dorm_C9,Dorm_C9_Opp
+S0237,ฟิสิกส์อิเล็กทรอนิกส์,2,True,M01,Green,Green_LC1
+S0238,ฟิสิกส์อิเล็กทรอนิกส์,2,True,C08,Dorm_C9,Dorm_C9_Opp
+S0239,ฟิสิกส์อิเล็กทรอนิกส์,2,True,C07,Dorm_C9,Dorm_C9_Opp
+S0240,ฟิสิกส์อิเล็กทรอนิกส์,2,True,B06,Dorm,
+S0241,ฟิสิกส์อิเล็กทรอนิกส์,2,True,C02,Dorm_C2,Dorm_C2_Opp
+S0242,ฟิสิกส์อิเล็กทรอนิกส์,2,True,C02,Dorm_C2,Dorm_C2_Opp
+S0243,ฟิสิกส์อิเล็กทรอนิกส์,2,True,C02,Dorm_C2,Dorm_C2_Opp
+S0244,ฟิสิกส์อิเล็กทรอนิกส์,2,True,F07,Green,Green_LC1
+S0245,ฟิสิกส์อิเล็กทรอนิกส์,2,True,E01,Green,Green_LC1
+S0246,ฟิสิกส์อิเล็กทรอนิกส์,2,True,B06,Dorm,
+S0247,ฟิสิกส์อิเล็กทรอนิกส์,2,True,B04,Dorm,
+S0248,ฟิสิกส์อิเล็กทรอนิกส์,2,True,B07,Dorm,
+S0249,ฟิสิกส์อิเล็กทรอนิกส์,2,True,E01,Green,Green_LC1
+S0250,ฟิสิกส์อิเล็กทรอนิกส์,2,True,E02,Green,Green_LC1
+S0251,ฟิสิกส์อิเล็กทรอนิกส์,2,True,F05,Green,Green_LC1
+S0252,ฟิสิกส์อิเล็กทรอนิกส์,2,True,C09,Dorm_C9,Dorm_C9_Opp
+S0253,ฟิสิกส์อิเล็กทรอนิกส์,2,True,B08,Dorm,
+S0254,ฟิสิกส์อิเล็กทรอนิกส์,2,True,C03,Dorm_C2,Dorm_C2_Opp
+S0255,ฟิสิกส์อิเล็กทรอนิกส์,2,True,F07,Green,Green_LC1
+S0256,ฟิสิกส์อิเล็กทรอนิกส์,2,True,F04,Green,Green_LC1
+S0257,ฟิสิกส์อิเล็กทรอนิกส์,2,True,B03,Dorm,
+S0258,ฟิสิกส์อิเล็กทรอนิกส์,2,True,B06,Dorm,
+S0259,ฟิสิกส์อิเล็กทรอนิกส์,3,True,C03,Dorm_C2,Dorm_C2_Opp
+S0260,ฟิสิกส์อิเล็กทรอนิกส์,3,True,C09,Dorm_C9,Dorm_C9_Opp
+S0261,ฟิสิกส์อิเล็กทรอนิกส์,3,True,C07,Dorm_C9,Dorm_C9_Opp
+S0262,ฟิสิกส์อิเล็กทรอนิกส์,3,True,C07,Dorm_C9,Dorm_C9_Opp
+S0263,ฟิสิกส์อิเล็กทรอนิกส์,3,True,C02,Dorm_C2,Dorm_C2_Opp
+S0264,ฟิสิกส์อิเล็กทรอนิกส์,3,True,C06,Dorm_C5,Dorm_C5_Opp
+S0265,ฟิสิกส์อิเล็กทรอนิกส์,3,True,C11,Dorm_C9,Dorm_C9_Opp
+S0266,ฟิสิกส์อิเล็กทรอนิกส์,3,True,C06,Dorm_C5,Dorm_C5_Opp
+S0267,ฟิสิกส์อิเล็กทรอนิกส์,3,True,C08,Dorm_C9,Dorm_C9_Opp
+S0268,ฟิสิกส์อิเล็กทรอนิกส์,3,True,B04,Dorm,
+S0269,ฟิสิกส์อิเล็กทรอนิกส์,3,True,B08,Dorm,
+S0270,ฟิสิกส์อิเล็กทรอนิกส์,3,True,C06,Dorm_C5,Dorm_C5_Opp
+S0271,ฟิสิกส์อิเล็กทรอนิกส์,3,True,B04,Dorm,
+S0272,ฟิสิกส์อิเล็กทรอนิกส์,3,True,C02,Dorm_C2,Dorm_C2_Opp
+S0273,ฟิสิกส์อิเล็กทรอนิกส์,3,True,B07,Dorm,
+S0274,ฟิสิกส์อิเล็กทรอนิกส์,3,True,F06,Green,Green_LC1
+S0275,ฟิสิกส์อิเล็กทรอนิกส์,3,True,B07,Dorm,
+S0276,ฟิสิกส์อิเล็กทรอนิกส์,3,True,C03,Dorm_C2,Dorm_C2_Opp
+S0277,ฟิสิกส์อิเล็กทรอนิกส์,3,True,C06,Dorm_C5,Dorm_C5_Opp
+S0278,ฟิสิกส์อิเล็กทรอนิกส์,3,True,C05,Dorm_C5,Dorm_C5_Opp
+S0279,ฟิสิกส์อิเล็กทรอนิกส์,3,True,F04,Green,Green_LC1
+S0280,ฟิสิกส์อิเล็กทรอนิกส์,3,True,B05,Dorm,
+S0281,ฟิสิกส์อิเล็กทรอนิกส์,3,True,C06,Dorm_C5,Dorm_C5_Opp
+S0282,ฟิสิกส์อิเล็กทรอนิกส์,3,True,M01,Green,Green_LC1
+S0283,ฟิสิกส์อิเล็กทรอนิกส์,3,True,E02,Green,Green_LC1
+S0284,ฟิสิกส์อิเล็กทรอนิกส์,4,True,E01,Green,Green_LC1
+S0285,ฟิสิกส์อิเล็กทรอนิกส์,4,True,F06,Green,Green_LC1
+S0286,ฟิสิกส์อิเล็กทรอนิกส์,4,True,C06,Dorm_C5,Dorm_C5_Opp
+S0287,ฟิสิกส์อิเล็กทรอนิกส์,4,True,F07,Green,Green_LC1
+S0288,ฟิสิกส์อิเล็กทรอนิกส์,4,True,C09,Dorm_C9,Dorm_C9_Opp
+S0289,ฟิสิกส์อิเล็กทรอนิกส์,4,True,F03,Green,Green_LC1
+S0290,ฟิสิกส์อิเล็กทรอนิกส์,4,True,C09,Dorm_C9,Dorm_C9_Opp
+S0291,ฟิสิกส์อิเล็กทรอนิกส์,4,True,C11,Dorm_C9,Dorm_C9_Opp
+S0292,ฟิสิกส์อิเล็กทรอนิกส์,4,True,B07,Dorm,
+S0293,ฟิสิกส์อิเล็กทรอนิกส์,4,True,B05,Dorm,
+S0294,ฟิสิกส์อิเล็กทรอนิกส์,4,True,C03,Dorm_C2,Dorm_C2_Opp
+S0295,ฟิสิกส์อิเล็กทรอนิกส์,4,True,F04,Green,Green_LC1
+S0296,ฟิสิกส์อิเล็กทรอนิกส์,4,True,B03,Dorm,
+S0297,ฟิสิกส์อิเล็กทรอนิกส์,4,True,C09,Dorm_C9,Dorm_C9_Opp
+S0298,ฟิสิกส์อิเล็กทรอนิกส์,4,True,C11,Dorm_C9,Dorm_C9_Opp
+S0299,ฟิสิกส์อิเล็กทรอนิกส์,4,True,C03,Dorm_C2,Dorm_C2_Opp
+S0300,ฟิสิกส์อิเล็กทรอนิกส์,4,True,B03,Dorm,
+S0301,ฟิสิกส์อิเล็กทรอนิกส์,4,True,C01,Dorm_C1,Station17
+S0302,ฟิสิกส์อิเล็กทรอนิกส์,4,True,C03,Dorm_C2,Dorm_C2_Opp
+S0303,ฟิสิกส์อิเล็กทรอนิกส์,4,True,B06,Dorm,
+S0304,ฟิสิกส์อิเล็กทรอนิกส์,4,True,E01,Green,Green_LC1
+S0305,ฟิสิกส์อิเล็กทรอนิกส์,4,True,E01,Green,Green_LC1
+S0306,ฟิสิกส์อิเล็กทรอนิกส์,4,True,C10,Dorm_C9,Dorm_C9_Opp
+S0307,ฟิสิกส์อิเล็กทรอนิกส์,4,True,C09,Dorm_C9,Dorm_C9_Opp
+S0308,ฟิสิกส์อิเล็กทรอนิกส์,4,True,C03,Dorm_C2,Dorm_C2_Opp
+S0309,วิทยาศาสตร์สิ่งแวดล้อม,1,True,M02,Green,Green_LC1
+S0310,วิทยาศาสตร์สิ่งแวดล้อม,1,True,C06,Dorm_C5,Dorm_C5_Opp
+S0311,วิทยาศาสตร์สิ่งแวดล้อม,1,True,F03,Green,Green_LC1
+S0312,วิทยาศาสตร์สิ่งแวดล้อม,1,True,B03,Dorm,
+S0313,วิทยาศาสตร์สิ่งแวดล้อม,1,True,C09,Dorm_C9,Dorm_C9_Opp
+S0314,วิทยาศาสตร์สิ่งแวดล้อม,1,True,E02,Green,Green_LC1
+S0315,วิทยาศาสตร์สิ่งแวดล้อม,1,True,C07,Dorm_C9,Dorm_C9_Opp
+S0316,วิทยาศาสตร์สิ่งแวดล้อม,1,True,C03,Dorm_C2,Dorm_C2_Opp
+S0317,วิทยาศาสตร์สิ่งแวดล้อม,1,True,C11,Dorm_C9,Dorm_C9_Opp
+S0318,วิทยาศาสตร์สิ่งแวดล้อม,1,True,C02,Dorm_C2,Dorm_C2_Opp
+S0319,วิทยาศาสตร์สิ่งแวดล้อม,1,True,M02,Green,Green_LC1
+S0320,วิทยาศาสตร์สิ่งแวดล้อม,1,True,C07,Dorm_C9,Dorm_C9_Opp
+S0321,วิทยาศาสตร์สิ่งแวดล้อม,1,True,F06,Green,Green_LC1
+S0322,วิทยาศาสตร์สิ่งแวดล้อม,1,True,F05,Green,Green_LC1
+S0323,วิทยาศาสตร์สิ่งแวดล้อม,1,True,B06,Dorm,
+S0324,วิทยาศาสตร์สิ่งแวดล้อม,1,True,C08,Dorm_C9,Dorm_C9_Opp
+S0325,วิทยาศาสตร์สิ่งแวดล้อม,1,True,C04,Dorm_C5,Dorm_C5_Opp
+S0326,วิทยาศาสตร์สิ่งแวดล้อม,1,True,B03,Dorm,
+S0327,วิทยาศาสตร์สิ่งแวดล้อม,1,True,C06,Dorm_C5,Dorm_C5_Opp
+S0328,วิทยาศาสตร์สิ่งแวดล้อม,1,True,C11,Dorm_C9,Dorm_C9_Opp
+S0329,วิทยาศาสตร์สิ่งแวดล้อม,1,True,F05,Green,Green_LC1
+S0330,วิทยาศาสตร์สิ่งแวดล้อม,1,True,F05,Green,Green_LC1
+S0331,วิทยาศาสตร์สิ่งแวดล้อม,1,True,C01,Dorm_C1,Station17
+S0332,วิทยาศาสตร์สิ่งแวดล้อม,1,True,B08,Dorm,
+S0333,วิทยาศาสตร์สิ่งแวดล้อม,1,True,B06,Dorm,
+S0334,วิทยาศาสตร์สิ่งแวดล้อม,1,True,B04,Dorm,
+S0335,วิทยาศาสตร์สิ่งแวดล้อม,2,True,F06,Green,Green_LC1
+S0336,วิทยาศาสตร์สิ่งแวดล้อม,2,True,C10,Dorm_C9,Dorm_C9_Opp
+S0337,วิทยาศาสตร์สิ่งแวดล้อม,2,True,C06,Dorm_C5,Dorm_C5_Opp
+S0338,วิทยาศาสตร์สิ่งแวดล้อม,2,True,C07,Dorm_C9,Dorm_C9_Opp
+S0339,วิทยาศาสตร์สิ่งแวดล้อม,2,True,B08,Dorm,
+S0340,วิทยาศาสตร์สิ่งแวดล้อม,2,True,B04,Dorm,
+S0341,วิทยาศาสตร์สิ่งแวดล้อม,2,True,E01,Green,Green_LC1
+S0342,วิทยาศาสตร์สิ่งแวดล้อม,2,True,C08,Dorm_C9,Dorm_C9_Opp
+S0343,วิทยาศาสตร์สิ่งแวดล้อม,2,True,E01,Green,Green_LC1
+S0344,วิทยาศาสตร์สิ่งแวดล้อม,2,True,C01,Dorm_C1,Station17
+S0345,วิทยาศาสตร์สิ่งแวดล้อม,2,True,C01,Dorm_C1,Station17
+S0346,วิทยาศาสตร์สิ่งแวดล้อม,2,True,C03,Dorm_C2,Dorm_C2_Opp
+S0347,วิทยาศาสตร์สิ่งแวดล้อม,2,True,B05,Dorm,
+S0348,วิทยาศาสตร์สิ่งแวดล้อม,2,True,B07,Dorm,
+S0349,วิทยาศาสตร์สิ่งแวดล้อม,2,True,C03,Dorm_C2,Dorm_C2_Opp
+S0350,วิทยาศาสตร์สิ่งแวดล้อม,2,True,F07,Green,Green_LC1
+S0351,วิทยาศาสตร์สิ่งแวดล้อม,2,True,C02,Dorm_C2,Dorm_C2_Opp
+S0352,วิทยาศาสตร์สิ่งแวดล้อม,2,True,C08,Dorm_C9,Dorm_C9_Opp
+S0353,วิทยาศาสตร์สิ่งแวดล้อม,2,True,B04,Dorm,
+S0354,วิทยาศาสตร์สิ่งแวดล้อม,2,True,F03,Green,Green_LC1
+S0355,วิทยาศาสตร์สิ่งแวดล้อม,2,True,C03,Dorm_C2,Dorm_C2_Opp
+S0356,วิทยาศาสตร์สิ่งแวดล้อม,2,True,F03,Green,Green_LC1
+S0357,วิทยาศาสตร์สิ่งแวดล้อม,2,True,E02,Green,Green_LC1
+S0358,วิทยาศาสตร์สิ่งแวดล้อม,2,True,C09,Dorm_C9,Dorm_C9_Opp
+S0359,วิทยาศาสตร์สิ่งแวดล้อม,2,True,C04,Dorm_C5,Dorm_C5_Opp
+S0360,วิทยาศาสตร์สิ่งแวดล้อม,2,True,C11,Dorm_C9,Dorm_C9_Opp
+S0361,วิทยาศาสตร์สิ่งแวดล้อม,3,True,M01,Green,Green_LC1
+S0362,วิทยาศาสตร์สิ่งแวดล้อม,3,True,M02,Green,Green_LC1
+S0363,วิทยาศาสตร์สิ่งแวดล้อม,3,True,C09,Dorm_C9,Dorm_C9_Opp
+S0364,วิทยาศาสตร์สิ่งแวดล้อม,3,True,C07,Dorm_C9,Dorm_C9_Opp
+S0365,วิทยาศาสตร์สิ่งแวดล้อม,3,True,C10,Dorm_C9,Dorm_C9_Opp
+S0366,วิทยาศาสตร์สิ่งแวดล้อม,3,True,B03,Dorm,
+S0367,วิทยาศาสตร์สิ่งแวดล้อม,3,True,C01,Dorm_C1,Station17
+S0368,วิทยาศาสตร์สิ่งแวดล้อม,3,True,B07,Dorm,
+S0369,วิทยาศาสตร์สิ่งแวดล้อม,3,True,B04,Dorm,
+S0370,วิทยาศาสตร์สิ่งแวดล้อม,3,True,C10,Dorm_C9,Dorm_C9_Opp
+S0371,วิทยาศาสตร์สิ่งแวดล้อม,3,True,F05,Green,Green_LC1
+S0372,วิทยาศาสตร์สิ่งแวดล้อม,3,True,M01,Green,Green_LC1
+S0373,วิทยาศาสตร์สิ่งแวดล้อม,3,True,F07,Green,Green_LC1
+S0374,วิทยาศาสตร์สิ่งแวดล้อม,3,True,F04,Green,Green_LC1
+S0375,วิทยาศาสตร์สิ่งแวดล้อม,3,True,M01,Green,Green_LC1
+S0376,วิทยาศาสตร์สิ่งแวดล้อม,3,True,C01,Dorm_C1,Station17
+S0377,วิทยาศาสตร์สิ่งแวดล้อม,3,True,C10,Dorm_C9,Dorm_C9_Opp
+S0378,วิทยาศาสตร์สิ่งแวดล้อม,3,True,C10,Dorm_C9,Dorm_C9_Opp
+S0379,วิทยาศาสตร์สิ่งแวดล้อม,3,True,C08,Dorm_C9,Dorm_C9_Opp
+S0380,วิทยาศาสตร์สิ่งแวดล้อม,3,True,M02,Green,Green_LC1
+S0381,วิทยาศาสตร์สิ่งแวดล้อม,3,True,B08,Dorm,
+S0382,วิทยาศาสตร์สิ่งแวดล้อม,3,True,C10,Dorm_C9,Dorm_C9_Opp
+S0383,วิทยาศาสตร์สิ่งแวดล้อม,3,True,C09,Dorm_C9,Dorm_C9_Opp
+S0384,วิทยาศาสตร์สิ่งแวดล้อม,3,True,C10,Dorm_C9,Dorm_C9_Opp
+S0385,วิทยาศาสตร์สิ่งแวดล้อม,3,True,C02,Dorm_C2,Dorm_C2_Opp
+S0386,วิทยาศาสตร์สิ่งแวดล้อม,4,True,B08,Dorm,
+S0387,วิทยาศาสตร์สิ่งแวดล้อม,4,True,B04,Dorm,
+S0388,วิทยาศาสตร์สิ่งแวดล้อม,4,True,C06,Dorm_C5,Dorm_C5_Opp
+S0389,วิทยาศาสตร์สิ่งแวดล้อม,4,True,B04,Dorm,
+S0390,วิทยาศาสตร์สิ่งแวดล้อม,4,True,C04,Dorm_C5,Dorm_C5_Opp
+S0391,วิทยาศาสตร์สิ่งแวดล้อม,4,True,C10,Dorm_C9,Dorm_C9_Opp
+S0392,วิทยาศาสตร์สิ่งแวดล้อม,4,True,M01,Green,Green_LC1
+S0393,วิทยาศาสตร์สิ่งแวดล้อม,4,True,C07,Dorm_C9,Dorm_C9_Opp
+S0394,วิทยาศาสตร์สิ่งแวดล้อม,4,True,C08,Dorm_C9,Dorm_C9_Opp
+S0395,วิทยาศาสตร์สิ่งแวดล้อม,4,True,B05,Dorm,
+S0396,วิทยาศาสตร์สิ่งแวดล้อม,4,True,C05,Dorm_C5,Dorm_C5_Opp
+S0397,วิทยาศาสตร์สิ่งแวดล้อม,4,True,C09,Dorm_C9,Dorm_C9_Opp
+S0398,วิทยาศาสตร์สิ่งแวดล้อม,4,True,C01,Dorm_C1,Station17
+S0399,วิทยาศาสตร์สิ่งแวดล้อม,4,True,C03,Dorm_C2,Dorm_C2_Opp
+S0400,วิทยาศาสตร์สิ่งแวดล้อม,4,True,B08,Dorm,
+S0401,วิทยาศาสตร์สิ่งแวดล้อม,4,True,F03,Green,Green_LC1
+S0402,วิทยาศาสตร์สิ่งแวดล้อม,4,True,C01,Dorm_C1,Station17
+S0403,วิทยาศาสตร์สิ่งแวดล้อม,4,True,E02,Green,Green_LC1
+S0404,วิทยาศาสตร์สิ่งแวดล้อม,4,True,M01,Green,Green_LC1
+S0405,วิทยาศาสตร์สิ่งแวดล้อม,4,True,C05,Dorm_C5,Dorm_C5_Opp
+S0406,วิทยาศาสตร์สิ่งแวดล้อม,4,True,B08,Dorm,
+S0407,วิทยาศาสตร์สิ่งแวดล้อม,4,True,E01,Green,Green_LC1
+S0408,วิทยาศาสตร์สิ่งแวดล้อม,4,True,C03,Dorm_C2,Dorm_C2_Opp
+S0409,วิทยาศาสตร์สิ่งแวดล้อม,4,True,C10,Dorm_C9,Dorm_C9_Opp
+S0410,วิทยาศาสตร์สิ่งแวดล้อม,4,True,C02,Dorm_C2,Dorm_C2_Opp
+S0411,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,F04,Green,Green_LC1
+S0412,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,F03,Green,Green_LC1
+S0413,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,C08,Dorm_C9,Dorm_C9_Opp
+S0414,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,M01,Green,Green_LC1
+S0415,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,B05,Dorm,
+S0416,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,B04,Dorm,
+S0417,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,C10,Dorm_C9,Dorm_C9_Opp
+S0418,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,B08,Dorm,
+S0419,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,C03,Dorm_C2,Dorm_C2_Opp
+S0420,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,B08,Dorm,
+S0421,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,B08,Dorm,
+S0422,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,C07,Dorm_C9,Dorm_C9_Opp
+S0423,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,C05,Dorm_C5,Dorm_C5_Opp
+S0424,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,B04,Dorm,
+S0425,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,B04,Dorm,
+S0426,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,C09,Dorm_C9,Dorm_C9_Opp
+S0427,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,C06,Dorm_C5,Dorm_C5_Opp
+S0428,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,E02,Green,Green_LC1
+S0429,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,F03,Green,Green_LC1
+S0430,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,B06,Dorm,
+S0431,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,M02,Green,Green_LC1
+S0432,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,E02,Green,Green_LC1
+S0433,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,B03,Dorm,
+S0434,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,C01,Dorm_C1,Station17
+S0435,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,C05,Dorm_C5,Dorm_C5_Opp
+S0436,วิทยาศาสตร์และเทคโนโลยีการอาหาร,1,True,C05,Dorm_C5,Dorm_C5_Opp
+S0437,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,E01,Green,Green_LC1
+S0438,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,F03,Green,Green_LC1
+S0439,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,F03,Green,Green_LC1
+S0440,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,M02,Green,Green_LC1
+S0441,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,M02,Green,Green_LC1
+S0442,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,F05,Green,Green_LC1
+S0443,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,B07,Dorm,
+S0444,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,B04,Dorm,
+S0445,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,F07,Green,Green_LC1
+S0446,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,C01,Dorm_C1,Station17
+S0447,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,E01,Green,Green_LC1
+S0448,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,E01,Green,Green_LC1
+S0449,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,C11,Dorm_C9,Dorm_C9_Opp
+S0450,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,M02,Green,Green_LC1
+S0451,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,C10,Dorm_C9,Dorm_C9_Opp
+S0452,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,B07,Dorm,
+S0453,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,F06,Green,Green_LC1
+S0454,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,F05,Green,Green_LC1
+S0455,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,F06,Green,Green_LC1
+S0456,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,F03,Green,Green_LC1
+S0457,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,C02,Dorm_C2,Dorm_C2_Opp
+S0458,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,E02,Green,Green_LC1
+S0459,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,B05,Dorm,
+S0460,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,C11,Dorm_C9,Dorm_C9_Opp
+S0461,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,C09,Dorm_C9,Dorm_C9_Opp
+S0462,วิทยาศาสตร์และเทคโนโลยีการอาหาร,2,True,B06,Dorm,
+S0463,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,F04,Green,Green_LC1
+S0464,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,C06,Dorm_C5,Dorm_C5_Opp
+S0465,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,E02,Green,Green_LC1
+S0466,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,E01,Green,Green_LC1
+S0467,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,C09,Dorm_C9,Dorm_C9_Opp
+S0468,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,C03,Dorm_C2,Dorm_C2_Opp
+S0469,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,C03,Dorm_C2,Dorm_C2_Opp
+S0470,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,F06,Green,Green_LC1
+S0471,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,C02,Dorm_C2,Dorm_C2_Opp
+S0472,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,B05,Dorm,
+S0473,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,F05,Green,Green_LC1
+S0474,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,E01,Green,Green_LC1
+S0475,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,C10,Dorm_C9,Dorm_C9_Opp
+S0476,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,C05,Dorm_C5,Dorm_C5_Opp
+S0477,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,F05,Green,Green_LC1
+S0478,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,M01,Green,Green_LC1
+S0479,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,E01,Green,Green_LC1
+S0480,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,C04,Dorm_C5,Dorm_C5_Opp
+S0481,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,C02,Dorm_C2,Dorm_C2_Opp
+S0482,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,B05,Dorm,
+S0483,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,M01,Green,Green_LC1
+S0484,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,B07,Dorm,
+S0485,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,C05,Dorm_C5,Dorm_C5_Opp
+S0486,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,C11,Dorm_C9,Dorm_C9_Opp
+S0487,วิทยาศาสตร์และเทคโนโลยีการอาหาร,3,True,F05,Green,Green_LC1
+S0488,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,M01,Green,Green_LC1
+S0489,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,F05,Green,Green_LC1
+S0490,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,B06,Dorm,
+S0491,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,B03,Dorm,
+S0492,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,C03,Dorm_C2,Dorm_C2_Opp
+S0493,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,F07,Green,Green_LC1
+S0494,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,C01,Dorm_C1,Station17
+S0495,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,F04,Green,Green_LC1
+S0496,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,B05,Dorm,
+S0497,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,F04,Green,Green_LC1
+S0498,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,M02,Green,Green_LC1
+S0499,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,C04,Dorm_C5,Dorm_C5_Opp
+S0500,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,C08,Dorm_C9,Dorm_C9_Opp
+S0501,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,C02,Dorm_C2,Dorm_C2_Opp
+S0502,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,C06,Dorm_C5,Dorm_C5_Opp
+S0503,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,C01,Dorm_C1,Station17
+S0504,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,M02,Green,Green_LC1
+S0505,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,F07,Green,Green_LC1
+S0506,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,C03,Dorm_C2,Dorm_C2_Opp
+S0507,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,C03,Dorm_C2,Dorm_C2_Opp
+S0508,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,C10,Dorm_C9,Dorm_C9_Opp
+S0509,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,B03,Dorm,
+S0510,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,C03,Dorm_C2,Dorm_C2_Opp
+S0511,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,C09,Dorm_C9,Dorm_C9_Opp
+S0512,วิทยาศาสตร์และเทคโนโลยีการอาหาร,4,True,C03,Dorm_C2,Dorm_C2_Opp
+S0513,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,C10,Dorm_C9,Dorm_C9_Opp
+S0514,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,C10,Dorm_C9,Dorm_C9_Opp
+S0515,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,C05,Dorm_C5,Dorm_C5_Opp
+S0516,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,C05,Dorm_C5,Dorm_C5_Opp
+S0517,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,C11,Dorm_C9,Dorm_C9_Opp
+S0518,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,F07,Green,Green_LC1
+S0519,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,B08,Dorm,
+S0520,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,B07,Dorm,
+S0521,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,B06,Dorm,
+S0522,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,F05,Green,Green_LC1
+S0523,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,B08,Dorm,
+S0524,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,M02,Green,Green_LC1
+S0525,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,B07,Dorm,
+S0526,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,C10,Dorm_C9,Dorm_C9_Opp
+S0527,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,M01,Green,Green_LC1
+S0528,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,C01,Dorm_C1,Station17
+S0529,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,C10,Dorm_C9,Dorm_C9_Opp
+S0530,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,C04,Dorm_C5,Dorm_C5_Opp
+S0531,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,C11,Dorm_C9,Dorm_C9_Opp
+S0532,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,F04,Green,Green_LC1
+S0533,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,C06,Dorm_C5,Dorm_C5_Opp
+S0534,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,C06,Dorm_C5,Dorm_C5_Opp
+S0535,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,C06,Dorm_C5,Dorm_C5_Opp
+S0536,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,C02,Dorm_C2,Dorm_C2_Opp
+S0537,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,B05,Dorm,
+S0538,วิทยาศาสตร์และนวัตกรรมทางอาหาร,1,True,B05,Dorm,
+S0539,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,C06,Dorm_C5,Dorm_C5_Opp
+S0540,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,F03,Green,Green_LC1
+S0541,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,C07,Dorm_C9,Dorm_C9_Opp
+S0542,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,F03,Green,Green_LC1
+S0543,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,M01,Green,Green_LC1
+S0544,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,C04,Dorm_C5,Dorm_C5_Opp
+S0545,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,C06,Dorm_C5,Dorm_C5_Opp
+S0546,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,C05,Dorm_C5,Dorm_C5_Opp
+S0547,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,C11,Dorm_C9,Dorm_C9_Opp
+S0548,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,F05,Green,Green_LC1
+S0549,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,E02,Green,Green_LC1
+S0550,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,B08,Dorm,
+S0551,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,C08,Dorm_C9,Dorm_C9_Opp
+S0552,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,M02,Green,Green_LC1
+S0553,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,C06,Dorm_C5,Dorm_C5_Opp
+S0554,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,B07,Dorm,
+S0555,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,B04,Dorm,
+S0556,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,B06,Dorm,
+S0557,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,M01,Green,Green_LC1
+S0558,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,C04,Dorm_C5,Dorm_C5_Opp
+S0559,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,C01,Dorm_C1,Station17
+S0560,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,B07,Dorm,
+S0561,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,B07,Dorm,
+S0562,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,M02,Green,Green_LC1
+S0563,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,C01,Dorm_C1,Station17
+S0564,วิทยาศาสตร์และนวัตกรรมทางอาหาร,2,True,C09,Dorm_C9,Dorm_C9_Opp
+S0565,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,B04,Dorm,
+S0566,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,C06,Dorm_C5,Dorm_C5_Opp
+S0567,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,M01,Green,Green_LC1
+S0568,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,F03,Green,Green_LC1
+S0569,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,C05,Dorm_C5,Dorm_C5_Opp
+S0570,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,C08,Dorm_C9,Dorm_C9_Opp
+S0571,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,F06,Green,Green_LC1
+S0572,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,E02,Green,Green_LC1
+S0573,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,C11,Dorm_C9,Dorm_C9_Opp
+S0574,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,F05,Green,Green_LC1
+S0575,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,B08,Dorm,
+S0576,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,C07,Dorm_C9,Dorm_C9_Opp
+S0577,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,C03,Dorm_C2,Dorm_C2_Opp
+S0578,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,F06,Green,Green_LC1
+S0579,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,C07,Dorm_C9,Dorm_C9_Opp
+S0580,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,C03,Dorm_C2,Dorm_C2_Opp
+S0581,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,B07,Dorm,
+S0582,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,F04,Green,Green_LC1
+S0583,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,C01,Dorm_C1,Station17
+S0584,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,B05,Dorm,
+S0585,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,E02,Green,Green_LC1
+S0586,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,M02,Green,Green_LC1
+S0587,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,B05,Dorm,
+S0588,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,C07,Dorm_C9,Dorm_C9_Opp
+S0589,วิทยาศาสตร์และนวัตกรรมทางอาหาร,3,True,C11,Dorm_C9,Dorm_C9_Opp
+S0590,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,F06,Green,Green_LC1
+S0591,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,F04,Green,Green_LC1
+S0592,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,C10,Dorm_C9,Dorm_C9_Opp
+S0593,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,B04,Dorm,
+S0594,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,B08,Dorm,
+S0595,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,C05,Dorm_C5,Dorm_C5_Opp
+S0596,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,C10,Dorm_C9,Dorm_C9_Opp
+S0597,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,C06,Dorm_C5,Dorm_C5_Opp
+S0598,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,F03,Green,Green_LC1
+S0599,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,B06,Dorm,
+S0600,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,F03,Green,Green_LC1
+S0601,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,F03,Green,Green_LC1
+S0602,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,C04,Dorm_C5,Dorm_C5_Opp
+S0603,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,M02,Green,Green_LC1
+S0604,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,C07,Dorm_C9,Dorm_C9_Opp
+S0605,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,C08,Dorm_C9,Dorm_C9_Opp
+S0606,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,B06,Dorm,
+S0607,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,B07,Dorm,
+S0608,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,C01,Dorm_C1,Station17
+S0609,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,B04,Dorm,
+S0610,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,C06,Dorm_C5,Dorm_C5_Opp
+S0611,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,C08,Dorm_C9,Dorm_C9_Opp
+S0612,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,B05,Dorm,
+S0613,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,C11,Dorm_C9,Dorm_C9_Opp
+S0614,วิทยาศาสตร์และนวัตกรรมทางอาหาร,4,True,B04,Dorm,
+S0615,วิทยาการคอมพิวเตอร์ (ภาคปกติ),1,True,B07,Dorm,
+S0616,วิทยาการคอมพิวเตอร์ (ภาคปกติ),1,True,E01,Green,Green_LC1
+S0617,วิทยาการคอมพิวเตอร์ (ภาคปกติ),1,True,B06,Dorm,
+S0618,วิทยาการคอมพิวเตอร์ (ภาคปกติ),1,True,F05,Green,Green_LC1
+S0619,วิทยาการคอมพิวเตอร์ (ภาคปกติ),1,True,C03,Dorm_C2,Dorm_C2_Opp
+S0620,วิทยาการคอมพิวเตอร์ (ภาคปกติ),1,True,B08,Dorm,
+S0621,วิทยาการคอมพิวเตอร์ (ภาคปกติ),1,True,B07,Dorm,
+S0622,วิทยาการคอมพิวเตอร์ (ภาคปกติ),1,True,C09,Dorm_C9,Dorm_C9_Opp
+S0623,วิทยาการคอมพิวเตอร์ (ภาคปกติ),1,True,B04,Dorm,
+S0624,วิทยาการคอมพิวเตอร์ (ภาคปกติ),1,True,B03,Dorm,
+S0625,วิทยาการคอมพิวเตอร์ (ภาคปกติ),1,True,B05,Dorm,
+S0626,วิทยาการคอมพิวเตอร์ (ภาคปกติ),1,True,C04,Dorm_C5,Dorm_C5_Opp
+S0627,วิทยาการคอมพิวเตอร์ (ภาคปกติ),1,True,B07,Dorm,
+S0628,วิทยาการคอมพิวเตอร์ (ภาคปกติ),2,True,C10,Dorm_C9,Dorm_C9_Opp
+S0629,วิทยาการคอมพิวเตอร์ (ภาคปกติ),2,True,B07,Dorm,
+S0630,วิทยาการคอมพิวเตอร์ (ภาคปกติ),2,True,B04,Dorm,
+S0631,วิทยาการคอมพิวเตอร์ (ภาคปกติ),2,True,B05,Dorm,
+S0632,วิทยาการคอมพิวเตอร์ (ภาคปกติ),2,True,C03,Dorm_C2,Dorm_C2_Opp
+S0633,วิทยาการคอมพิวเตอร์ (ภาคปกติ),2,True,B03,Dorm,
+S0634,วิทยาการคอมพิวเตอร์ (ภาคปกติ),2,True,B08,Dorm,
+S0635,วิทยาการคอมพิวเตอร์ (ภาคปกติ),2,True,C03,Dorm_C2,Dorm_C2_Opp
+S0636,วิทยาการคอมพิวเตอร์ (ภาคปกติ),2,True,F06,Green,Green_LC1
+S0637,วิทยาการคอมพิวเตอร์ (ภาคปกติ),2,True,C08,Dorm_C9,Dorm_C9_Opp
+S0638,วิทยาการคอมพิวเตอร์ (ภาคปกติ),2,True,C11,Dorm_C9,Dorm_C9_Opp
+S0639,วิทยาการคอมพิวเตอร์ (ภาคปกติ),2,True,C05,Dorm_C5,Dorm_C5_Opp
+S0640,วิทยาการคอมพิวเตอร์ (ภาคปกติ),2,True,M01,Green,Green_LC1
+S0641,วิทยาการคอมพิวเตอร์ (ภาคปกติ),3,True,F03,Green,Green_LC1
+S0642,วิทยาการคอมพิวเตอร์ (ภาคปกติ),3,True,B08,Dorm,
+S0643,วิทยาการคอมพิวเตอร์ (ภาคปกติ),3,True,B05,Dorm,
+S0644,วิทยาการคอมพิวเตอร์ (ภาคปกติ),3,True,E02,Green,Green_LC1
+S0645,วิทยาการคอมพิวเตอร์ (ภาคปกติ),3,True,F03,Green,Green_LC1
+S0646,วิทยาการคอมพิวเตอร์ (ภาคปกติ),3,True,C02,Dorm_C2,Dorm_C2_Opp
+S0647,วิทยาการคอมพิวเตอร์ (ภาคปกติ),3,True,C10,Dorm_C9,Dorm_C9_Opp
+S0648,วิทยาการคอมพิวเตอร์ (ภาคปกติ),3,True,C01,Dorm_C1,Station17
+S0649,วิทยาการคอมพิวเตอร์ (ภาคปกติ),3,True,E02,Green,Green_LC1
+S0650,วิทยาการคอมพิวเตอร์ (ภาคปกติ),3,True,F07,Green,Green_LC1
+S0651,วิทยาการคอมพิวเตอร์ (ภาคปกติ),3,True,C01,Dorm_C1,Station17
+S0652,วิทยาการคอมพิวเตอร์ (ภาคปกติ),3,True,C11,Dorm_C9,Dorm_C9_Opp
+S0653,วิทยาการคอมพิวเตอร์ (ภาคปกติ),3,True,B08,Dorm,
+S0654,วิทยาการคอมพิวเตอร์ (ภาคปกติ),4,True,C04,Dorm_C5,Dorm_C5_Opp
+S0655,วิทยาการคอมพิวเตอร์ (ภาคปกติ),4,True,C05,Dorm_C5,Dorm_C5_Opp
+S0656,วิทยาการคอมพิวเตอร์ (ภาคปกติ),4,True,B06,Dorm,
+S0657,วิทยาการคอมพิวเตอร์ (ภาคปกติ),4,True,M02,Green,Green_LC1
+S0658,วิทยาการคอมพิวเตอร์ (ภาคปกติ),4,True,F07,Green,Green_LC1
+S0659,วิทยาการคอมพิวเตอร์ (ภาคปกติ),4,True,F06,Green,Green_LC1
+S0660,วิทยาการคอมพิวเตอร์ (ภาคปกติ),4,True,F07,Green,Green_LC1
+S0661,วิทยาการคอมพิวเตอร์ (ภาคปกติ),4,True,F07,Green,Green_LC1
+S0662,วิทยาการคอมพิวเตอร์ (ภาคปกติ),4,True,F07,Green,Green_LC1
+S0663,วิทยาการคอมพิวเตอร์ (ภาคปกติ),4,True,F04,Green,Green_LC1
+S0664,วิทยาการคอมพิวเตอร์ (ภาคปกติ),4,True,F03,Green,Green_LC1
+S0665,วิทยาการคอมพิวเตอร์ (ภาคปกติ),4,True,F05,Green,Green_LC1
+S0666,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),1,True,F04,Green,Green_LC1
+S0667,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),1,True,M02,Green,Green_LC1
+S0668,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),1,True,C08,Dorm_C9,Dorm_C9_Opp
+S0669,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),1,True,B05,Dorm,
+S0670,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),1,True,B05,Dorm,
+S0671,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),1,True,M02,Green,Green_LC1
+S0672,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),1,True,B05,Dorm,
+S0673,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),1,True,C10,Dorm_C9,Dorm_C9_Opp
+S0674,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),1,True,F06,Green,Green_LC1
+S0675,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),1,True,F04,Green,Green_LC1
+S0676,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),1,True,C07,Dorm_C9,Dorm_C9_Opp
+S0677,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),1,True,B06,Dorm,
+S0678,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),1,True,B08,Dorm,
+S0679,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),2,True,F06,Green,Green_LC1
+S0680,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),2,True,C05,Dorm_C5,Dorm_C5_Opp
+S0681,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),2,True,E01,Green,Green_LC1
+S0682,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),2,True,B03,Dorm,
+S0683,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),2,True,B07,Dorm,
+S0684,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),2,True,B03,Dorm,
+S0685,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),2,True,C06,Dorm_C5,Dorm_C5_Opp
+S0686,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),2,True,C05,Dorm_C5,Dorm_C5_Opp
+S0687,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),2,True,E01,Green,Green_LC1
+S0688,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),2,True,M01,Green,Green_LC1
+S0689,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),2,True,F07,Green,Green_LC1
+S0690,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),2,True,B08,Dorm,
+S0691,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),2,True,C08,Dorm_C9,Dorm_C9_Opp
+S0692,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),3,True,C09,Dorm_C9,Dorm_C9_Opp
+S0693,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),3,True,B08,Dorm,
+S0694,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),3,True,B08,Dorm,
+S0695,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),3,True,C02,Dorm_C2,Dorm_C2_Opp
+S0696,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),3,True,C01,Dorm_C1,Station17
+S0697,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),3,True,B05,Dorm,
+S0698,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),3,True,C08,Dorm_C9,Dorm_C9_Opp
+S0699,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),3,True,B07,Dorm,
+S0700,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),3,True,B03,Dorm,
+S0701,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),3,True,B04,Dorm,
+S0702,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),3,True,F05,Green,Green_LC1
+S0703,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),3,True,B06,Dorm,
+S0704,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),3,True,C02,Dorm_C2,Dorm_C2_Opp
+S0705,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),4,True,B05,Dorm,
+S0706,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),4,True,B06,Dorm,
+S0707,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),4,True,F04,Green,Green_LC1
+S0708,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),4,True,M02,Green,Green_LC1
+S0709,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),4,True,B04,Dorm,
+S0710,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),4,True,M01,Green,Green_LC1
+S0711,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),4,True,C06,Dorm_C5,Dorm_C5_Opp
+S0712,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),4,True,B04,Dorm,
+S0713,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),4,True,B07,Dorm,
+S0714,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),4,True,B05,Dorm,
+S0715,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),4,True,E01,Green,Green_LC1
+S0716,วิทยาการคอมพิวเตอร์ (ภาคพิเศษ),4,True,F05,Green,Green_LC1
+S0717,รอตาราง สาขาที่ 8,1,False,C06,Dorm_C5,Dorm_C5_Opp
+S0718,รอตาราง สาขาที่ 8,1,False,B03,Dorm,
+S0719,รอตาราง สาขาที่ 8,1,False,C06,Dorm_C5,Dorm_C5_Opp
+S0720,รอตาราง สาขาที่ 8,1,False,E01,Green,Green_LC1
+S0721,รอตาราง สาขาที่ 8,1,False,B08,Dorm,
+S0722,รอตาราง สาขาที่ 8,1,False,B05,Dorm,
+S0723,รอตาราง สาขาที่ 8,1,False,B04,Dorm,
+S0724,รอตาราง สาขาที่ 8,1,False,C10,Dorm_C9,Dorm_C9_Opp
+S0725,รอตาราง สาขาที่ 8,1,False,E01,Green,Green_LC1
+S0726,รอตาราง สาขาที่ 8,1,False,F06,Green,Green_LC1
+S0727,รอตาราง สาขาที่ 8,1,False,B03,Dorm,
+S0728,รอตาราง สาขาที่ 8,1,False,C05,Dorm_C5,Dorm_C5_Opp
+S0729,รอตาราง สาขาที่ 8,1,False,F05,Green,Green_LC1
+S0730,รอตาราง สาขาที่ 8,1,False,C08,Dorm_C9,Dorm_C9_Opp
+S0731,รอตาราง สาขาที่ 8,1,False,E02,Green,Green_LC1
+S0732,รอตาราง สาขาที่ 8,1,False,E01,Green,Green_LC1
+S0733,รอตาราง สาขาที่ 8,1,False,C05,Dorm_C5,Dorm_C5_Opp
+S0734,รอตาราง สาขาที่ 8,1,False,C01,Dorm_C1,Station17
+S0735,รอตาราง สาขาที่ 8,1,False,C05,Dorm_C5,Dorm_C5_Opp
+S0736,รอตาราง สาขาที่ 8,1,False,C09,Dorm_C9,Dorm_C9_Opp
+S0737,รอตาราง สาขาที่ 8,1,False,C11,Dorm_C9,Dorm_C9_Opp
+S0738,รอตาราง สาขาที่ 8,1,False,B06,Dorm,
+S0739,รอตาราง สาขาที่ 8,1,False,C02,Dorm_C2,Dorm_C2_Opp
+S0740,รอตาราง สาขาที่ 8,1,False,B07,Dorm,
+S0741,รอตาราง สาขาที่ 8,1,False,E01,Green,Green_LC1
+S0742,รอตาราง สาขาที่ 8,1,False,C04,Dorm_C5,Dorm_C5_Opp
+S0743,รอตาราง สาขาที่ 8,2,False,F07,Green,Green_LC1
+S0744,รอตาราง สาขาที่ 8,2,False,C11,Dorm_C9,Dorm_C9_Opp
+S0745,รอตาราง สาขาที่ 8,2,False,M01,Green,Green_LC1
+S0746,รอตาราง สาขาที่ 8,2,False,E02,Green,Green_LC1
+S0747,รอตาราง สาขาที่ 8,2,False,B07,Dorm,
+S0748,รอตาราง สาขาที่ 8,2,False,C07,Dorm_C9,Dorm_C9_Opp
+S0749,รอตาราง สาขาที่ 8,2,False,C11,Dorm_C9,Dorm_C9_Opp
+S0750,รอตาราง สาขาที่ 8,2,False,B06,Dorm,
+S0751,รอตาราง สาขาที่ 8,2,False,B03,Dorm,
+S0752,รอตาราง สาขาที่ 8,2,False,C05,Dorm_C5,Dorm_C5_Opp
+S0753,รอตาราง สาขาที่ 8,2,False,B08,Dorm,
+S0754,รอตาราง สาขาที่ 8,2,False,B06,Dorm,
+S0755,รอตาราง สาขาที่ 8,2,False,B04,Dorm,
+S0756,รอตาราง สาขาที่ 8,2,False,B07,Dorm,
+S0757,รอตาราง สาขาที่ 8,2,False,F05,Green,Green_LC1
+S0758,รอตาราง สาขาที่ 8,2,False,C01,Dorm_C1,Station17
+S0759,รอตาราง สาขาที่ 8,2,False,F03,Green,Green_LC1
+S0760,รอตาราง สาขาที่ 8,2,False,E02,Green,Green_LC1
+S0761,รอตาราง สาขาที่ 8,2,False,M02,Green,Green_LC1
+S0762,รอตาราง สาขาที่ 8,2,False,C05,Dorm_C5,Dorm_C5_Opp
+S0763,รอตาราง สาขาที่ 8,2,False,C11,Dorm_C9,Dorm_C9_Opp
+S0764,รอตาราง สาขาที่ 8,2,False,C10,Dorm_C9,Dorm_C9_Opp
+S0765,รอตาราง สาขาที่ 8,2,False,F06,Green,Green_LC1
+S0766,รอตาราง สาขาที่ 8,2,False,C04,Dorm_C5,Dorm_C5_Opp
+S0767,รอตาราง สาขาที่ 8,2,False,B08,Dorm,
+S0768,รอตาราง สาขาที่ 8,2,False,B04,Dorm,
+S0769,รอตาราง สาขาที่ 8,3,False,C10,Dorm_C9,Dorm_C9_Opp
+S0770,รอตาราง สาขาที่ 8,3,False,E02,Green,Green_LC1
+S0771,รอตาราง สาขาที่ 8,3,False,C04,Dorm_C5,Dorm_C5_Opp
+S0772,รอตาราง สาขาที่ 8,3,False,M01,Green,Green_LC1
+S0773,รอตาราง สาขาที่ 8,3,False,C03,Dorm_C2,Dorm_C2_Opp
+S0774,รอตาราง สาขาที่ 8,3,False,C06,Dorm_C5,Dorm_C5_Opp
+S0775,รอตาราง สาขาที่ 8,3,False,C07,Dorm_C9,Dorm_C9_Opp
+S0776,รอตาราง สาขาที่ 8,3,False,F03,Green,Green_LC1
+S0777,รอตาราง สาขาที่ 8,3,False,C04,Dorm_C5,Dorm_C5_Opp
+S0778,รอตาราง สาขาที่ 8,3,False,B04,Dorm,
+S0779,รอตาราง สาขาที่ 8,3,False,B03,Dorm,
+S0780,รอตาราง สาขาที่ 8,3,False,F06,Green,Green_LC1
+S0781,รอตาราง สาขาที่ 8,3,False,B06,Dorm,
+S0782,รอตาราง สาขาที่ 8,3,False,C09,Dorm_C9,Dorm_C9_Opp
+S0783,รอตาราง สาขาที่ 8,3,False,E02,Green,Green_LC1
+S0784,รอตาราง สาขาที่ 8,3,False,F04,Green,Green_LC1
+S0785,รอตาราง สาขาที่ 8,3,False,B08,Dorm,
+S0786,รอตาราง สาขาที่ 8,3,False,C05,Dorm_C5,Dorm_C5_Opp
+S0787,รอตาราง สาขาที่ 8,3,False,C07,Dorm_C9,Dorm_C9_Opp
+S0788,รอตาราง สาขาที่ 8,3,False,F07,Green,Green_LC1
+S0789,รอตาราง สาขาที่ 8,3,False,E01,Green,Green_LC1
+S0790,รอตาราง สาขาที่ 8,3,False,M01,Green,Green_LC1
+S0791,รอตาราง สาขาที่ 8,3,False,F03,Green,Green_LC1
+S0792,รอตาราง สาขาที่ 8,3,False,M02,Green,Green_LC1
+S0793,รอตาราง สาขาที่ 8,3,False,C02,Dorm_C2,Dorm_C2_Opp
+S0794,รอตาราง สาขาที่ 8,4,False,E01,Green,Green_LC1
+S0795,รอตาราง สาขาที่ 8,4,False,F05,Green,Green_LC1
+S0796,รอตาราง สาขาที่ 8,4,False,F07,Green,Green_LC1
+S0797,รอตาราง สาขาที่ 8,4,False,C01,Dorm_C1,Station17
+S0798,รอตาราง สาขาที่ 8,4,False,B05,Dorm,
+S0799,รอตาราง สาขาที่ 8,4,False,F06,Green,Green_LC1
+S0800,รอตาราง สาขาที่ 8,4,False,E01,Green,Green_LC1
+S0801,รอตาราง สาขาที่ 8,4,False,C06,Dorm_C5,Dorm_C5_Opp
+S0802,รอตาราง สาขาที่ 8,4,False,C07,Dorm_C9,Dorm_C9_Opp
+S0803,รอตาราง สาขาที่ 8,4,False,C04,Dorm_C5,Dorm_C5_Opp
+S0804,รอตาราง สาขาที่ 8,4,False,F04,Green,Green_LC1
+S0805,รอตาราง สาขาที่ 8,4,False,B03,Dorm,
+S0806,รอตาราง สาขาที่ 8,4,False,E02,Green,Green_LC1
+S0807,รอตาราง สาขาที่ 8,4,False,C04,Dorm_C5,Dorm_C5_Opp
+S0808,รอตาราง สาขาที่ 8,4,False,C07,Dorm_C9,Dorm_C9_Opp
+S0809,รอตาราง สาขาที่ 8,4,False,F05,Green,Green_LC1
+S0810,รอตาราง สาขาที่ 8,4,False,E01,Green,Green_LC1
+S0811,รอตาราง สาขาที่ 8,4,False,F03,Green,Green_LC1
+S0812,รอตาราง สาขาที่ 8,4,False,B05,Dorm,
+S0813,รอตาราง สาขาที่ 8,4,False,C02,Dorm_C2,Dorm_C2_Opp
+S0814,รอตาราง สาขาที่ 8,4,False,C11,Dorm_C9,Dorm_C9_Opp
+S0815,รอตาราง สาขาที่ 8,4,False,C11,Dorm_C9,Dorm_C9_Opp
+S0816,รอตาราง สาขาที่ 8,4,False,B04,Dorm,
+S0817,รอตาราง สาขาที่ 8,4,False,F06,Green,Green_LC1
+S0818,รอตาราง สาขาที่ 8,4,False,C07,Dorm_C9,Dorm_C9_Opp
+S0819,รอตาราง สาขาที่ 9,1,False,C11,Dorm_C9,Dorm_C9_Opp
+S0820,รอตาราง สาขาที่ 9,1,False,B05,Dorm,
+S0821,รอตาราง สาขาที่ 9,1,False,C04,Dorm_C5,Dorm_C5_Opp
+S0822,รอตาราง สาขาที่ 9,1,False,C09,Dorm_C9,Dorm_C9_Opp
+S0823,รอตาราง สาขาที่ 9,1,False,C05,Dorm_C5,Dorm_C5_Opp
+S0824,รอตาราง สาขาที่ 9,1,False,E02,Green,Green_LC1
+S0825,รอตาราง สาขาที่ 9,1,False,F07,Green,Green_LC1
+S0826,รอตาราง สาขาที่ 9,1,False,E02,Green,Green_LC1
+S0827,รอตาราง สาขาที่ 9,1,False,B05,Dorm,
+S0828,รอตาราง สาขาที่ 9,1,False,C08,Dorm_C9,Dorm_C9_Opp
+S0829,รอตาราง สาขาที่ 9,1,False,E02,Green,Green_LC1
+S0830,รอตาราง สาขาที่ 9,1,False,M02,Green,Green_LC1
+S0831,รอตาราง สาขาที่ 9,1,False,C10,Dorm_C9,Dorm_C9_Opp
+S0832,รอตาราง สาขาที่ 9,1,False,B08,Dorm,
+S0833,รอตาราง สาขาที่ 9,1,False,B03,Dorm,
+S0834,รอตาราง สาขาที่ 9,1,False,C03,Dorm_C2,Dorm_C2_Opp
+S0835,รอตาราง สาขาที่ 9,1,False,B03,Dorm,
+S0836,รอตาราง สาขาที่ 9,1,False,E02,Green,Green_LC1
+S0837,รอตาราง สาขาที่ 9,1,False,F06,Green,Green_LC1
+S0838,รอตาราง สาขาที่ 9,1,False,B04,Dorm,
+S0839,รอตาราง สาขาที่ 9,1,False,F06,Green,Green_LC1
+S0840,รอตาราง สาขาที่ 9,1,False,B06,Dorm,
+S0841,รอตาราง สาขาที่ 9,1,False,F03,Green,Green_LC1
+S0842,รอตาราง สาขาที่ 9,1,False,B05,Dorm,
+S0843,รอตาราง สาขาที่ 9,1,False,M02,Green,Green_LC1
+S0844,รอตาราง สาขาที่ 9,1,False,F03,Green,Green_LC1
+S0845,รอตาราง สาขาที่ 9,2,False,B07,Dorm,
+S0846,รอตาราง สาขาที่ 9,2,False,C06,Dorm_C5,Dorm_C5_Opp
+S0847,รอตาราง สาขาที่ 9,2,False,C02,Dorm_C2,Dorm_C2_Opp
+S0848,รอตาราง สาขาที่ 9,2,False,B08,Dorm,
+S0849,รอตาราง สาขาที่ 9,2,False,B04,Dorm,
+S0850,รอตาราง สาขาที่ 9,2,False,C08,Dorm_C9,Dorm_C9_Opp
+S0851,รอตาราง สาขาที่ 9,2,False,C04,Dorm_C5,Dorm_C5_Opp
+S0852,รอตาราง สาขาที่ 9,2,False,F03,Green,Green_LC1
+S0853,รอตาราง สาขาที่ 9,2,False,F05,Green,Green_LC1
+S0854,รอตาราง สาขาที่ 9,2,False,F07,Green,Green_LC1
+S0855,รอตาราง สาขาที่ 9,2,False,B03,Dorm,
+S0856,รอตาราง สาขาที่ 9,2,False,B06,Dorm,
+S0857,รอตาราง สาขาที่ 9,2,False,E02,Green,Green_LC1
+S0858,รอตาราง สาขาที่ 9,2,False,C07,Dorm_C9,Dorm_C9_Opp
+S0859,รอตาราง สาขาที่ 9,2,False,F06,Green,Green_LC1
+S0860,รอตาราง สาขาที่ 9,2,False,C04,Dorm_C5,Dorm_C5_Opp
+S0861,รอตาราง สาขาที่ 9,2,False,C10,Dorm_C9,Dorm_C9_Opp
+S0862,รอตาราง สาขาที่ 9,2,False,C03,Dorm_C2,Dorm_C2_Opp
+S0863,รอตาราง สาขาที่ 9,2,False,C05,Dorm_C5,Dorm_C5_Opp
+S0864,รอตาราง สาขาที่ 9,2,False,F04,Green,Green_LC1
+S0865,รอตาราง สาขาที่ 9,2,False,F07,Green,Green_LC1
+S0866,รอตาราง สาขาที่ 9,2,False,B04,Dorm,
+S0867,รอตาราง สาขาที่ 9,2,False,C05,Dorm_C5,Dorm_C5_Opp
+S0868,รอตาราง สาขาที่ 9,2,False,F05,Green,Green_LC1
+S0869,รอตาราง สาขาที่ 9,2,False,E02,Green,Green_LC1
+S0870,รอตาราง สาขาที่ 9,2,False,C02,Dorm_C2,Dorm_C2_Opp
+S0871,รอตาราง สาขาที่ 9,3,False,F07,Green,Green_LC1
+S0872,รอตาราง สาขาที่ 9,3,False,F06,Green,Green_LC1
+S0873,รอตาราง สาขาที่ 9,3,False,C09,Dorm_C9,Dorm_C9_Opp
+S0874,รอตาราง สาขาที่ 9,3,False,B07,Dorm,
+S0875,รอตาราง สาขาที่ 9,3,False,C06,Dorm_C5,Dorm_C5_Opp
+S0876,รอตาราง สาขาที่ 9,3,False,B04,Dorm,
+S0877,รอตาราง สาขาที่ 9,3,False,B03,Dorm,
+S0878,รอตาราง สาขาที่ 9,3,False,C08,Dorm_C9,Dorm_C9_Opp
+S0879,รอตาราง สาขาที่ 9,3,False,E02,Green,Green_LC1
+S0880,รอตาราง สาขาที่ 9,3,False,C04,Dorm_C5,Dorm_C5_Opp
+S0881,รอตาราง สาขาที่ 9,3,False,F04,Green,Green_LC1
+S0882,รอตาราง สาขาที่ 9,3,False,C09,Dorm_C9,Dorm_C9_Opp
+S0883,รอตาราง สาขาที่ 9,3,False,B08,Dorm,
+S0884,รอตาราง สาขาที่ 9,3,False,B06,Dorm,
+S0885,รอตาราง สาขาที่ 9,3,False,C02,Dorm_C2,Dorm_C2_Opp
+S0886,รอตาราง สาขาที่ 9,3,False,C07,Dorm_C9,Dorm_C9_Opp
+S0887,รอตาราง สาขาที่ 9,3,False,F06,Green,Green_LC1
+S0888,รอตาราง สาขาที่ 9,3,False,C08,Dorm_C9,Dorm_C9_Opp
+S0889,รอตาราง สาขาที่ 9,3,False,F04,Green,Green_LC1
+S0890,รอตาราง สาขาที่ 9,3,False,B08,Dorm,
+S0891,รอตาราง สาขาที่ 9,3,False,F04,Green,Green_LC1
+S0892,รอตาราง สาขาที่ 9,3,False,F06,Green,Green_LC1
+S0893,รอตาราง สาขาที่ 9,3,False,C03,Dorm_C2,Dorm_C2_Opp
+S0894,รอตาราง สาขาที่ 9,3,False,C08,Dorm_C9,Dorm_C9_Opp
+S0895,รอตาราง สาขาที่ 9,3,False,C07,Dorm_C9,Dorm_C9_Opp
+S0896,รอตาราง สาขาที่ 9,4,False,F05,Green,Green_LC1
+S0897,รอตาราง สาขาที่ 9,4,False,C07,Dorm_C9,Dorm_C9_Opp
+S0898,รอตาราง สาขาที่ 9,4,False,F06,Green,Green_LC1
+S0899,รอตาราง สาขาที่ 9,4,False,C03,Dorm_C2,Dorm_C2_Opp
+S0900,รอตาราง สาขาที่ 9,4,False,C06,Dorm_C5,Dorm_C5_Opp
+S0901,รอตาราง สาขาที่ 9,4,False,E01,Green,Green_LC1
+S0902,รอตาราง สาขาที่ 9,4,False,F07,Green,Green_LC1
+S0903,รอตาราง สาขาที่ 9,4,False,F06,Green,Green_LC1
+S0904,รอตาราง สาขาที่ 9,4,False,C11,Dorm_C9,Dorm_C9_Opp
+S0905,รอตาราง สาขาที่ 9,4,False,F03,Green,Green_LC1
+S0906,รอตาราง สาขาที่ 9,4,False,B07,Dorm,
+S0907,รอตาราง สาขาที่ 9,4,False,B06,Dorm,
+S0908,รอตาราง สาขาที่ 9,4,False,F04,Green,Green_LC1
+S0909,รอตาราง สาขาที่ 9,4,False,F05,Green,Green_LC1
+S0910,รอตาราง สาขาที่ 9,4,False,F05,Green,Green_LC1
+S0911,รอตาราง สาขาที่ 9,4,False,F07,Green,Green_LC1
+S0912,รอตาราง สาขาที่ 9,4,False,C10,Dorm_C9,Dorm_C9_Opp
+S0913,รอตาราง สาขาที่ 9,4,False,C09,Dorm_C9,Dorm_C9_Opp
+S0914,รอตาราง สาขาที่ 9,4,False,E01,Green,Green_LC1
+S0915,รอตาราง สาขาที่ 9,4,False,C08,Dorm_C9,Dorm_C9_Opp
+S0916,รอตาราง สาขาที่ 9,4,False,F04,Green,Green_LC1
+S0917,รอตาราง สาขาที่ 9,4,False,E01,Green,Green_LC1
+S0918,รอตาราง สาขาที่ 9,4,False,C08,Dorm_C9,Dorm_C9_Opp
+S0919,รอตาราง สาขาที่ 9,4,False,C09,Dorm_C9,Dorm_C9_Opp
+S0920,รอตาราง สาขาที่ 9,4,False,C09,Dorm_C9,Dorm_C9_Opp
+S0921,รอตาราง สาขาที่ 10,1,False,B04,Dorm,
+S0922,รอตาราง สาขาที่ 10,1,False,B04,Dorm,
+S0923,รอตาราง สาขาที่ 10,1,False,C08,Dorm_C9,Dorm_C9_Opp
+S0924,รอตาราง สาขาที่ 10,1,False,C01,Dorm_C1,Station17
+S0925,รอตาราง สาขาที่ 10,1,False,C02,Dorm_C2,Dorm_C2_Opp
+S0926,รอตาราง สาขาที่ 10,1,False,C04,Dorm_C5,Dorm_C5_Opp
+S0927,รอตาราง สาขาที่ 10,1,False,F03,Green,Green_LC1
+S0928,รอตาราง สาขาที่ 10,1,False,B05,Dorm,
+S0929,รอตาราง สาขาที่ 10,1,False,B07,Dorm,
+S0930,รอตาราง สาขาที่ 10,1,False,E01,Green,Green_LC1
+S0931,รอตาราง สาขาที่ 10,1,False,F07,Green,Green_LC1
+S0932,รอตาราง สาขาที่ 10,1,False,B04,Dorm,
+S0933,รอตาราง สาขาที่ 10,1,False,M01,Green,Green_LC1
+S0934,รอตาราง สาขาที่ 10,1,False,C04,Dorm_C5,Dorm_C5_Opp
+S0935,รอตาราง สาขาที่ 10,1,False,F07,Green,Green_LC1
+S0936,รอตาราง สาขาที่ 10,1,False,F03,Green,Green_LC1
+S0937,รอตาราง สาขาที่ 10,1,False,E01,Green,Green_LC1
+S0938,รอตาราง สาขาที่ 10,1,False,B04,Dorm,
+S0939,รอตาราง สาขาที่ 10,1,False,F04,Green,Green_LC1
+S0940,รอตาราง สาขาที่ 10,1,False,B05,Dorm,
+S0941,รอตาราง สาขาที่ 10,1,False,M02,Green,Green_LC1
+S0942,รอตาราง สาขาที่ 10,1,False,C01,Dorm_C1,Station17
+S0943,รอตาราง สาขาที่ 10,1,False,C06,Dorm_C5,Dorm_C5_Opp
+S0944,รอตาราง สาขาที่ 10,1,False,C01,Dorm_C1,Station17
+S0945,รอตาราง สาขาที่ 10,1,False,C09,Dorm_C9,Dorm_C9_Opp
+S0946,รอตาราง สาขาที่ 10,1,False,B03,Dorm,
+S0947,รอตาราง สาขาที่ 10,2,False,B05,Dorm,
+S0948,รอตาราง สาขาที่ 10,2,False,C08,Dorm_C9,Dorm_C9_Opp
+S0949,รอตาราง สาขาที่ 10,2,False,B08,Dorm,
+S0950,รอตาราง สาขาที่ 10,2,False,C01,Dorm_C1,Station17
+S0951,รอตาราง สาขาที่ 10,2,False,M01,Green,Green_LC1
+S0952,รอตาราง สาขาที่ 10,2,False,C01,Dorm_C1,Station17
+S0953,รอตาราง สาขาที่ 10,2,False,C10,Dorm_C9,Dorm_C9_Opp
+S0954,รอตาราง สาขาที่ 10,2,False,C04,Dorm_C5,Dorm_C5_Opp
+S0955,รอตาราง สาขาที่ 10,2,False,B03,Dorm,
+S0956,รอตาราง สาขาที่ 10,2,False,M02,Green,Green_LC1
+S0957,รอตาราง สาขาที่ 10,2,False,B07,Dorm,
+S0958,รอตาราง สาขาที่ 10,2,False,F03,Green,Green_LC1
+S0959,รอตาราง สาขาที่ 10,2,False,F06,Green,Green_LC1
+S0960,รอตาราง สาขาที่ 10,2,False,C02,Dorm_C2,Dorm_C2_Opp
+S0961,รอตาราง สาขาที่ 10,2,False,C09,Dorm_C9,Dorm_C9_Opp
+S0962,รอตาราง สาขาที่ 10,2,False,B03,Dorm,
+S0963,รอตาราง สาขาที่ 10,2,False,B05,Dorm,
+S0964,รอตาราง สาขาที่ 10,2,False,C02,Dorm_C2,Dorm_C2_Opp
+S0965,รอตาราง สาขาที่ 10,2,False,B07,Dorm,
+S0966,รอตาราง สาขาที่ 10,2,False,B03,Dorm,
+S0967,รอตาราง สาขาที่ 10,2,False,C06,Dorm_C5,Dorm_C5_Opp
+S0968,รอตาราง สาขาที่ 10,2,False,B08,Dorm,
+S0969,รอตาราง สาขาที่ 10,2,False,E01,Green,Green_LC1
+S0970,รอตาราง สาขาที่ 10,2,False,M01,Green,Green_LC1
+S0971,รอตาราง สาขาที่ 10,2,False,B05,Dorm,
+S0972,รอตาราง สาขาที่ 10,2,False,E01,Green,Green_LC1
+S0973,รอตาราง สาขาที่ 10,3,False,C08,Dorm_C9,Dorm_C9_Opp
+S0974,รอตาราง สาขาที่ 10,3,False,C04,Dorm_C5,Dorm_C5_Opp
+S0975,รอตาราง สาขาที่ 10,3,False,C01,Dorm_C1,Station17
+S0976,รอตาราง สาขาที่ 10,3,False,C04,Dorm_C5,Dorm_C5_Opp
+S0977,รอตาราง สาขาที่ 10,3,False,C09,Dorm_C9,Dorm_C9_Opp
+S0978,รอตาราง สาขาที่ 10,3,False,C10,Dorm_C9,Dorm_C9_Opp
+S0979,รอตาราง สาขาที่ 10,3,False,C10,Dorm_C9,Dorm_C9_Opp
+S0980,รอตาราง สาขาที่ 10,3,False,B07,Dorm,
+S0981,รอตาราง สาขาที่ 10,3,False,C10,Dorm_C9,Dorm_C9_Opp
+S0982,รอตาราง สาขาที่ 10,3,False,B08,Dorm,
+S0983,รอตาราง สาขาที่ 10,3,False,B08,Dorm,
+S0984,รอตาราง สาขาที่ 10,3,False,M02,Green,Green_LC1
+S0985,รอตาราง สาขาที่ 10,3,False,B06,Dorm,
+S0986,รอตาราง สาขาที่ 10,3,False,F04,Green,Green_LC1
+S0987,รอตาราง สาขาที่ 10,3,False,E01,Green,Green_LC1
+S0988,รอตาราง สาขาที่ 10,3,False,M02,Green,Green_LC1
+S0989,รอตาราง สาขาที่ 10,3,False,C03,Dorm_C2,Dorm_C2_Opp
+S0990,รอตาราง สาขาที่ 10,3,False,F06,Green,Green_LC1
+S0991,รอตาราง สาขาที่ 10,3,False,C02,Dorm_C2,Dorm_C2_Opp
+S0992,รอตาราง สาขาที่ 10,3,False,F06,Green,Green_LC1
+S0993,รอตาราง สาขาที่ 10,3,False,C05,Dorm_C5,Dorm_C5_Opp
+S0994,รอตาราง สาขาที่ 10,3,False,C09,Dorm_C9,Dorm_C9_Opp
+S0995,รอตาราง สาขาที่ 10,3,False,C07,Dorm_C9,Dorm_C9_Opp
+S0996,รอตาราง สาขาที่ 10,3,False,F05,Green,Green_LC1
+S0997,รอตาราง สาขาที่ 10,3,False,F03,Green,Green_LC1
+S0998,รอตาราง สาขาที่ 10,4,False,C03,Dorm_C2,Dorm_C2_Opp
+S0999,รอตาราง สาขาที่ 10,4,False,C02,Dorm_C2,Dorm_C2_Opp
+S1000,รอตาราง สาขาที่ 10,4,False,B05,Dorm,
+S1001,รอตาราง สาขาที่ 10,4,False,M02,Green,Green_LC1
+S1002,รอตาราง สาขาที่ 10,4,False,C08,Dorm_C9,Dorm_C9_Opp
+S1003,รอตาราง สาขาที่ 10,4,False,C08,Dorm_C9,Dorm_C9_Opp
+S1004,รอตาราง สาขาที่ 10,4,False,M01,Green,Green_LC1
+S1005,รอตาราง สาขาที่ 10,4,False,C10,Dorm_C9,Dorm_C9_Opp
+S1006,รอตาราง สาขาที่ 10,4,False,M02,Green,Green_LC1
+S1007,รอตาราง สาขาที่ 10,4,False,F07,Green,Green_LC1
+S1008,รอตาราง สาขาที่ 10,4,False,C07,Dorm_C9,Dorm_C9_Opp
+S1009,รอตาราง สาขาที่ 10,4,False,F07,Green,Green_LC1
+S1010,รอตาราง สาขาที่ 10,4,False,B03,Dorm,
+S1011,รอตาราง สาขาที่ 10,4,False,B05,Dorm,
+S1012,รอตาราง สาขาที่ 10,4,False,B06,Dorm,
+S1013,รอตาราง สาขาที่ 10,4,False,F04,Green,Green_LC1
+S1014,รอตาราง สาขาที่ 10,4,False,F06,Green,Green_LC1
+S1015,รอตาราง สาขาที่ 10,4,False,C06,Dorm_C5,Dorm_C5_Opp
+S1016,รอตาราง สาขาที่ 10,4,False,F05,Green,Green_LC1
+S1017,รอตาราง สาขาที่ 10,4,False,B06,Dorm,
+S1018,รอตาราง สาขาที่ 10,4,False,C05,Dorm_C5,Dorm_C5_Opp
+S1019,รอตาราง สาขาที่ 10,4,False,M01,Green,Green_LC1
+S1020,รอตาราง สาขาที่ 10,4,False,C01,Dorm_C1,Station17
+S1021,รอตาราง สาขาที่ 10,4,False,C02,Dorm_C2,Dorm_C2_Opp
+S1022,รอตาราง สาขาที่ 10,4,False,F05,Green,Green_LC1
+S1023,รอตาราง สาขาที่ 11,1,False,E02,Green,Green_LC1
+S1024,รอตาราง สาขาที่ 11,1,False,F04,Green,Green_LC1
+S1025,รอตาราง สาขาที่ 11,1,False,C05,Dorm_C5,Dorm_C5_Opp
+S1026,รอตาราง สาขาที่ 11,1,False,C01,Dorm_C1,Station17
+S1027,รอตาราง สาขาที่ 11,1,False,F06,Green,Green_LC1
+S1028,รอตาราง สาขาที่ 11,1,False,F03,Green,Green_LC1
+S1029,รอตาราง สาขาที่ 11,1,False,C06,Dorm_C5,Dorm_C5_Opp
+S1030,รอตาราง สาขาที่ 11,1,False,E02,Green,Green_LC1
+S1031,รอตาราง สาขาที่ 11,1,False,B07,Dorm,
+S1032,รอตาราง สาขาที่ 11,1,False,E02,Green,Green_LC1
+S1033,รอตาราง สาขาที่ 11,1,False,B03,Dorm,
+S1034,รอตาราง สาขาที่ 11,1,False,C08,Dorm_C9,Dorm_C9_Opp
+S1035,รอตาราง สาขาที่ 11,1,False,C11,Dorm_C9,Dorm_C9_Opp
+S1036,รอตาราง สาขาที่ 11,1,False,C05,Dorm_C5,Dorm_C5_Opp
+S1037,รอตาราง สาขาที่ 11,1,False,M02,Green,Green_LC1
+S1038,รอตาราง สาขาที่ 11,1,False,F04,Green,Green_LC1
+S1039,รอตาราง สาขาที่ 11,1,False,C07,Dorm_C9,Dorm_C9_Opp
+S1040,รอตาราง สาขาที่ 11,1,False,C11,Dorm_C9,Dorm_C9_Opp
+S1041,รอตาราง สาขาที่ 11,1,False,F04,Green,Green_LC1
+S1042,รอตาราง สาขาที่ 11,1,False,C07,Dorm_C9,Dorm_C9_Opp
+S1043,รอตาราง สาขาที่ 11,1,False,F05,Green,Green_LC1
+S1044,รอตาราง สาขาที่ 11,1,False,C05,Dorm_C5,Dorm_C5_Opp
+S1045,รอตาราง สาขาที่ 11,1,False,C03,Dorm_C2,Dorm_C2_Opp
+S1046,รอตาราง สาขาที่ 11,1,False,F04,Green,Green_LC1
+S1047,รอตาราง สาขาที่ 11,1,False,C07,Dorm_C9,Dorm_C9_Opp
+S1048,รอตาราง สาขาที่ 11,1,False,B06,Dorm,
+S1049,รอตาราง สาขาที่ 11,2,False,M02,Green,Green_LC1
+S1050,รอตาราง สาขาที่ 11,2,False,C09,Dorm_C9,Dorm_C9_Opp
+S1051,รอตาราง สาขาที่ 11,2,False,C10,Dorm_C9,Dorm_C9_Opp
+S1052,รอตาราง สาขาที่ 11,2,False,E02,Green,Green_LC1
+S1053,รอตาราง สาขาที่ 11,2,False,F05,Green,Green_LC1
+S1054,รอตาราง สาขาที่ 11,2,False,C09,Dorm_C9,Dorm_C9_Opp
+S1055,รอตาราง สาขาที่ 11,2,False,C04,Dorm_C5,Dorm_C5_Opp
+S1056,รอตาราง สาขาที่ 11,2,False,C11,Dorm_C9,Dorm_C9_Opp
+S1057,รอตาราง สาขาที่ 11,2,False,C05,Dorm_C5,Dorm_C5_Opp
+S1058,รอตาราง สาขาที่ 11,2,False,M01,Green,Green_LC1
+S1059,รอตาราง สาขาที่ 11,2,False,F04,Green,Green_LC1
+S1060,รอตาราง สาขาที่ 11,2,False,C04,Dorm_C5,Dorm_C5_Opp
+S1061,รอตาราง สาขาที่ 11,2,False,F03,Green,Green_LC1
+S1062,รอตาราง สาขาที่ 11,2,False,C09,Dorm_C9,Dorm_C9_Opp
+S1063,รอตาราง สาขาที่ 11,2,False,F06,Green,Green_LC1
+S1064,รอตาราง สาขาที่ 11,2,False,F04,Green,Green_LC1
+S1065,รอตาราง สาขาที่ 11,2,False,C02,Dorm_C2,Dorm_C2_Opp
+S1066,รอตาราง สาขาที่ 11,2,False,F07,Green,Green_LC1
+S1067,รอตาราง สาขาที่ 11,2,False,F04,Green,Green_LC1
+S1068,รอตาราง สาขาที่ 11,2,False,F03,Green,Green_LC1
+S1069,รอตาราง สาขาที่ 11,2,False,E02,Green,Green_LC1
+S1070,รอตาราง สาขาที่ 11,2,False,M01,Green,Green_LC1
+S1071,รอตาราง สาขาที่ 11,2,False,B04,Dorm,
+S1072,รอตาราง สาขาที่ 11,2,False,F05,Green,Green_LC1
+S1073,รอตาราง สาขาที่ 11,2,False,C06,Dorm_C5,Dorm_C5_Opp
+S1074,รอตาราง สาขาที่ 11,2,False,C01,Dorm_C1,Station17
+S1075,รอตาราง สาขาที่ 11,3,False,B03,Dorm,
+S1076,รอตาราง สาขาที่ 11,3,False,B08,Dorm,
+S1077,รอตาราง สาขาที่ 11,3,False,C06,Dorm_C5,Dorm_C5_Opp
+S1078,รอตาราง สาขาที่ 11,3,False,F06,Green,Green_LC1
+S1079,รอตาราง สาขาที่ 11,3,False,M02,Green,Green_LC1
+S1080,รอตาราง สาขาที่ 11,3,False,C01,Dorm_C1,Station17
+S1081,รอตาราง สาขาที่ 11,3,False,B03,Dorm,
+S1082,รอตาราง สาขาที่ 11,3,False,F06,Green,Green_LC1
+S1083,รอตาราง สาขาที่ 11,3,False,B05,Dorm,
+S1084,รอตาราง สาขาที่ 11,3,False,C08,Dorm_C9,Dorm_C9_Opp
+S1085,รอตาราง สาขาที่ 11,3,False,B08,Dorm,
+S1086,รอตาราง สาขาที่ 11,3,False,M02,Green,Green_LC1
+S1087,รอตาราง สาขาที่ 11,3,False,C11,Dorm_C9,Dorm_C9_Opp
+S1088,รอตาราง สาขาที่ 11,3,False,F06,Green,Green_LC1
+S1089,รอตาราง สาขาที่ 11,3,False,C04,Dorm_C5,Dorm_C5_Opp
+S1090,รอตาราง สาขาที่ 11,3,False,C09,Dorm_C9,Dorm_C9_Opp
+S1091,รอตาราง สาขาที่ 11,3,False,F03,Green,Green_LC1
+S1092,รอตาราง สาขาที่ 11,3,False,C01,Dorm_C1,Station17
+S1093,รอตาราง สาขาที่ 11,3,False,B03,Dorm,
+S1094,รอตาราง สาขาที่ 11,3,False,F07,Green,Green_LC1
+S1095,รอตาราง สาขาที่ 11,3,False,B03,Dorm,
+S1096,รอตาราง สาขาที่ 11,3,False,C05,Dorm_C5,Dorm_C5_Opp
+S1097,รอตาราง สาขาที่ 11,3,False,F04,Green,Green_LC1
+S1098,รอตาราง สาขาที่ 11,3,False,C04,Dorm_C5,Dorm_C5_Opp
+S1099,รอตาราง สาขาที่ 11,3,False,C01,Dorm_C1,Station17
+S1100,รอตาราง สาขาที่ 11,4,False,C03,Dorm_C2,Dorm_C2_Opp
+S1101,รอตาราง สาขาที่ 11,4,False,C02,Dorm_C2,Dorm_C2_Opp
+S1102,รอตาราง สาขาที่ 11,4,False,C08,Dorm_C9,Dorm_C9_Opp
+S1103,รอตาราง สาขาที่ 11,4,False,F07,Green,Green_LC1
+S1104,รอตาราง สาขาที่ 11,4,False,B06,Dorm,
+S1105,รอตาราง สาขาที่ 11,4,False,M02,Green,Green_LC1
+S1106,รอตาราง สาขาที่ 11,4,False,B04,Dorm,
+S1107,รอตาราง สาขาที่ 11,4,False,F07,Green,Green_LC1
+S1108,รอตาราง สาขาที่ 11,4,False,C01,Dorm_C1,Station17
+S1109,รอตาราง สาขาที่ 11,4,False,F07,Green,Green_LC1
+S1110,รอตาราง สาขาที่ 11,4,False,B08,Dorm,
+S1111,รอตาราง สาขาที่ 11,4,False,C03,Dorm_C2,Dorm_C2_Opp
+S1112,รอตาราง สาขาที่ 11,4,False,B03,Dorm,
+S1113,รอตาราง สาขาที่ 11,4,False,C11,Dorm_C9,Dorm_C9_Opp
+S1114,รอตาราง สาขาที่ 11,4,False,F06,Green,Green_LC1
+S1115,รอตาราง สาขาที่ 11,4,False,F04,Green,Green_LC1
+S1116,รอตาราง สาขาที่ 11,4,False,C10,Dorm_C9,Dorm_C9_Opp
+S1117,รอตาราง สาขาที่ 11,4,False,C05,Dorm_C5,Dorm_C5_Opp
+S1118,รอตาราง สาขาที่ 11,4,False,E02,Green,Green_LC1
+S1119,รอตาราง สาขาที่ 11,4,False,C08,Dorm_C9,Dorm_C9_Opp
+S1120,รอตาราง สาขาที่ 11,4,False,E01,Green,Green_LC1
+S1121,รอตาราง สาขาที่ 11,4,False,C10,Dorm_C9,Dorm_C9_Opp
+S1122,รอตาราง สาขาที่ 11,4,False,F06,Green,Green_LC1
+S1123,รอตาราง สาขาที่ 11,4,False,C03,Dorm_C2,Dorm_C2_Opp
+S1124,รอตาราง สาขาที่ 11,4,False,C08,Dorm_C9,Dorm_C9_Opp

@@ -1,0 +1,143 @@
+[sa 1/36   371s] base         พฤหัสบดี run1: late 5.67 buses 3 km 108 evals 4000 (368.0s)
+[sa 2/36   377s] p0_0.5       พฤหัสบดี run1: late 1.67 buses 4 km 123 evals 4000 (374.4s)
+[sa 3/36   509s] p0_0.95      จันทร์ run1: late 0.00 buses 9 km 475 evals 4000 (506.4s)
+[sa 4/36   521s] base         จันทร์ run2: late 3.00 buses 9 km 460 evals 4000 (518.3s)
+[sa 5/36   535s] p0_0.95      จันทร์ run2: late 2.00 buses 14 km 478 evals 4000 (532.3s)
+[sa 6/36   545s] p0_0.5       จันทร์ run2: late 0.33 buses 9 km 386 evals 4000 (541.9s)
+[sa 7/36   590s] p0_0.5       จันทร์ run1: late 0.67 buses 10 km 409 evals 4000 (587.5s)
+[sa 8/36   602s] base         จันทร์ run1: late 0.00 buses 11 km 546 evals 4000 (599.5s)
+[sa 9/36   661s] p0_0.5       พฤหัสบดี run2: late 0.33 buses 9 km 622 evals 4000 (658.6s)
+[sa 10/36   672s] base         พฤหัสบดี run2: late 0.00 buses 10 km 629 evals 4000 (668.9s)
+[sa 11/36   728s] p0_0.95      พฤหัสบดี run1: late 0.00 buses 4 km 116 evals 4000 (357.0s)
+[sa 12/36   935s] steps20      พฤหัสบดี run1: late 0.33 buses 7 km 156 evals 4000 (399.9s)
+[sa 13/36   989s] p0_0.95      พฤหัสบดี run2: late 0.00 buses 11 km 578 evals 4000 (611.6s)
+[sa 14/36  1037s] steps20      จันทร์ run2: late 0.00 buses 9 km 408 evals 4000 (515.4s)
+[sa 15/36  1047s] steps100     พฤหัสบดี run1: late 0.00 buses 5 km 142 evals 4000 (385.3s)
+[sa 16/36  1118s] steps20      จันทร์ run1: late 0.00 buses 11 km 546 evals 4000 (609.0s)
+[sa 17/36  1141s] steps100     จันทร์ run2: late 0.67 buses 10 km 386 evals 4000 (538.5s)
+[sa 18/36  1239s] steps20      พฤหัสบดี run2: late 0.00 buses 10 km 629 evals 4000 (693.7s)
+[sa 19/36  1306s] steps100     จันทร์ run1: late 1.33 buses 10 km 538 evals 4000 (715.4s)
+[sa 20/36  1411s] end1e-3      จันทร์ run1: late 0.00 buses 11 km 549 evals 4000 (682.9s)
+[sa 21/36  1461s] end1e-3      พฤหัสบดี run1: late 1.00 buses 4 km 124 evals 4000 (472.1s)
+[sa 22/36  1496s] end1e-3      จันทร์ run2: late 0.33 buses 8 km 490 evals 4000 (560.1s)
+[sa 23/36  1513s] steps100     พฤหัสบดี run2: late 0.00 buses 9 km 575 evals 4000 (840.9s)
+[sa 24/36  1607s] end1e-7      พฤหัสบดี run1: late 1.33 buses 4 km 125 evals 4000 (466.2s)
+[sa 25/36  1688s] end1e-7      จันทร์ run1: late 1.33 buses 10 km 415 evals 4000 (640.9s)
+[sa 26/36  1789s] end1e-7      จันทร์ run2: late 0.33 buses 10 km 435 evals 4000 (670.6s)
+[sa 27/36  1889s] end1e-3      พฤหัสบดี run2: late 0.00 buses 12 km 690 evals 4000 (852.1s)
+[sa 28/36  1907s] end1e-7      พฤหัสบดี run2: late 0.00 buses 7 km 598 evals 4000 (668.2s)
+[sa 29/36  1935s] genes2       จันทร์ run1: late 0.00 buses 10 km 438 evals 4000 (628.9s)
+[sa 30/36  1946s] genes2       จันทร์ run2: late 1.00 buses 10 km 477 evals 4000 (535.0s)
+[sa 31/36  1994s] line         จันทร์ run1: late 0.00 buses 10 km 436 evals 4000 (481.1s)
+[sa 32/36  2048s] genes2       พฤหัสบดี run2: late 0.67 buses 10 km 671 evals 4000 (552.0s)
+[sa 33/36  2053s] line         จันทร์ run2: late 1.00 buses 12 km 449 evals 4000 (444.9s)
+[sa 34/36  2083s] genes2       พฤหัสบดี run1: late 0.00 buses 13 km 753 evals 4000 (621.6s)
+[sa 35/36  2111s] line         พฤหัสบดี run1: late 0.33 buses 7 km 453 evals 4000 (422.5s)
+[sa 36/36  2156s] line         พฤหัสบดี run2: late 0.00 buses 10 km 637 evals 4000 (366.6s)
+    name            params  late_mean  late_worst  buses_mean  buses_max     km  evaluations  seconds
+ steps20     {'steps': 20}       0.08           1        9.25         11 434.59       4000.0   554.50
+ end1e-3  {'t_end': 0.001}       0.33           2        8.75         12 463.32       4000.0   641.80
+    line {'genes': 'line'}       0.33           3        9.75         12 493.95       4000.0   428.78
+  genes2      {'genes': 2}       0.42           2       10.75         13 584.88       4000.0   584.38
+steps100    {'steps': 100}       0.50           3        8.50         10 410.14       4000.0   620.02
+ p0_0.95      {'p0': 0.95}       0.50           5        9.50         14 411.90       4000.0   501.82
+ end1e-7  {'t_end': 1e-07}       0.75           2        7.75         10 393.30       4000.0   611.48
+  p0_0.5       {'p0': 0.5}       0.75           5        8.00         10 385.13       4000.0   540.60
+    base                {}       2.17           8        8.25         11 435.59       4000.0   538.67
+[pso 1/32   550s] swarm80      จันทร์ run1: late 16.33 buses 11 km 502 evals 4000 (546.8s)
+[pso 2/32   573s] base         จันทร์ run1: late 1.00 buses 9 km 476 evals 4000 (569.1s)
+[pso 3/32   584s] swarm20      จันทร์ run2: late 0.00 buses 15 km 490 evals 4000 (580.5s)
+[pso 4/32   610s] base         จันทร์ run2: late 3.67 buses 11 km 487 evals 4000 (606.5s)
+[pso 5/32   617s] swarm20      พฤหัสบดี run2: late 0.00 buses 10 km 503 evals 4000 (613.2s)
+[pso 6/32   646s] swarm20      จันทร์ run1: late 0.33 buses 13 km 535 evals 4000 (642.7s)
+[pso 7/32   664s] swarm20      พฤหัสบดี run1: late 0.00 buses 10 km 659 evals 4000 (660.2s)
+[pso 8/32  1602s] swarm80      จันทร์ run2: late 0.00 buses 17 km 621 evals 4000 (1598.4s)
+[pso 9/32  1622s] base         พฤหัสบดี run2: late 0.00 buses 11 km 597 evals 4000 (1618.4s)
+[pso 10/32  1629s] base         พฤหัสบดี run1: late 4.33 buses 14 km 656 evals 4000 (1625.2s)
+[pso 11/32  1834s] w0.7         จันทร์ run1: late 17.67 buses 16 km 537 evals 4000 (1250.0s)
+[pso 12/32  1889s] c2_2         จันทร์ run1: late 9.33 buses 13 km 574 evals 4000 (1224.9s)
+[pso 13/32  1900s] swarm80      พฤหัสบดี run2: late 0.00 buses 11 km 553 evals 4000 (1327.1s)
+[pso 14/32  1919s] w0.7         จันทร์ run2: late 1.00 buses 14 km 601 evals 4000 (1308.7s)
+[pso 15/32  1921s] w0.7         พฤหัสบดี run2: late 0.00 buses 10 km 635 evals 4000 (1274.2s)
+[pso 16/32  2018s] w0.7         พฤหัสบดี run1: late 1.00 buses 16 km 763 evals 4000 (1400.8s)
+[pso 17/32  2023s] c2_2         พฤหัสบดี run2: late 1.00 buses 10 km 621 evals 4000 (393.9s)
+[pso 18/32  2030s] c2_2         จันทร์ run2: late 0.33 buses 13 km 599 evals 4000 (428.0s)
+[pso 19/32  2053s] swarm80      พฤหัสบดี run1: late 0.00 buses 15 km 815 evals 4000 (1502.0s)
+[pso 20/32  2074s] c2_2         พฤหัสบดี run1: late 0.00 buses 14 km 717 evals 4000 (451.9s)
+[pso 21/32  2116s] c1_1_c2_2    จันทร์ run1: late 0.00 buses 10 km 422 evals 4000 (281.8s)
+[pso 22/32  2197s] vmax0.1      จันทร์ run1: late 18.67 buses 11 km 449 evals 4000 (276.3s)
+[pso 23/32  2234s] c1_1_c2_2    จันทร์ run2: late 0.33 buses 12 km 499 evals 4000 (344.6s)
+[pso 24/32  2274s] c1_1_c2_2    พฤหัสบดี run2: late 2.33 buses 10 km 488 evals 4000 (354.3s)
+[pso 25/32  2344s] vmax0.1      จันทร์ run2: late 0.33 buses 14 km 574 evals 4000 (325.8s)
+[pso 26/32  2359s] c1_1_c2_2    พฤหัสบดี run1: late 0.33 buses 12 km 735 evals 4000 (458.2s)
+[pso 27/32  3273s] vmax0.1      พฤหัสบดี run2: late 6.00 buses 12 km 530 evals 4000 (1242.2s)
+[pso 28/32  3279s] vmax0.5      จันทร์ run1: late 0.33 buses 11 km 520 evals 4000 (1226.6s)
+[pso 29/32  3295s] vmax0.1      พฤหัสบดี run1: late 5.67 buses 11 km 660 evals 4000 (1272.0s)
+[pso 30/32  4234s] vmax0.5      จันทร์ run2: late 3.33 buses 15 km 692 evals 4000 (2159.4s)
+[pso 31/32  5175s] vmax0.5      พฤหัสบดี run2: late 12.00 buses 13 km 672 evals 4000 (2978.0s)
+[pso 32/32  5207s] vmax0.5      พฤหัสบดี run1: late 0.33 buses 15 km 818 evals 4000 (3090.4s)
+     name                 params  late_mean  late_worst  buses_mean  buses_max     km  evaluations  seconds
+  swarm20          {'swarm': 20}       0.08           1       12.00         15 546.61       4000.0   624.15
+c1_1_c2_2 {'c1': 1.0, 'c2': 2.0}       0.75           3       11.00         12 536.10       4000.0   359.72
+     base                     {}       2.25           7       11.25         14 554.12       4000.0  1104.80
+     c2_2 {'c1': 2.0, 'c2': 2.0}       2.67          12       12.50         14 627.88       4000.0   624.67
+  vmax0.5          {'vmax': 0.5}       4.00          12       13.50         15 675.44       4000.0  2363.60
+  swarm80          {'swarm': 80}       4.08          22       13.50         17 622.79       4000.0  1243.58
+     w0.7 {'w0': 0.7, 'w1': 0.7}       4.92          22       14.00         16 634.21       4000.0  1308.42
+  vmax0.1          {'vmax': 0.1}       7.67          20       12.00         14 553.20       4000.0   779.08
+[aco 1/44  2808s] ants20       จันทร์ run2: late 0.33 buses 8 km 429 evals 4000 (2805.7s)
+[aco 2/44  2811s] ants20       จันทร์ run1: late 0.33 buses 8 km 378 evals 4000 (2808.7s)
+[aco 3/44  2819s] ants80       จันทร์ run1: late 30.67 buses 13 km 517 evals 4000 (2816.4s)
+[aco 4/44  2822s] base         จันทร์ run1: late 0.67 buses 13 km 495 evals 4000 (2819.9s)
+[aco 5/44  2825s] ants80       จันทร์ run2: late 11.67 buses 18 km 581 evals 4000 (2822.8s)
+[aco 6/44  2846s] base         จันทร์ run2: late 0.00 buses 13 km 444 evals 4000 (2843.4s)
+[aco 7/44  2931s] ants20       พฤหัสบดี run1: late 0.00 buses 8 km 536 evals 4000 (2929.0s)
+[aco 8/44  2954s] base         พฤหัสบดี run2: late 0.33 buses 11 km 774 evals 4000 (2951.6s)
+[aco 9/44  2980s] base         พฤหัสบดี run1: late 0.00 buses 11 km 842 evals 4000 (2977.2s)
+[aco 10/44  2986s] ants20       พฤหัสบดี run2: late 0.00 buses 10 km 664 evals 4000 (2983.8s)
+[aco 11/44  3152s] rho0.05      จันทร์ run1: late 8.00 buses 15 km 555 evals 4000 (332.7s)
+[aco 12/44  3162s] rho0.05      จันทร์ run2: late 13.00 buses 14 km 618 evals 4000 (339.9s)
+[aco 13/44  3261s] ants80       พฤหัสบดี run1: late 3.33 buses 13 km 620 evals 4000 (453.3s)
+[aco 14/44  3269s] ants80       พฤหัสบดี run2: late 9.67 buses 17 km 915 evals 4000 (457.8s)
+[aco 15/44  3283s] rho0.2       จันทร์ run1: late 1.67 buses 12 km 353 evals 4000 (351.6s)
+[aco 16/44  3286s] rho0.05      พฤหัสบดี run1: late 6.67 buses 15 km 817 evals 4000 (461.0s)
+[aco 17/44  3291s] rho0.05      พฤหัสบดี run2: late 12.00 buses 15 km 865 evals 4000 (444.9s)
+[aco 18/44  3298s] rho0.2       จันทร์ run2: late 0.67 buses 8 km 366 evals 4000 (344.2s)
+[aco 19/44  3404s] rho0.2       พฤหัสบดี run2: late 0.33 buses 9 km 514 evals 4000 (417.7s)
+[aco 20/44  3420s] rho0.2       พฤหัสบดี run1: late 1.00 buses 8 km 597 evals 4000 (440.2s)
+[aco 21/44  3494s] pbest0.01    จันทร์ run1: late 0.00 buses 16 km 473 evals 4000 (342.5s)
+[aco 22/44  3529s] pbest0.01    จันทร์ run2: late 0.00 buses 16 km 570 evals 4000 (367.0s)
+[aco 23/44  3627s] pbest0.2     จันทร์ run1: late 0.00 buses 16 km 555 evals 4000 (343.9s)
+[aco 24/44  3643s] pbest0.2     จันทร์ run2: late 0.00 buses 11 km 473 evals 4000 (356.2s)
+[aco 25/44  3737s] gb_every2    จันทร์ run1: late 0.00 buses 9 km 534 evals 4000 (333.0s)
+[aco 26/44  3737s] pbest0.01    พฤหัสบดี run2: late 1.00 buses 12 km 716 evals 4000 (468.2s)
+[aco 27/44  3748s] pbest0.01    พฤหัสบดี run1: late 0.33 buses 11 km 744 evals 4000 (486.5s)
+[aco 28/44  3749s] gb_every2    จันทร์ run2: late 0.33 buses 10 km 452 evals 4000 (328.8s)
+[aco 29/44  3762s] pbest0.2     พฤหัสบดี run2: late 0.00 buses 10 km 735 evals 4000 (463.9s)
+[aco 30/44  3786s] pbest0.2     พฤหัสบดี run1: late 0.00 buses 14 km 700 evals 4000 (494.6s)
+[aco 31/44  3978s] gb_every2    พฤหัสบดี run2: late 0.00 buses 10 km 623 evals 4000 (448.3s)
+[aco 32/44  3979s] gb_every2    พฤหัสบดี run1: late 0.00 buses 12 km 786 evals 4000 (484.6s)
+[aco 33/44  3989s] gb_every10   จันทร์ run1: late 0.00 buses 16 km 490 evals 4000 (362.3s)
+[aco 34/44  4000s] gb_every10   จันทร์ run2: late 0.00 buses 17 km 491 evals 4000 (356.8s)
+[aco 35/44  4206s] gb_every10   พฤหัสบดี run1: late 0.33 buses 12 km 658 evals 4000 (469.2s)
+[aco 36/44  4223s] gb_every10   พฤหัสบดี run2: late 0.00 buses 12 km 766 evals 4000 (486.1s)
+[aco 37/44  4286s] heur_b1      จันทร์ run2: late 0.67 buses 21 km 674 evals 4000 (537.2s)
+[aco 38/44  4308s] heur_b1      จันทร์ run1: late 1.00 buses 17 km 845 evals 4000 (559.9s)
+[aco 39/44  6242s] heur_b1      พฤหัสบดี run1: late 0.33 buses 16 km 954 evals 4000 (2479.7s)
+[aco 40/44  7347s] heur_b2      จันทร์ run1: late 9.67 buses 24 km 793 evals 4000 (3368.6s)
+[aco 41/44  7364s] heur_b1      พฤหัสบดี run2: late 0.00 buses 24 km 1304 evals 4000 (3578.4s)
+[aco 42/44  7390s] heur_b2      จันทร์ run2: late 4.00 buses 22 km 850 evals 4000 (3411.2s)
+[aco 43/44 10088s] heur_b2      พฤหัสบดี run1: late 3.67 buses 22 km 870 evals 4000 (6098.8s)
+[aco 44/44 10364s] heur_b2      พฤหัสบดี run2: late 5.00 buses 17 km 937 evals 4000 (6364.5s)
+      name                           params  late_mean  late_worst  buses_mean  buses_max     km  evaluations  seconds
+  pbest0.2                  {'p_best': 0.2}       0.00           0       12.75         16 615.79       4000.0   414.65
+ gb_every2                  {'gb_every': 2}       0.08           1       10.25         12 598.77       4000.0   398.68
+gb_every10                 {'gb_every': 10}       0.08           1       14.25         17 601.23       4000.0   418.60
+    ants20                     {'ants': 20}       0.17           1        8.50         10 501.92       4000.0  2881.80
+      base                               {}       0.25           2       12.00         13 638.74       4000.0  2898.02
+ pbest0.01                 {'p_best': 0.01}       0.33           2       13.75         16 625.85       4000.0   416.05
+   heur_b1 {'heuristic': True, 'beta': 1.0}       0.50           3       19.50         24 944.30       4000.0  1788.80
+    rho0.2                     {'rho': 0.2}       0.92           3        9.25         12 457.54       4000.0   388.42
+   heur_b2 {'heuristic': True, 'beta': 2.0}       5.58          12       21.25         24 862.41       4000.0  4810.77
+   rho0.05                    {'rho': 0.05}       9.92          18       14.75         15 713.59       4000.0   394.62
+    ants80                     {'ants': 80}      13.83          31       15.25         18 658.44       4000.0  1637.58

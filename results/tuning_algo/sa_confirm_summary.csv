@@ -1,0 +1,3 @@
+﻿name,params,late_mean,late_worst,buses_mean,buses_max,km,evaluations,seconds
+chosen,{'steps': 20},0.33,2,8.83,11,466.21,4000.0,335.58
+base,{},1.5,12,9.17,12,446.81,4000.0,383.2
