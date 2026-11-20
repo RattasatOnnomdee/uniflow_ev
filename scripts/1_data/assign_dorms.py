@@ -30,7 +30,9 @@ ROOT = Path(__file__).resolve().parents[2]
 CLEAN = ROOT / "data" / "clean"
 SEED = 2566
 YEARS = 4
-# the faculty's 11 programs; a tuple = one program split evenly into tracks
+# the faculty's programs with a timetable (18 since 2026-11-20; it was 11 with 4 still waiting);
+# a tuple = one program split evenly into tracks. Assumption: every program has the same number of
+# dorm students (no per-program numbers are available).
 PROGRAMS = [
     "เคมี",
     "ฟิสิกส์",
@@ -39,10 +41,18 @@ PROGRAMS = [
     "วิทยาศาสตร์และเทคโนโลยีการอาหาร",
     "วิทยาศาสตร์และนวัตกรรมทางอาหาร",
     ("วิทยาการคอมพิวเตอร์ (ภาคปกติ)", "วิทยาการคอมพิวเตอร์ (ภาคพิเศษ)"),
-    "รอตาราง สาขาที่ 8",    # rename to the real program when its timetable is ready
-    "รอตาราง สาขาที่ 9",
-    "รอตาราง สาขาที่ 10",
-    "รอตาราง สาขาที่ 11",
+    "คณิตศาสตร์",
+    "คณิตศาสตร์ประยุกต์",
+    "คณิตศาสตร์การจัดการ (ภาคพิเศษ)",
+    "วิทยาการจัดการเรียนรู้คณิตศาสตร์ (ภาคพิเศษ)",
+    "วิทยาการวิเคราะห์ข้อมูล (ภาคพิเศษ)",
+    "สถิติศาสตร์",
+    "วัสดุศาสตร์",
+    "วิทยาศาสตร์และเทคโนโลยีสิ่งทอ",
+    "เทคโนโลยีการเกษตร",
+    "เทคโนโลยีเพื่อการพัฒนายั่งยืน",
+    "เทคโนโลยีพลังงานชีวภาพและการแปรรูปเคมีชีวภาพ (ภาคพิเศษ)",   # BEB, added 2026-11-20
+    "วิทยาการประกันภัย (ภาคพิเศษ)",                               # added 2026-11-20 (last program)
 ]
 EXCLUDE_DORMS = set()   # dorm buildings to leave out (none: E01/E02 use the Green stop)
 

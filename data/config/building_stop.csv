@@ -9,3 +9,4 @@ LC4,LC4,LC4_Opp,sure,
 LC5,LC4,LC4_Opp,sure,LC4 and LC5 are joined; walk through (user)
 EGR,Engineering,Station8,sure,
 UNKNOWN,LC3,LC3_Opp,assumed,3 CS special sessions with no building: use LC2 (user) -> stop LC3
+ปิยชาติ,Park,Park_Opp,assumed,"nearest stop (9 m) to OSM ""ปิยชาติ 2"" (14.07222, 100.61173); only TU102 of statistics, Tue 13:30"

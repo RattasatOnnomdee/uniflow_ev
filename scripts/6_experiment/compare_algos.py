@@ -18,7 +18,7 @@ import pandas as pd
 from scipy.stats import wilcoxon
 
 OUT = Path(__file__).resolve().parents[2] / "results" / "experiment"
-ALGOS = ["GA", "SA", "PSO", "ACO", "ACO+h"]
+ALGOS = ["GA", "SA", "PSO", "ACO"]
 DAYS = ["จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์"]
 
 

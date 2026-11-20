@@ -71,23 +71,35 @@ class Network:
 
     def __init__(self, routes):
         self.dist = json.load(open(ROOT / "data" / "derived" / "osm_distance_km.json"))
-        self.routes = {}
-        for r in routes:
-            path, legs = r["path"], [l["km"] for l in r["legs"]]
-            assert len(legs) == len(path), f"route {r['name']}: one leg per stop (last leg returns to start)"
-            # next_pos[i][stop] = first position j > i of that stop on the path
-            next_pos, seen = [None] * len(path), {}
-            for i in range(len(path) - 1, -1, -1):
-                next_pos[i] = dict(seen)
-                if path[i] not in NO_PASSENGER_STOPS:
-                    seen[path[i]] = i
-            cum = np.concatenate([[0.0], np.cumsum(legs)])
-            self.routes[r["name"]] = {"path": path, "legs": legs, "cum_km": cum,
-                                      "next_pos": next_pos, "loop_km": float(cum[-1])}
+        self.routes = {r["name"]: self.prep(r) for r in routes}
         bstop = pd.read_csv(ROOT / "data" / "config" / "building_stop.csv", dtype=str).fillna("")
         self.building_stops = {r.building: [r.dest_stop] + [s for s in r.dest_alt_stops.split("|") if s]
                                for r in bstop.itertuples()}
         self._options = {}
+
+    @staticmethod
+    def prep(r):
+        """Route dict (pool format) -> the form the simulator uses."""
+        path, legs = r["path"], [l["km"] for l in r["legs"]]
+        assert len(legs) == len(path), f"route {r['name']}: one leg per stop (last leg returns to start)"
+        # next_pos[i][stop] = first position j > i of that stop on the path
+        next_pos, seen = [None] * len(path), {}
+        for i in range(len(path) - 1, -1, -1):
+            next_pos[i] = dict(seen)
+            if path[i] not in NO_PASSENGER_STOPS:
+                seen[path[i]] = i
+        cum = np.concatenate([[0.0], np.cumsum(legs)])
+        return {"path": path, "legs": legs, "cum_km": cum, "next_pos": next_pos, "loop_km": float(cum[-1])}
+
+    def view(self, prepped):
+        """A network with only the given routes ({name: prep(route)}), sharing this one's map data.
+        Used by the "lines" encoding: students plan only with the lines that really run."""
+        v = object.__new__(Network)
+        v.dist, v.building_stops, v.routes, v._options = self.dist, self.building_stops, dict(prepped), {}
+        if not hasattr(self, "_near"):
+            self._near = {}
+        v._near = self._near
+        return v
 
     def walk_km(self, a, b):
         return min(self.dist[a][b], self.dist[b][a])
@@ -206,8 +218,10 @@ def make_passengers(net, demand_day, trips, rng, plan=None):
     return pax
 
 
-def simulate(net, trips, pax, rng):
-    """trips: list of (route, depart_min). Mutates pax; returns (trip_log, stop_log)."""
+def simulate(net, trips, pax, rng, cap=None):
+    """trips: list of (route, depart_min). Mutates pax; returns (trip_log, stop_log).
+    cap: seats a bus may fill (default BUS_CAP); the robust search plans with fewer (encoding.SEARCH_CAP)."""
+    cap = cap or BUS_CAP
     waiting_src = {}
     for i, p in enumerate(pax):
         if p["board_stop"]:
@@ -255,7 +269,7 @@ def simulate(net, trips, pax, rng):
                         eta = t + (R["cum_km"][pos] - R["cum_km"][i]) / tr["speed"] * 60 + egress
                         if best is None or eta < best[0]:
                             best = (eta, pos, d)
-                if best is None or tr["load"] >= BUS_CAP:
+                if best is None or tr["load"] >= cap:
                     keep.append(j)
                     continue
                 p.update(route=tr["route"], board_t=t, alight_stop=best[2], status="riding", trip=k,

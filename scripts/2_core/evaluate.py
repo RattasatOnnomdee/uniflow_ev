@@ -36,11 +36,11 @@ def load_demand():
 
 
 def evaluate_day(net, trips, riders_day, seed, day_index, plan=None, enforce_first_out=True,
-                 keep_passengers=False):
+                 keep_passengers=False, cap=None):
     """trips: list of (route, depart_min). Returns a dict of results (and passengers if asked)."""
     rng = np.random.default_rng([seed, day_index])
     pax = sim.make_passengers(net, riders_day, trips, rng, plan)
-    trip_log, stop_log = sim.simulate(net, trips, pax, rng)
+    trip_log, stop_log = sim.simulate(net, trips, pax, rng, cap)
     if trip_log.empty:                                  # no trips at all: everyone is late
         trip_log = pd.DataFrame(columns=["trip", "route", "depart", "end", "km"])
     tdicts = fleet.trips_from_log(net, trip_log)
@@ -53,6 +53,11 @@ def evaluate_day(net, trips, riders_day, seed, day_index, plan=None, enforce_fir
            "ride_min": float(np.mean([p["alight_t"] - p["board_t"] for p in pax if p["board_t"] is not None]
                                      or [0.0])),
            "too_early": len(fl["too_early"])}
+    # early arrival: minutes in the class building before class starts, for students on time
+    early = [p["start"] - p["in_class"] for p in pax if p["status"] == "on_time" and p["in_class"] is not None]
+    res["early_mean"] = float(np.mean(early)) if early else 0.0
+    res["early_over30"] = float(np.mean([e > 30 for e in early])) if early else 0.0
+    res["early_excess"] = float(sum(max(0.0, e - fitness.EARLY_FREE) for e in early))   # student-minutes
     res["fitness"] = fitness.fitness(res["late"], res["buses"], res["km"], res["wait_min"], res["too_early"])
     if keep_passengers:
         res["_pax"], res["_stop_log"], res["_fleet"], res["_trips"] = pax, stop_log, fl, tdicts

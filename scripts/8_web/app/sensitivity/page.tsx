@@ -1,4 +1,5 @@
 "use client";
+import { StaffNote } from "@/components/ui";
 import { useState } from "react";
 import sens from "@/public/data/sensitivity.json";
 
@@ -24,7 +25,7 @@ const SCEN: [string, string][] = [
   ["dwell+20", "จอดนานขึ้น 20%"],
   ["worst", "แย่สุดพร้อมกัน (คน +20%, รถช้า 20%, จอดนาน 20%)"],
 ];
-const METHODS = ["GA", "SA", "PSO", "ACO", "ACO+h"];
+const METHODS = ["GA", "SA", "PSO", "ACO"];
 const METRICS = {
   late_week: { th: "คนสาย/สัปดาห์", fmt: (v: number) => v.toFixed(1) },
   buses_day: { th: "รถ/วัน (เฉลี่ย)", fmt: (v: number) => v.toFixed(1) },
@@ -40,7 +41,7 @@ function find(label: string, scen: string) {
 export default function SensitivityPage() {
   const [part, setPart] = useState<"fixed" | "reopt">("fixed");
   const [metric, setMetric] = useState<Metric>("late_week");
-  const cols = part === "fixed" ? ["old-mid (fixed)", ...METHODS.map((m) => `${m} fixed`)] : METHODS.filter((m) => m !== "ACO+h").map((m) => `${m} reopt`);
+  const cols = part === "fixed" ? ["old-mid (fixed)", ...METHODS.map((m) => `${m} fixed`)] : METHODS.map((m) => `${m} reopt`);
   const scen = SCEN.filter(([s]) => part === "fixed" || !s.endsWith("hold"));
   const vals = scen.flatMap(([s]) => cols.map((c) => find(c, s)?.[metric] ?? NaN)).filter((v) => !isNaN(v) && v > 0);
   const lmax = Math.log10(Math.max(1, ...vals) + 1);
@@ -49,11 +50,12 @@ export default function SensitivityPage() {
     const t = metric === "late_week" ? Math.log10(v + 1) / lmax : v / Math.max(...vals);
     return `color-mix(in srgb, var(--warn) ${Math.round(t * 70)}%, transparent)`;
   };
-  const pairs = (S.pairwise ?? []).filter((p) => p.part === part && p.better);
+  const pairs = (S.pairwise ?? []).filter((p) => p.part === part && p.better && METHODS.includes(p.a) && METHODS.includes(p.b));
 
   if (!S.summary) return <p>ยังไม่มีผลการทดสอบความไว: รัน python3 scripts/7_robustness/sensitivity.py --summary แล้ว npm run data</p>;
   return (
     <>
+      <StaffNote who="กรรมการและผู้สนใจผลวิจัย" />
       <h1>การทดสอบความไว ±20%</h1>
       <p className="lead">
         ถ้าจำนวนนักศึกษา ความเร็วรถ หรือเวลาจอดต่างจากที่วางแผนไว้ 20% ตารางยังใช้ได้ไหม

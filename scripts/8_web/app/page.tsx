@@ -2,8 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { DAYS, callsAt, hhmm, stopName } from "@/lib/data";
-import { PLANNER } from "@/lib/planner";
-import { dormOf, todayIndex, useProfile, yearOf } from "@/lib/profile";
+import { dormOf, programOf, todayIndex, useProfile, weekOf, yearOf } from "@/lib/profile";
 import { Badge } from "@/components/ui";
 import ProfileForm from "@/components/ProfileForm";
 import { DayCard } from "@/components/DayPlan";
@@ -24,7 +23,9 @@ export default function Home() {
   const dorm = dormOf(p);
   const year = yearOf(p);
   const ready = !!dorm && !!year;
-  const week = ready ? PLANNER.classes[`${p.program}|${year}`] ?? {} : {};
+  const week = ready ? weekOf(p) : {};
+  // a first-time visitor keeps the form open until they press "done", not as soon as one day is set
+  useEffect(() => { if (loaded && !(dormOf(p) && yearOf(p))) setEdit(true); }, [loaded]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // the next class day: today if its first class has not started yet, else the next weekday with class
   let show = -1;
@@ -51,7 +52,7 @@ export default function Home() {
 
       {(!ready || edit) && (
         <>
-          {!ready && <div className="card planner-empty"><b>ตั้งค่าครั้งเดียว</b><p className="muted">เลือกหอ สาขา และชั้นปีของคุณ เว็บจะจำไว้ในเครื่องนี้ ครั้งหน้าเปิดมาก็เห็นรถของคุณเลย</p></div>}
+          {!ready && <div className="card planner-empty"><b>ตั้งค่าครั้งเดียว</b><p className="muted">เลือกหอ แล้วพิมพ์สาขาและชั้นปีของคุณ เว็บจะจำไว้ในเครื่องนี้เท่านั้น ครั้งหน้าเปิดมาก็เห็นรถของคุณเลย</p></div>}
           <ProfileForm p={p} update={update} />
           {ready && <button className="btn" onClick={() => setEdit(false)}>เสร็จแล้ว</button>}
         </>
@@ -60,7 +61,7 @@ export default function Home() {
       {ready && !edit && (
         <>
           <div className="home-me muted small">
-            หอ {dorm!.id} · {p.program} ปี {year} · <button className="linkish" onClick={() => setEdit(true)}>เปลี่ยน</button>
+            หอ {dorm!.id} · {programOf(p.program)?.name} ปี {year} · <button className="linkish" onClick={() => setEdit(true)}>เปลี่ยน</button>
           </div>
           <div className="home-grid">
             <div>
@@ -68,7 +69,8 @@ export default function Home() {
               {show >= 0 ? (
                 <DayCard dayIndex={show} isToday={!!now && show === now.day} dorm={dorm!} opts={week[DAYS[show].day] ?? []}
                   pick={Math.min(p.picks[DAYS[show].day] ?? 0, Math.max((week[DAYS[show].day] ?? []).length - 1, 0))}
-                  onPick={(k) => update({ picks: { ...p.picks, [DAYS[show].day]: k } })} />
+                  onPick={(k) => update({ picks: { ...p.picks, [DAYS[show].day]: k } })}
+                  onSkip={(c) => update({ skip: [...(p.skip ?? []), c], picks: {} })} />
               ) : <div className="card muted">ไม่พบคาบเรียนในสัปดาห์นี้</div>}
               <Link href="/planner" className="btn home-more">ดูทั้งสัปดาห์</Link>
             </div>

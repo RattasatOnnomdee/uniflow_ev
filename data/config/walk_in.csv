@@ -1,0 +1,10 @@
+building,walk_in_min,note
+SC,5,estimate: stop to classroom (stairs/floors); used by the web planner only
+LI,5,estimate
+SC3,5,estimate
+LC1,5,estimate
+LC2,5,estimate: alight at LC3 stop and walk through
+LC3,5,estimate
+LC4,5,estimate
+LC5,5,estimate: alight at LC4 stop and walk through
+EGR,5,estimate

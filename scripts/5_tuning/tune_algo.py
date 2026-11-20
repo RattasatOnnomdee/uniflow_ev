@@ -42,8 +42,7 @@ GRIDS = {
             "vmax0.5": {"vmax": 0.5}},
     "aco": {"base": {}, "ants20": {"ants": 20}, "ants80": {"ants": 80}, "rho0.05": {"rho": 0.05},
             "rho0.2": {"rho": 0.2}, "pbest0.01": {"p_best": 0.01}, "pbest0.2": {"p_best": 0.2},
-            "gb_every2": {"gb_every": 2}, "gb_every10": {"gb_every": 10},
-            "heur_b1": {"heuristic": True, "beta": 1.0}, "heur_b2": {"heuristic": True, "beta": 2.0}},
+            "gb_every2": {"gb_every": 2}, "gb_every10": {"gb_every": 10}},
 }
 
 

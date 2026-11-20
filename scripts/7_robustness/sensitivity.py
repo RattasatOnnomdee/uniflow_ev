@@ -48,7 +48,7 @@ SCEN = {"base": {}, "demand-20": {"demand": 0.8}, "demand+20": {"demand": 1.2},
         "speed+20 hold": {"speed": 1.2, "hold": True}, "dwell-20 hold": {"dwell": 0.8, "hold": True}}
 # "hold" (fixed part only): drivers never leave a stop before its timetable time (sim.HOLD)
 FIXED_RUNS = [1, 2, 3, 4, 5]
-FIXED_ALGOS = ["GA", "SA", "PSO", "ACO", "ACO+h"]   # fixed part: every algorithm's saved schedules
+FIXED_ALGOS = ["GA", "SA", "PSO", "ACO"]   # fixed part: every algorithm's saved schedules
 REOPT_RUNS = [1, 2, 3]
 RUN_SEED = 1000
 DEMAND_SEED = 7
@@ -100,9 +100,12 @@ def fixed_job(scen):
     import run_baseline as rb
     import sim
     riders, _ = ev.load_demand()
-    probs = {d: enc.DayProblem(d, riders=riders) for d in ev.DAYS}       # decode with the planned demand
-    trips = {(a, d, k): probs[d].decode(np.load(EXP / "schedules" / f"{a}_{d}_run{k}.npy"))
-             for a in FIXED_ALGOS for d in ev.DAYS for k in FIXED_RUNS}
+    # decode with the planned demand; nets[...] = the lines of that schedule ("lines" encoding)
+    algos = FIXED_ALGOS
+    sched = {(a, d, k): enc.schedule(EXP, a, d, k, riders)
+             for a in algos for d in ev.DAYS for k in FIXED_RUNS}
+    trips = {key: v[1] for key, v in sched.items()}
+    nets = {key: v[0] for key, v in sched.items()}
     routes = json.load(open(ROOT / "data" / "derived" / "official_routes.json"))
     old_net = sim.Network(routes)
     old = rb.old_trips(routes, rb.METHODS["old-mid"])
@@ -112,9 +115,9 @@ def fixed_job(scen):
     out = []
     for i, d in enumerate(ev.DAYS):
         Rd = R[R["day"] == d]
-        for a in FIXED_ALGOS:
+        for a in algos:
             for k in FIXED_RUNS:
-                net, tr = probs[d].net, trips[(a, d, k)]
+                net, tr = nets[(a, d, k)], trips[(a, d, k)]
                 plan = sim.plan_index(net, tr)
                 for seed in ev.TEST_SEEDS:
                     out.append(row(scen, a, d, k, seed, ev.evaluate_day(net, tr, Rd, seed, i, plan), "fixed"))
@@ -222,14 +225,17 @@ def plot(s):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    colors = {"old-mid": "#8c959f", "GA": "#1f6feb", "SA": "#1a7f37", "PSO": "#bf8700", "ACO": "#d1242f",
-              "ACO+h": "#8250df"}
+    colors = {"old-mid": "#8c959f", "GA": "#1f6feb", "SA": "#1a7f37", "PSO": "#bf8700", "ACO": "#d1242f"}
     fig, ax = plt.subplots(2, 2, figsize=(12, 7.2))
     for row, (part, labels) in enumerate([
             ("part 1: schedule kept (planned at 40 km/h, 15 s)",
              ["old-mid (fixed)"] + [a + " fixed" for a in FIXED_ALGOS]),
             ("part 2: re-planned for the new conditions", [a + " reopt" for a in REOPT_ALGOS])]):
         labels = [l for l in labels if l in set(s.label)]
+        if not labels:                  # part 2 not run yet
+            for a in ax[row]:
+                a.set_visible(False)
+            continue
         scen = [c for c in SCEN if c in set(s[s.label.isin(labels)].scenario)]
         w, x = 0.8 / len(labels), np.arange(len(scen))
         for j, l in enumerate(labels):
@@ -243,6 +249,11 @@ def plot(s):
             a.grid(axis="y", alpha=0.3)
         ax[row, 0].set_yscale("symlog", linthresh=0.1)
         ax[row, 1].legend(fontsize=8, ncol=3)
+    if not ax[1, 0].get_visible():          # only part 1: drop the empty bottom row
+        fig.delaxes(ax[1, 0]); fig.delaxes(ax[1, 1])
+        for a in ax[0]:
+            a.set_position(a.get_subplotspec().get_gridspec()[0:2, 0 if a is ax[0, 0] else 1].get_position(fig))
+        fig.set_size_inches(12, 4.2)
     fig.tight_layout()
     fig.savefig(OUT / "fig_sensitivity.png", dpi=150)
 
@@ -256,12 +267,15 @@ def pairwise_tests():
     from compare_algos import holm
     fx = pd.read_csv(OUT / "fixed_runs.csv", encoding="utf-8-sig")
     files = sorted(OUT.glob("reopt_runs*.csv"))
-    ro = pd.concat([pd.read_csv(f, encoding="utf-8-sig") for f in files], ignore_index=True)
-    base = fx[(fx.scenario == "base") & fx.method.isin(ro.method.unique()) & fx.run.isin(REOPT_RUNS)].assign(part="reopt")
-    df = pd.concat([fx[fx.method != "old-mid"], base, ro], ignore_index=True)
+    parts = [fx[fx.method != "old-mid"]]
+    if files:                                       # part 2 may not be run yet
+        ro = pd.concat([pd.read_csv(f, encoding="utf-8-sig") for f in files], ignore_index=True)
+        base = fx[(fx.scenario == "base") & fx.method.isin(ro.method.unique()) & fx.run.isin(REOPT_RUNS)].assign(part="reopt")
+        parts += [base, ro]
+    df = pd.concat(parts, ignore_index=True)
     out = []
     for (part, scen), g in df.groupby(["part", "scenario"]):
-        methods = [m for m in ["GA", "SA", "PSO", "ACO", "ACO+h"] if m in set(g.method)]
+        methods = [m for m in ["GA", "SA", "PSO", "ACO"] if m in set(g.method)]
         for metric, keys in [("late", ["day", "run", "test_seed"]), ("buses", ["day", "run"]), ("km", ["day", "run"])]:
             t = g.groupby(keys + ["method"])[metric].mean().unstack("method")
             rows = []

@@ -1,0 +1,124 @@
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+[1/125   1173s] ACO+h  ศุกร์ run2: late 0.8 buses 20 (1169s)
+[2/125   1178s] ACO+h  ศุกร์ run3: late 0.4 buses 29 (1174s)
+[3/125   1209s] ACO+h  ศุกร์ run5: late 0.8 buses 27 (1204s)
+[4/125   1221s] ACO+h  ศุกร์ run1: late 2.0 buses 28 (1217s)
+[5/125   1225s] ACO+h  พฤหัสบดี run4: late 0.8 buses 30 (1220s)
+[6/125   1240s] ACO+h  พฤหัสบดี run2: late 0.4 buses 29 (1236s)
+[7/125   1259s] ACO+h  ศุกร์ run4: late 0.4 buses 29 (1255s)
+[8/125   1277s] ACO+h  พฤหัสบดี run5: late 3.0 buses 28 (1273s)
+[9/125   1328s] ACO+h  พฤหัสบดี run3: late 13.8 buses 29 (1324s)
+[10/125   1383s] ACO+h  พฤหัสบดี run1: late 0.6 buses 30 (1378s)
+[11/125   2498s] ACO+h  อังคาร run1: late 1.0 buses 26 (1258s)
+[12/125   2506s] ACO+h  พุธ run1: late 0.0 buses 24 (1332s)
+[13/125   2566s] ACO+h  พุธ run2: late 1.4 buses 27 (1388s)
+[14/125   2577s] ACO+h  พุธ run5: late 0.4 buses 25 (1351s)
+[15/125   2579s] ACO+h  อังคาร run3: late 1.6 buses 26 (1301s)
+[16/125   2585s] ACO+h  อังคาร run4: late 0.4 buses 29 (1256s)
+[17/125   2588s] ACO+h  พุธ run3: late 4.8 buses 30 (1379s)
+[18/125   2619s] ACO+h  อังคาร run2: late 0.8 buses 30 (1359s)
+[19/125   2653s] ACO+h  พุธ run4: late 1.6 buses 30 (1431s)
+[20/125   2733s] ACO+h  อังคาร run5: late 3.4 buses 27 (1350s)
+[21/125   3407s] PSO    ศุกร์ run3: late 1.6 buses 18 (787s)
+[22/125   3408s] PSO    ศุกร์ run4: late 51.0 buses 21 (754s)
+[23/125   3420s] PSO    ศุกร์ run1: late 25.4 buses 27 (834s)
+[24/125   3482s] PSO    ศุกร์ run2: late 1.4 buses 17 (893s)
+[25/125   3486s] PSO    ศุกร์ run5: late 13.0 buses 20 (752s)
+[26/125   3631s] ACO+h  จันทร์ run1: late 7.2 buses 27 (1132s)
+[27/125   3667s] ACO+h  จันทร์ run2: late 10.0 buses 30 (1160s)
+[28/125   3720s] ACO+h  จันทร์ run5: late 3.2 buses 29 (1140s)
+[29/125   3776s] ACO+h  จันทร์ run3: late 7.4 buses 30 (1209s)
+[30/125   3893s] ACO+h  จันทร์ run4: late 2.8 buses 32 (1315s)
+[31/125   4273s] PSO    พฤหัสบดี run1: late 62.8 buses 13 (865s)
+[32/125   4345s] PSO    พฤหัสบดี run2: late 0.4 buses 18 (937s)
+[33/125   4347s] PSO    พฤหัสบดี run3: late 3.2 buses 20 (926s)
+[34/125   4348s] PSO    พฤหัสบดี run4: late 63.2 buses 17 (865s)
+[35/125   4508s] PSO    พฤหัสบดี run5: late 0.8 buses 20 (1022s)
+[36/125   4514s] PSO    พุธ run3: late 24.6 buses 14 (794s)
+[37/125   4545s] PSO    พุธ run1: late 21.6 buses 14 (914s)
+[38/125   4565s] PSO    พุธ run2: late 0.0 buses 19 (898s)
+[39/125   4611s] PSO    พุธ run4: late 6.6 buses 18 (835s)
+[40/125   4695s] PSO    พุธ run5: late 19.0 buses 12 (801s)
+[41/125   5036s] PSO    อังคาร run2: late 0.8 buses 12 (690s)
+[42/125   5085s] PSO    อังคาร run1: late 35.6 buses 20 (812s)
+[43/125   5181s] PSO    จันทร์ run2: late 28.6 buses 13 (636s)
+[44/125   5200s] PSO    อังคาร run3: late 7.8 buses 16 (853s)
+[45/125   5213s] PSO    อังคาร run4: late 12.6 buses 15 (865s)
+[46/125   5239s] PSO    จันทร์ run3: late 126.6 buses 14 (673s)
+[47/125   5273s] PSO    อังคาร run5: late 38.6 buses 14 (764s)
+[48/125   5328s] PSO    จันทร์ run4: late 70.8 buses 14 (716s)
+[49/125   5446s] PSO    จันทร์ run1: late 14.4 buses 19 (931s)
+[50/125   5558s] PSO    จันทร์ run5: late 30.8 buses 16 (862s)
+[51/125   5873s] SA     ศุกร์ run1: late 0.0 buses 12 (836s)
+[52/125   5901s] SA     ศุกร์ run2: late 1.0 buses 13 (815s)
+[53/125   6052s] SA     ศุกร์ run5: late 0.6 buses 12 (838s)
+[54/125   6115s] SA     ศุกร์ run4: late 0.0 buses 12 (914s)
+[55/125   6154s] SA     ศุกร์ run3: late 0.0 buses 19 (972s)
+[56/125   6194s] SA     พฤหัสบดี run1: late 7.0 buses 16 (955s)
+[57/125   6218s] SA     พฤหัสบดี run2: late 0.2 buses 16 (944s)
+[58/125   6299s] SA     พฤหัสบดี run4: late 0.0 buses 14 (853s)
+[59/125   6311s] SA     พฤหัสบดี run3: late 0.2 buses 12 (983s)
+[60/125   6398s] SA     พฤหัสบดี run5: late 0.0 buses 14 (840s)
+[61/125   7626s] SA     พุธ run1: late 0.0 buses 12 (1752s)
+[62/125   7680s] SA     พุธ run2: late 0.0 buses 12 (1779s)
+[63/125   8019s] SA     พุธ run5: late 0.2 buses 10 (1865s)
+[64/125   8031s] SA     พุธ run4: late 0.6 buses 13 (1916s)
+[65/125   8043s] SA     อังคาร run1: late 4.4 buses 14 (1848s)
+[66/125   8062s] SA     พุธ run3: late 0.2 buses 12 (2010s)
+[67/125   8072s] SA     อังคาร run2: late 0.0 buses 12 (1853s)
+[68/125   8172s] SA     อังคาร run4: late 0.0 buses 11 (1860s)
+[69/125   8184s] SA     อังคาร run5: late 0.0 buses 14 (1786s)
+[70/125   8198s] SA     อังคาร run3: late 1.0 buses 17 (1898s)
+[71/125   8359s] SA     จันทร์ run1: late 0.0 buses 9 (732s)
+[72/125   8390s] SA     จันทร์ run2: late 0.0 buses 11 (709s)
+[73/125   8596s] SA     จันทร์ run5: late 0.2 buses 10 (553s)
+[74/125   8652s] SA     จันทร์ run4: late 0.2 buses 12 (620s)
+[75/125   8713s] SA     จันทร์ run3: late 0.4 buses 22 (694s)
+[76/125   8728s] GA     ศุกร์ run1: late 2.6 buses 14 (665s)
+[77/125   8853s] GA     ศุกร์ run4: late 0.0 buses 14 (668s)
+[78/125   8856s] GA     ศุกร์ run3: late 0.0 buses 17 (683s)
+[79/125   8884s] GA     ศุกร์ run2: late 0.0 buses 9 (812s)
+[80/125   8949s] GA     ศุกร์ run5: late 0.0 buses 14 (750s)
+[81/125   9044s] GA     พฤหัสบดี run1: late 0.2 buses 16 (685s)
+[82/125   9228s] GA     พฤหัสบดี run2: late 1.0 buses 16 (838s)
+[83/125   9285s] GA     พุธ run1: late 0.0 buses 10 (556s)
+[84/125   9322s] GA     พฤหัสบดี run3: late 0.2 buses 14 (726s)
+[85/125   9377s] GA     พฤหัสบดี run4: late 0.0 buses 21 (725s)
+[86/125   9441s] GA     พุธ run2: late 0.4 buses 13 (588s)
+[87/125   9448s] GA     พุธ run4: late 0.0 buses 10 (563s)
+[88/125   9461s] GA     พฤหัสบดี run5: late 0.0 buses 21 (747s)
+[89/125   9534s] GA     พุธ run3: late 0.2 buses 12 (678s)
+[90/125   9611s] GA     พุธ run5: late 0.4 buses 10 (662s)
+[91/125   9674s] GA     อังคาร run1: late 7.2 buses 12 (630s)
+[92/125   9793s] GA     อังคาร run2: late 1.4 buses 8 (564s)
+[93/125   9838s] GA     อังคาร run3: late 0.2 buses 10 (553s)
+[94/125   9869s] GA     อังคาร run4: late 0.0 buses 8 (547s)
+[95/125   9976s] GA     จันทร์ run3: late 0.2 buses 11 (515s)
+[96/125   9989s] GA     จันทร์ run2: late 0.8 buses 10 (541s)
+[97/125   9993s] GA     จันทร์ run1: late 4.4 buses 9 (551s)
+[98/125   9997s] GA     อังคาร run5: late 4.4 buses 10 (619s)
+[99/125  10090s] GA     จันทร์ run4: late 9.8 buses 11 (556s)
+[100/125  10226s] GA     จันทร์ run5: late 14.8 buses 14 (615s)
+/opt/anaconda3/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-r0_uxph2', '/mp-66hdjg3e', '/mp-2s0b_nxu', '/mp-xe1bclp7', '/mp-xpqr8xgg'}
+  warnings.warn(

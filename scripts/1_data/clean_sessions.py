@@ -1,6 +1,8 @@
-"""Clean the 7 programs' timetables down to class sessions: course id + when it meets.
+"""Clean the programs' timetables down to class sessions: course id + when it meets.
 
-Input : data/raw/*_ตารางเดียว.csv (6 files) and data/raw/CS_*_รวมทุกชั้นปี.xlsx (sheet "คาบเรียน")
+Input : data/raw/*_ตารางเดียว.csv (6 files), data/raw/CS_*_รวมทุกชั้นปี.xlsx (sheet "คาบเรียน") and
+        data/raw/*_รวมทุกชั้นปี_หลักสูตร2566.csv (11 programs added 2026-11-20 incl. BEB, "case" format: one row per
+        class of each example study plan; a class row has trip_input_eligible = true, i.e. mode onsite)
 Output: data/clean/class_sessions.csv  -> (semester 1 only) program, year, course_id, day, start_time, end_time, building
         data/clean/cleaning_log.csv    -> rows kept/dropped per file and reason
 
@@ -33,6 +35,11 @@ XLSX_FILES = {
     "CS_ภาคพิเศษ_รวมทุกชั้นปี.xlsx": "วิทยาการคอมพิวเตอร์ (ภาคพิเศษ)",
 }
 
+# 2026-11-20 format: program = major (+ " (ภาคพิเศษ)" for the special programme), read from the file
+NEW_GLOB = "*_รวมทุกชั้นปี_หลักสูตร2566.csv"
+NEW_COLS = {"course_id": "course_id", "day_name": "day", "start_time": "start_time", "end_time": "end_time",
+            "term": "term", "year": "year", "building_id": "building"}
+
 # C1: map each source schema to one schema
 TERM = "1"  # scope: semester 1 only (drops semester 2 and summer "3")
 
@@ -59,6 +66,16 @@ def load_csv(name: str) -> pd.DataFrame:
     df = df[list(cols)].rename(columns=cols)  # select first: English files also have a numeric 'day'
     df["is_class"] = df["row_kind"].isin(CLASS_KINDS)
     return df
+
+
+def load_new(path: Path) -> tuple[pd.DataFrame, str]:
+    df = pd.read_csv(path, encoding="utf-8-sig", dtype=str, low_memory=False)
+    major = df["major"].dropna().iloc[0].strip()
+    special = "study_program" in df and (df["study_program"] == "ภาคพิเศษ").any()
+    program = f"{major} (ภาคพิเศษ)" if special else major
+    out = df[list(NEW_COLS)].rename(columns=NEW_COLS)
+    out["is_class"] = df["trip_input_eligible"].str.lower().eq("true")   # onsite rows; online/placeholder are not
+    return out, program
 
 
 def load_xlsx(name: str) -> pd.DataFrame:
@@ -118,6 +135,10 @@ def main():
         parts.append(d); logs.append(l)
     for name, program in XLSX_FILES.items():
         d, l = clean(load_xlsx(name), program, name)
+        parts.append(d); logs.append(l)
+    for path in sorted(RAW.glob(NEW_GLOB)):
+        df, program = load_new(path)
+        d, l = clean(df, program, path.name)
         parts.append(d); logs.append(l)
 
     out = pd.concat(parts, ignore_index=True)

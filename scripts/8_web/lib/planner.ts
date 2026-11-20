@@ -16,11 +16,17 @@ export type PlannerData = {
   dorms: Dorm[];
   access: Record<string, Access>;
   buildings: Record<string, string>;   // class building -> its stop
-  rules: { margin: number; early: number; buffer: number; cap: number };
+  walk_in: Record<string, number>;     // class building -> minutes from its stop into the classroom
+  rules: { margin: number; early: number; buffer: number; cap: number; walk_in: number };
   pending: string[];
 };
 
 export const PLANNER = planner as unknown as PlannerData;
+
+/** Minutes from the building's stop into the classroom (stairs, floors). */
+export function walkInOf(building: string): number {
+  return PLANNER.walk_in?.[building] ?? PLANNER.rules.walk_in ?? PLANNER.rules.margin;
+}
 
 export function accessOf(dorm: Dorm, building: string): Access | undefined {
   return PLANNER.access[`${dorm.home}|${dorm.alt}|${building}`];
@@ -31,19 +37,21 @@ export type Plan = {
   trip: Trip; route: Route;
   board: string; boardTime: number; accessWalk: number;
   alight: string; alightTime: number; egressWalk: number;
-  arrive: number;   // at the class building
+  arrive: number;   // at the class building's stop
+  room: number;     // in the classroom: arrive + the building's walk-in minutes
   leave: number;    // leave the dorm: at the stop `early` minutes before the bus + walk to the stop
   riders: number;   // students expected to board at this stop (mean of the test runs)
-  safe: boolean;    // arrives at least `buffer` minutes before the deadline
+  safe: boolean;    // in the room at least `buffer` minutes before class starts
 };
 
-/** Every trip that gets the student to class by the deadline (start - margin), from the dorm's own
+/** Every trip that gets the student into the classroom by the start of class (the stop by
+ * start - walkIn; with the default 5 minutes this is the simulator's 5-minute margin), from the dorm's own
  * stop, the stop across the road or a stop within walking distance (as in the simulator). A trip
  * reachable from several stops is kept once, from the stop that lets the student leave latest.
  * Sorted by the time to leave the dorm. */
-export function plansFor(day: Day, acc: Access, start: number): Plan[] {
-  const { margin, early, buffer } = PLANNER.rules;
-  const deadline = start - margin;
+export function plansFor(day: Day, acc: Access, start: number, walkIn: number): Plan[] {
+  const { early, buffer } = PLANNER.rules;
+  const deadline = start - walkIn;
   const byTrip = new Map<number, Plan>();
   for (const b of acc.board) {
     const out: Plan[] = [];
@@ -62,7 +70,7 @@ export function plansFor(day: Day, acc: Access, start: number): Plan[] {
         out.push({
           trip: t, route: r, board: b.stop, boardTime: t.times[i], accessWalk: b.walk,
           alight: r.path[best.j], alightTime: t.times[best.j], egressWalk: acc.alight[r.path[best.j]],
-          arrive: best.arrive, leave: t.times[i] - early - b.walk, riders: t.riders[i] ?? 0,
+          arrive: best.arrive, room: best.arrive + walkIn, leave: t.times[i] - early - b.walk, riders: t.riders[i] ?? 0,
           safe: best.arrive <= deadline - buffer,
         });
       });

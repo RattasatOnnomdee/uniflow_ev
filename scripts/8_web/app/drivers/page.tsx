@@ -1,17 +1,19 @@
 "use client";
 import { useState } from "react";
 import { DAYS, META, NO_PASSENGER, hhmm, routeOf, stopName } from "@/lib/data";
-import { Badge, DayTabs, useDay } from "@/components/ui";
+import { Badge, DayTabs, useDay, StaffNote } from "@/components/ui";
 
 /** Driver run sheets: one card per bus, its trips in order, printable. */
 export default function DriversPage() {
   const [di, setDi] = useDay();
   const [bus, setBus] = useState<number | null>(null);
+  const [full, setFull] = useState(false);       // every stop of every trip (always when printing)
   const day = DAYS[di];
   const shown = bus ? day.buses.filter((b) => b.bus === bus) : day.buses;
 
   return (
     <>
+      <StaffNote who="เจ้าหน้าที่" />
       <h1>ใบงานคนขับ วัน{day.day}</h1>
       <DayTabs day={di} onChange={(d) => { setDi(d); setBus(null); }} />
       <div className="controls card no-print">
@@ -22,11 +24,12 @@ export default function DriversPage() {
             {day.buses.map((b) => <option key={b.bus} value={b.bus}>คันที่ {b.bus}</option>)}
           </select>
         </label>
+        <label className="check"><input type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} /> แสดงทุกป้าย</label>
         <button className="btn" onClick={() => window.print()}>พิมพ์</button>
       </div>
       <div className="rule">กฎ: {META.rule} · ทุกคันออกจากและกลับไปที่จุดพักรถ ({stopName(META.depot)})</div>
 
-      <div className="sheets">
+      <div className={"sheets" + (full ? " full" : "")}>
         {shown.map((b) => (
           <div key={b.bus} className="card sheet">
             <div className="sheet-head">
@@ -40,12 +43,16 @@ export default function DriversPage() {
                 const t = day.trips[ti];
                 const r = routeOf(day, t.route);
                 const prev = k > 0 ? day.trips[b.trips[k - 1]] : null;
+                const served = r.path.map((s, i) => [s, i] as const).filter(([s]) => !NO_PASSENGER.has(s));
+                const lastStop = served[served.length - 1];
+                const riders = Math.round(t.riders.reduce((a, v) => a + Math.max(0, v), 0));
                 return (
                   <li key={ti}>
                     <div className="sheet-trip-head">
+                      <b className="sheet-time">{hhmm(t.depart)}</b>
                       <Badge code={r.code} color={r.color} />
-                      <b>{hhmm(t.depart)}</b> ออกจาก {stopName(r.path[0])}
-                      {prev && <span className="muted small"> · วิ่งเปล่า/พัก {Math.round(t.depart - prev.end)} นาทีหลังเที่ยวก่อน</span>}
+                      <span>{stopName(r.path[0])} → {stopName(lastStop[0])} <b>{hhmm(t.times[lastStop[1]])}</b></span>
+                      <span className="muted small">~{riders} คน{prev ? ` · พัก ${Math.round(t.depart - prev.end)} นาที` : ""}</span>
                     </div>
                     <div className="sheet-stops">
                       {r.path.map((s, i) =>

@@ -1,6 +1,31 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "scripts/8_web", "run", "dev"], "port": 3000 }
+    {
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "scripts/8_web",
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "video",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "video",
+        "run",
+        "dev",
+        "--",
+        "--no-open",
+        "--port",
+        "3100"
+      ],
+      "port": 3100
+    }
   ]
 }

@@ -28,6 +28,14 @@ W_OVER = 1e10      # each bus above the 30 available
 W_BAD = 1e12       # each trip that breaks the 07:00 depot rule
 
 
+# Robust variant (encoding.FITNESS = "robust", results/experiment_robust): also counts arriving too early.
+#   + W_EARLY * (student-minutes in the building more than EARLY_FREE minutes before class)
+# Order: late > buses > (early, km) > wait. Early per day < 2e5 student-minutes -> < 4e5 < W_BUS, so it
+# never buys a bus; 1 km of driving = 50 student-minutes of early arrival (a trade-off, not a strict order).
+EARLY_FREE = 15
+W_EARLY = 2.0
+
+
 def fitness(late, buses, km, wait_min, too_early=0):
     return (W_LATE * late + W_BUS * buses + W_KM * km + W_WAIT * wait_min
             + W_OVER * max(0, buses - FLEET_MAX) + W_BAD * too_early)
@@ -37,3 +45,7 @@ def compare(r):
     """The same order as a tuple: (rule broken, buses over 30, late, buses, km, wait)."""
     return (r["too_early"], max(0, r["buses"] - FLEET_MAX), r["late"], r["buses"],
             round(r["km"], 3), round(r["wait_min"], 3))
+
+
+def fitness_robust(late, buses, km, wait_min, too_early, early_excess):
+    return fitness(late, buses, km, wait_min, too_early) + W_EARLY * early_excess

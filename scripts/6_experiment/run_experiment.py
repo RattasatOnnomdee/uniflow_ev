@@ -1,4 +1,4 @@
-"""The final experiment: GA, SA, PSO, ACO (+ ACO with heuristic, extra) against the old timetable.
+"""The final experiment: GA, SA, PSO, ACO against the old timetable.
 
 Design (docs, sections 8-9):
   every algorithm x every weekday x REPS independent runs (algorithm seeds 1001-1005, never used before)
@@ -14,6 +14,7 @@ Run: python3 scripts/6_experiment/run_experiment.py [--workers 10]   (about 3 ho
 """
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
+import os
 import sys
 import time
 
@@ -26,35 +27,34 @@ import report  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "results" / "experiment"
+if os.environ.get("UNIFLOW_FITNESS") == "robust":      # same design, robust fitness (scripts/2_core/fitness.py)
+    OUT = ROOT / "results" / "experiment_robust"
+# ENCODING "lines" (team decision 2026-11-20): at most 5 bus lines, the same every day; one search per
+# algorithm and run covers the whole week (encoding.WeekProblem). "shape": a new route design per class
+# slot, one search per day (the earlier design, kept in results/archive/experiment_shape_18programs).
+ENCODING = os.environ.get("UNIFLOW_ENCODING", "lines")
+BUDGET = int(os.environ.get("UNIFLOW_BUDGET", "0")) or None   # None = search_common.BUDGET
 REPS = [1, 2, 3, 4, 5]
 RUN_SEED = 1000                       # algorithm seed = RUN_SEED + run
-ALGOS = {"GA": ("ga", {}), "SA": ("sa", {}), "PSO": ("pso", {}), "ACO": ("aco", {}),
-         "ACO+h": ("aco", {"heuristic": True, "beta": 1.0})}
-SLOW_FIRST = ["ACO+h", "PSO", "SA", "GA", "ACO"]
+ALGOS = {"GA": ("ga", {}), "SA": ("sa", {}), "PSO": ("pso", {}), "ACO": ("aco", {})}
+SLOW_FIRST = ["PSO", "SA", "GA", "ACO"]
 BASELINES = ["old-mid", "old-30bus"]
 
 
-def job(algo, day, rep):
-    import importlib
-    import encoding as enc
+def measure(algo, day, rep, net, trips, riders_day, secs):
+    """One schedule of one day on the 5 test seeds -> (run rows, passenger rows)."""
     import sim
-    mod_name, params = ALGOS[algo]
-    riders, _ = ev.load_demand()
-    P = enc.DayProblem(day, riders=riders)
-    t = time.time()
-    res = importlib.import_module(mod_name).run(P, seed=RUN_SEED + rep, **params)
-    secs = time.time() - t
-    trips = P.decode(res["best_x"])
-    plan = sim.plan_index(P.net, trips)
+    plan = sim.plan_index(net, trips)
     runs, pax_rows = [], []
     for s in ev.TEST_SEEDS:
-        r = ev.evaluate_day(P.net, trips, P.riders, s, P.day_index, plan, keep_passengers=True)
+        r = ev.evaluate_day(net, trips, riders_day, s, ev.DAYS.index(day), plan, keep_passengers=True)
         key = f"{rep}-{s}"
         runs.append({"method": algo, "day": day, "seed": key, "run": rep, "test_seed": s,
                      "riders": r["riders"], "late": r["late"], "buses": r["buses"],
                      "buses_per_route": r["buses_per_route"], "vehicle_km": r["km"],
                      "deadhead_km": r["deadhead_km"], "trips": r["trips"], "wait_min": r["wait_min"],
                      "ride_min": r["ride_min"], "too_early": r["too_early"], "fitness": r["fitness"],
+                     "early_mean": r["early_mean"], "early_over30": r["early_over30"], "early_excess": r["early_excess"],
                      "search_seconds": round(secs, 1)})
         for p in r["_pax"]:
             pax_rows.append({"method": algo, "seed": key, "day": day, "student_id": p["student_id"],
@@ -64,9 +64,44 @@ def job(algo, day, rep):
                              "board_t": p["board_t"], "route": p["route"], "alight_stop": p["alight_stop"],
                              "in_class": p["in_class"], "late": p["status"] != "on_time",
                              "late_cause": p["late_cause"]})
+    return runs, pax_rows
+
+
+def search(algo, P, rep):
+    import importlib
+    mod_name, params = ALGOS[algo]
+    kw = dict(params, **({"budget": BUDGET} if BUDGET else {}))
+    t = time.time()
+    res = importlib.import_module(mod_name).run(P, seed=RUN_SEED + rep, **kw)
+    return res, time.time() - t
+
+
+def job(algo, day, rep):
+    """"shape": one day's search."""
+    import encoding as enc
+    riders, _ = ev.load_demand()
+    P = enc.DayProblem(day, riders=riders)
+    res, secs = search(algo, P, rep)
+    runs, pax_rows = measure(algo, day, rep, P.net, P.decode(res["best_x"]), P.riders, secs)
     hist = pd.DataFrame(res["history"], columns=["evaluations", "best_f"]).assign(algo=algo, day=day, run=rep)
     desc = pd.DataFrame(P.describe(res["best_x"])).assign(algo=algo, day=day, run=rep)
     return algo, day, rep, res["best_x"], runs, pax_rows, hist, desc, secs
+
+
+def job_week(algo, rep):
+    """"lines": one search for the whole week, then every day measured on the test seeds."""
+    import encoding as enc
+    riders, _ = ev.load_demand()
+    P = enc.WeekProblem(riders)
+    res, secs = search(algo, P, rep)
+    x = res["best_x"]
+    runs, pax_rows = [], []
+    for day in P.days:
+        r, p = measure(algo, day, rep, P.net_of(x), P.day_trips(x, day), P.riders[day], secs)
+        runs += r; pax_rows += p
+    hist = pd.DataFrame(res["history"], columns=["evaluations", "best_f"]).assign(algo=algo, day="week", run=rep)
+    desc = pd.DataFrame(P.describe(x)).assign(algo=algo, run=rep)
+    return algo, "week", rep, x, runs, pax_rows, hist, desc, secs
 
 
 def baseline_rows(n_walk):
@@ -85,20 +120,25 @@ def baseline_rows(n_walk):
 def main(workers=10):
     (OUT / "schedules").mkdir(parents=True, exist_ok=True)
     riders, walkers = ev.load_demand()
-    jobs = [(a, d, r) for a in SLOW_FIRST for d in reversed(ev.DAYS) for r in REPS]
+    if ENCODING == "lines":
+        jobs = [(a, r) for a in SLOW_FIRST for r in REPS]
+        fn = job_week
+    else:
+        jobs = [(a, d, r) for a in SLOW_FIRST for d in reversed(ev.DAYS) for r in REPS]
+        fn = job
+    print(f"encoding {ENCODING}, budget {BUDGET or 'default'}, {len(jobs)} jobs", flush=True)
     runs, pax, hists, descs, t0 = [], [], [], [], time.time()
     with ProcessPoolExecutor(workers) as pool:
-        futs = [pool.submit(job, *j) for j in jobs]
+        futs = [pool.submit(fn, *j) for j in jobs]
         for k, f in enumerate(as_completed(futs), 1):
             algo, day, rep, x, r, p, h, d, secs = f.result()
             np.save(OUT / "schedules" / f"{algo}_{day}_run{rep}.npy", x)
-            n_walk = int((walkers["day"] == day).sum())
             for row in r:
-                row["student_days"] = row["riders"] + n_walk
+                row["student_days"] = row["riders"] + int((walkers["day"] == row["day"]).sum())
             runs += r; pax += p; hists.append(h); descs.append(d)
-            late = np.mean([row["late"] for row in r])
+            late = sum(row["late"] for row in r) / len(ev.TEST_SEEDS)     # per day ("shape") or per week ("lines")
             print(f"[{k}/{len(jobs)} {time.time() - t0:6.0f}s] {algo:6s} {day} run{rep}: late {late:.1f} "
-                  f"buses {r[0]['buses']} ({secs:.0f}s)", flush=True)
+                  f"buses {max(row['buses'] for row in r)} ({secs:.0f}s)", flush=True)
     order = {m: i for i, m in enumerate(BASELINES + list(ALGOS))}
     br, bp = baseline_rows(None)
     runs = pd.concat([br, pd.DataFrame(runs)], ignore_index=True)

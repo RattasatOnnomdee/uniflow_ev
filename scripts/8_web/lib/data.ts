@@ -21,6 +21,10 @@ export type DaySummary = DayStats & { index: number; day: string; run: number; r
 export type Meta = {
   algo: string; depot: string; rule: string;
   stops: Record<string, Stop>; days: DaySummary[]; table1: Record<string, string>[];
+  /** per day: students with a class that day, and how many are on time per method (mean of the test runs) */
+  ontime?: { day: string; total: number; on_time: Record<string, number> }[];
+  /** main results table in whole numbers (no km: the old timetable runs all day, the new one only before first classes) */
+  summary?: { key: string; label: string; sub: string; values: Record<string, number> }[];
 };
 
 export const META = meta as unknown as Meta;

@@ -39,3 +39,12 @@ export function Badge({ code, color, big }: { code: string; color: string; big?:
     </span>
   );
 }
+
+/** Banner on the staff and research pages, so a student who lands there knows where to go. */
+export function StaffNote({ who }: { who: "เจ้าหน้าที่" | "กรรมการและผู้สนใจผลวิจัย" }) {
+  return (
+    <div className="staff-note no-print">
+      หน้านี้สำหรับ{who} · นักศึกษาดูรถของตัวเองได้ที่ <a href="/">หน้าแรก</a>
+    </div>
+  );
+}

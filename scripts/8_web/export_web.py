@@ -16,6 +16,7 @@ Run:  python3 scripts/8_web/export_web.py            (after run_experiment.py an
 """
 from pathlib import Path
 import json
+import os
 import sys
 
 import numpy as np
@@ -28,29 +29,58 @@ import fleet  # noqa: E402
 import sim  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-EXP = ROOT / "results" / "experiment"
+# UNIFLOW_FITNESS=robust: export the schedules of the robust-fitness experiment (results/experiment_robust)
+EXP = ROOT / "results" / ("experiment_robust" if os.environ.get("UNIFLOW_FITNESS") == "robust" else "experiment")
 SENS = ROOT / "results" / "sensitivity"
 OUT = Path(__file__).resolve().parent / "public" / "data"
 ALGO = "GA"
-DORM_TH = {"Dorm": "หอใน", "Dorm_C1": "หอ C1", "Dorm_C2": "หอ C2", "Dorm_C5": "หอ C5", "Dorm_C9": "หอ C9",
-           "Green": "Green"}
+DORM_TH = {"Dorm": "หอเอเชียนเกมส์", "Dorm_C1": "หลังหอ C1", "Dorm_C2": "หอ C2", "Dorm_C5": "หอ C5", "Dorm_C9": "หอ C9",
+           "Green": "โรงอาหาร Green"}
 
 
-# Route names that stay the same every day (a route with the same stops has the same name and
+# Route names that stay the same every day (a route with the same stops has the same number and
 # color on Monday and on Friday), so they can be printed on the bus and on the stop posters.
-#   new routes: "<pick-up dorms>→<class stops>" from the route id, e.g. S-C5+C2>LC4 -> "C5+C2→LC4";
+#   new routes: a number from FIRST_NUMBER, the most used route first (student feedback: codes such as
+#               "C1+C5+C2→LC3" were hard to read); the label says where it goes and where it picks up;
 #               color = the first class stop, so the color tells where the bus goes
 #   old routes: their official number and color (1A red, 1B yellow, 2 green, 3 purple, 5 blue)
+FIRST_NUMBER = 10
+# display names that differ from data/raw/stops.csv (students did not know the stop behind dorm C1)
+STOP_NAME_FIX = {"Dorm_C1": "หลังหอ C1 (ตลาดนัดอินเตอร์โซน)"}
 DEST_COLOR = {"LC1": "#0a7c86", "LC3": "#8250df", "LC4": "#1f6feb", "SC1": "#1a7f37", "SC3": "#bf8700",
               "SOC": "#d1242f", "EGR": "#953800"}
 OLD_COLOR = {"1A": "#cf222e", "1B": "#9a6700", "2": "#116329", "3": "#6639ba", "5": "#0550ae"}
 
 
-def route_name(n):
+def route_name(n, numbers):
     if n.startswith("OLD-"):
         return {"code": n[4:], "short": n[4:], "color": OLD_COLOR.get(n[4:], "#57606a")}
     picks, drops = n[2:].split(">")
-    return {"code": f"{picks}→{drops}", "short": drops, "color": DEST_COLOR.get(drops.split("+")[0], "#57606a")}
+    return {"code": numbers[n], "short": drops, "color": DEST_COLOR.get(drops.split("+")[0], "#57606a")}
+
+
+def is_week():
+    """True if the experiment used the "lines" encoding (one schedule for the whole week)."""
+    return any((EXP / "schedules").glob(f"{ALGO}_week_run*.npy"))
+
+
+def day_problem(day, run, riders):
+    """The saved schedule of one day: .net, .riders, .day_index, .trips (either encoding)."""
+    from types import SimpleNamespace
+    net, trips = encoding.schedule(EXP, ALGO, day, run, riders)
+    return SimpleNamespace(net=net, trips=trips, riders=riders[riders["day"] == day], day_index=ev.DAYS.index(day))
+
+
+def route_numbers(best, riders):
+    """Route id -> number, the same on every day: the route with the most trips in the week first.
+    With the "lines" encoding (at most 5 lines, the same all week) the lines are numbered 1 .. 5."""
+    count = {}
+    for day in ev.DAYS:
+        for name, _ in day_problem(day, best[day]["run"], riders).trips:
+            if not name.startswith("OLD-"):
+                count[name] = count.get(name, 0) + 1
+    first = 1 if is_week() else FIRST_NUMBER
+    return {n: str(first + k) for k, n in enumerate(sorted(count, key=lambda n: (-count[n], n)))}
 
 
 def stops_meta():
@@ -59,6 +89,7 @@ def stops_meta():
     out = {}
     for sid, s in osm.items():
         name = raw.name_th.get(sid) if sid in raw.index else None
+        name = STOP_NAME_FIX.get(sid, name)
         out[sid] = {"name": name if isinstance(name, str) and name else sid, "lat": s["lat"], "lon": s["lon"]}
     return out
 
@@ -66,13 +97,16 @@ def stops_meta():
 def best_runs(runs):
     r = runs[runs.method == ALGO].groupby(["day", "run"]).agg(
         late=("late", "mean"), buses=("buses", "max"), km=("vehicle_km", "mean")).reset_index()
+    if is_week():         # the lines are the same every day: one run for the whole week
+        w = r.groupby("run").agg(late=("late", "sum"), buses=("buses", "max"), km=("km", "sum"))
+        run = w.sort_values(["late", "buses", "km"]).index[0]
+        return {d: g[g.run == run].iloc[0] for d, g in r.groupby("day")}
     return {d: g.sort_values(["late", "buses", "km"]).iloc[0] for d, g in r.groupby("day")}
 
 
-def export_day(day, run, riders, stops):
-    p = encoding.DayProblem(day, riders=riders)
-    x = np.load(EXP / "schedules" / f"{ALGO}_{day}_run{int(run)}.npy")
-    trips = sorted(p.decode(x), key=lambda t: t[1])            # same order as sim.simulate's trip index
+def export_day(day, run, riders, stops, numbers):
+    p = day_problem(day, run, riders)
+    trips = sorted(p.trips, key=lambda t: t[1])            # same order as sim.simulate's trip index
     ends = np.zeros(len(trips))
     board = [dict() for _ in trips]
     late, buses_eval, km_eval = [], [], []
@@ -90,13 +124,13 @@ def export_day(day, run, riders, stops):
         R = p.net.routes[n]
         picks = [s for s in R["path"] if s in DORM_TH]
         drops = [s for s in R["path"] if s not in DORM_TH and s not in sim.NO_PASSENGER_STOPS]
-        routes.append({"id": n, **route_name(n),
+        routes.append({"id": n, **route_name(n, numbers),
                        "path": R["path"], "km": round(R["loop_km"], 2),
                        "old": n.startswith("OLD"),
                        "label": f"สายเดิม {n[4:]} (เส้นทางเดิมทั้งสาย)"
                        if n.startswith("OLD") else
-                       " + ".join(DORM_TH[s] for s in dict.fromkeys(picks)) + " → " +
-                       ", ".join(stops[s]["name"] for s in dict.fromkeys(drops))})
+                       "ไป " + ", ".join(stops[s]["name"] for s in dict.fromkeys(drops)) + " · รับที่ " +
+                       ", ".join(DORM_TH[s] for s in dict.fromkeys(picks))})
     code = {r["id"]: r["code"] for r in routes}
 
     tdicts, out_trips = [], []
@@ -129,9 +163,10 @@ def export_timetable():
     runs = pd.read_csv(EXP / "runs.csv")
     riders, _ = ev.load_demand()
     best = best_runs(runs)
+    numbers = route_numbers(best, riders)
     days = []
     for i, day in enumerate(ev.DAYS):
-        d = export_day(day, best[day]["run"], riders, stops)
+        d = export_day(day, best[day]["run"], riders, stops, numbers)
         json.dump(d, open(OUT / f"day{i}.json", "w"), ensure_ascii=False)
         s = d["stats"]
         print(f"{day} run{d['run']}: {len(d['routes'])} routes, {len(d['trips'])} trips, {s['buses']} buses "
@@ -141,17 +176,51 @@ def export_timetable():
     t1 = pd.read_csv(EXP / "table1_summary.csv", encoding="utf-8-sig").rename(columns={"Unnamed: 0": "metric"}) if (EXP / "table1_summary.csv").exists() else None
     meta = {"algo": ALGO, "stops": stops, "depot": fleet.DEPOT, "days": days,
             "rule": "ห้ามออกจากป้ายก่อนเวลาในตาราง (รถที่มาถึงก่อนให้รอจนถึงเวลา)",
-            "table1": t1.to_dict("records") if t1 is not None else []}
+            "table1": t1.to_dict("records") if t1 is not None else [],
+            "ontime": ontime_by_day(), "summary": summary_rows()}
     json.dump(meta, open(OUT / "meta.json", "w"), ensure_ascii=False)
+
+
+def summary_rows():
+    """The research page's main table, in whole numbers (feedback: people, not person-days; no km,
+    because the old timetable runs all day while the new one only serves first classes)."""
+    runs = pd.read_csv(EXP / "runs.csv", encoding="utf-8-sig")
+    g = runs.groupby("method")
+    late_day = g["late"].mean()                                            # people late per day
+    pct = g["late"].sum() / g["student_days"].sum() * 100
+    worst = runs.groupby(["method", "seed"])[["buses"]].max().groupby("method").mean()
+    rows = [
+        ("late_day", "ไปเรียนสาย (คน/วัน)", "เฉลี่ยต่อวัน", {m: round(v) for m, v in late_day.items()}),
+        ("pct", "สายกี่ % ของคนที่มีเรียน", "ทั้งสัปดาห์", {m: round(v, 1) for m, v in pct.items()}),
+        ("buses", "รถที่ต้องมี (คัน)", "วันที่ใช้รถมากที่สุด · รถ 1 คันวิ่งได้หลายสาย",
+         {m: round(v) for m, v in worst["buses"].items()}),
+    ]
+    return [{"key": k, "label": a, "sub": b, "values": v} for k, a, b, v in rows]
+
+
+def ontime_by_day():
+    """Students on time per day (feedback: "how many make it, out of how many" is easier than late counts).
+    total = students with a class that day (bus riders + walkers); on time = total - late, mean over
+    the 5 runs x 5 test seeds (old timetable: the 5 test seeds)."""
+    runs = pd.read_csv(EXP / "runs.csv", encoding="utf-8-sig")
+    runs["on_time"] = runs["student_days"] - runs["late"]
+    g = runs.groupby(["day", "method"]).agg(total=("student_days", "first"), on_time=("on_time", "mean"))
+    out = []
+    for day in ev.DAYS:
+        d = g.loc[day]
+        out.append({"day": day, "total": int(d["total"].iloc[0]),
+                    "on_time": {m: round(float(v), 1) for m, v in d["on_time"].items()}})
+    return out
 
 
 def export_planner():
     """Data for the trip planner page (/planner): a student picks dorm + program + year and sees
     which bus to take to the first class of each weekday.
 
-    classes  "program|year" -> {day: [first-class options]}: the first time slot of the day with
-             every parallel course (the same rule as scripts/1_data/build_demand.py)
+    classes  "program|year" -> {day: [every class of the day, by start time]}: the page takes the first
+             time slot (as scripts/1_data/build_demand.py) of the courses the student did not untick
     dorms    dorm building -> home stop + stop across the road (data/config/dorm_stop.csv)
+    walk_in  building -> minutes from its stop into the classroom (data/config/walk_in.csv)
     access   "home|alt|building" -> walk rule (<= WALK_KM: walk, no bus) and, for the bus, the
              boarding stops in the order sim.Network.options() tries them (own stop, across the
              road, then stops within ACCESS_KM) and the alighting stops (building stops or within
@@ -161,11 +230,10 @@ def export_planner():
     net = encoding.shape_network()
     sessions = pd.read_csv(ROOT / "data" / "clean" / "class_sessions.csv", encoding="utf-8-sig", dtype=str)
     keys = ["program", "year", "day"]
-    sessions["first"] = sessions.groupby(keys)["start_time"].transform("min")
-    first = (sessions[sessions["start_time"] == sessions["first"]]
-             .drop_duplicates(keys + ["course_id", "building"]).sort_values(keys + ["course_id", "building"]))
+    every = (sessions.drop_duplicates(keys + ["course_id", "building", "start_time"])
+             .sort_values(keys + ["start_time", "course_id", "building"]))
     classes = {}
-    for r in first.itertuples():
+    for r in every.itertuples():
         classes.setdefault(f"{r.program}|{r.year}", {}).setdefault(r.day, []).append(
             {"course": r.course_id, "start": sim.to_min(r.start_time), "end": sim.to_min(r.end_time),
              "building": r.building})
@@ -198,8 +266,14 @@ def export_planner():
                                            "walk_min": round(wk / bd.WALK_KMH * 60, 1),
                                            "board": board, "alight": alight}
     buildings = {b: s[0] for b, s in net.building_stops.items() if b != "UNKNOWN"}   # class building -> its stop
+    # minutes from the building's stop into the classroom (web planner only; the simulator folds this
+    # into MARGIN_MIN). Estimates the team can edit in data/config/walk_in.csv.
+    wi_path = ROOT / "data" / "config" / "walk_in.csv"
+    walk_in = ({r.building: float(r.walk_in_min) for r in pd.read_csv(wi_path, dtype={"building": str}).itertuples()}
+               if wi_path.exists() else {})
     out = {"programs": programs, "classes": classes, "dorms": dorms, "access": access, "buildings": buildings,
-           "rules": {"margin": bd.MARGIN_MIN, "early": 3, "buffer": 5, "cap": sim.BUS_CAP},
+           "walk_in": walk_in,
+           "rules": {"margin": bd.MARGIN_MIN, "early": 3, "buffer": 5, "cap": sim.BUS_CAP, "walk_in": 5},
            "pending": sorted(set(students.loc[students["has_timetable"] != "True", "program"]))}
     json.dump(out, open(OUT / "planner.json", "w"), ensure_ascii=False)
     print(f"planner: {len(programs)} programs, {len(classes)} program-years, {len(dorms)} dorms, "
@@ -281,9 +355,8 @@ def export_replay():
     old = rb.old_trips(old_routes, rb.METHODS[rb.MAIN])
     seed = ev.TEST_SEEDS[0]
     for i, day in enumerate(ev.DAYS):
-        p = encoding.DayProblem(day, riders=riders)
-        ga = sorted(p.decode(np.load(EXP / "schedules" / f"{ALGO}_{day}_run{int(best[day]['run'])}.npy")),
-                    key=lambda t: t[1])
+        p = day_problem(day, best[day]["run"], riders)
+        ga = sorted(p.trips, key=lambda t: t[1])
         for method, net, trips, first_out in (("GA", p.net, ga, True), ("old", old_net, old, False)):
             r = ev.evaluate_day(net, trips, p.riders, seed, i, enforce_first_out=first_out, keep_passengers=True)
             pax = r["_pax"]

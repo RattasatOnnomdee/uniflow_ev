@@ -1031,7 +1031,7 @@
    "SC1",
    "SC2_SC3"
   ],
-  "ridersPerWeek": 198
+  "ridersPerWeek": 561
  },
  {
   "name": "X-B>SC1+SOC",
@@ -1068,44 +1068,7 @@
    "SC1",
    "Social"
   ],
-  "ridersPerWeek": 212
- },
- {
-  "name": "X-B>SOC+SC3",
-  "type": "express",
-  "label": "B → SOC → SC3",
-  "path": [
-   "Dorm",
-   "Social",
-   "SC2"
-  ],
-  "legs": [
-   {
-    "from": "Dorm",
-    "to": "Social",
-    "km": 1.422
-   },
-   {
-    "from": "Social",
-    "to": "SC2",
-    "km": 0.511
-   },
-   {
-    "from": "SC2",
-    "to": "Dorm",
-    "km": 1.883
-   }
-  ],
-  "loopKm": 3.816,
-  "loopMin": 6.2,
-  "pickups": [
-   "Dorm"
-  ],
-  "drops": [
-   "Social",
-   "SC2_SC3"
-  ],
-  "ridersPerWeek": 34
+  "ridersPerWeek": 558
  },
  {
   "name": "X-B>LC3+LC4",
@@ -1142,7 +1105,7 @@
    "LC3",
    "LC4"
   ],
-  "ridersPerWeek": 499
+  "ridersPerWeek": 592
  },
  {
   "name": "X-B>LC3+LC1",
@@ -1179,7 +1142,44 @@
    "LC3",
    "Lecture"
   ],
-  "ridersPerWeek": 221
+  "ridersPerWeek": 229
+ },
+ {
+  "name": "X-B>PARK+LC3",
+  "type": "express",
+  "label": "B → PARK → LC3",
+  "path": [
+   "Dorm",
+   "Park",
+   "LC3_Opp"
+  ],
+  "legs": [
+   {
+    "from": "Dorm",
+    "to": "Park",
+    "km": 2.309
+   },
+   {
+    "from": "Park",
+    "to": "LC3_Opp",
+    "km": 0.566
+   },
+   {
+    "from": "LC3_Opp",
+    "to": "Dorm",
+    "km": 1.922
+   }
+  ],
+  "loopKm": 4.797,
+  "loopMin": 7.7,
+  "pickups": [
+   "Dorm"
+  ],
+  "drops": [
+   "Park",
+   "LC3"
+  ],
+  "ridersPerWeek": 208
  },
  {
   "name": "X-B>LC1+LC4",
@@ -1216,37 +1216,44 @@
    "Lecture",
    "LC4"
   ],
-  "ridersPerWeek": 302
+  "ridersPerWeek": 407
  },
  {
-  "name": "X-B>EGR",
-  "type": "direct",
-  "label": "B → EGR",
+  "name": "X-B>PARK+LC4",
+  "type": "express",
+  "label": "B → PARK → LC4",
   "path": [
    "Dorm",
-   "Engineering"
+   "Park",
+   "LC4"
   ],
   "legs": [
    {
     "from": "Dorm",
-    "to": "Engineering",
-    "km": 2.093
+    "to": "Park",
+    "km": 2.309
    },
    {
-    "from": "Engineering",
+    "from": "Park",
+    "to": "LC4",
+    "km": 0.394
+   },
+   {
+    "from": "LC4",
     "to": "Dorm",
-    "km": 2.372
+    "km": 2.094
    }
   ],
-  "loopKm": 4.465,
-  "loopMin": 6.9,
+  "loopKm": 4.797,
+  "loopMin": 7.7,
   "pickups": [
    "Dorm"
   ],
   "drops": [
-   "Engineering"
+   "Park",
+   "LC4"
   ],
-  "ridersPerWeek": 32
+  "ridersPerWeek": 386
  },
  {
   "name": "X-C1>SC1+SC3",
@@ -1283,7 +1290,7 @@
    "SC1",
    "SC2_SC3"
   ],
-  "ridersPerWeek": 31
+  "ridersPerWeek": 78
  },
  {
   "name": "X-C1>SC1+SOC",
@@ -1320,7 +1327,7 @@
    "SC1",
    "Social"
   ],
-  "ridersPerWeek": 33
+  "ridersPerWeek": 78
  },
  {
   "name": "X-C1>LC3+LC4",
@@ -1357,7 +1364,81 @@
    "LC3",
    "LC4"
   ],
-  "ridersPerWeek": 80
+  "ridersPerWeek": 105
+ },
+ {
+  "name": "X-C1>LC3+LC1",
+  "type": "express",
+  "label": "C1 → LC3 → LC1",
+  "path": [
+   "Dorm_C1",
+   "LC3",
+   "Library_LC1"
+  ],
+  "legs": [
+   {
+    "from": "Dorm_C1",
+    "to": "LC3",
+    "km": 1.567
+   },
+   {
+    "from": "LC3",
+    "to": "Library_LC1",
+    "km": 0.857
+   },
+   {
+    "from": "Library_LC1",
+    "to": "Dorm_C1",
+    "km": 0.945
+   }
+  ],
+  "loopKm": 3.369,
+  "loopMin": 5.6,
+  "pickups": [
+   "Dorm_C1"
+  ],
+  "drops": [
+   "LC3",
+   "Lecture"
+  ],
+  "ridersPerWeek": 45
+ },
+ {
+  "name": "X-C1>PARK+LC3",
+  "type": "express",
+  "label": "C1 → PARK → LC3",
+  "path": [
+   "Dorm_C1",
+   "Park",
+   "LC3_Opp"
+  ],
+  "legs": [
+   {
+    "from": "Dorm_C1",
+    "to": "Park",
+    "km": 2.185
+   },
+   {
+    "from": "Park",
+    "to": "LC3_Opp",
+    "km": 0.566
+   },
+   {
+    "from": "LC3_Opp",
+    "to": "Dorm_C1",
+    "km": 1.433
+   }
+  ],
+  "loopKm": 4.184,
+  "loopMin": 6.8,
+  "pickups": [
+   "Dorm_C1"
+  ],
+  "drops": [
+   "Park",
+   "LC3"
+  ],
+  "ridersPerWeek": 42
  },
  {
   "name": "X-C1>LC4+LC1",
@@ -1394,7 +1475,44 @@
    "LC4",
    "Lecture"
   ],
-  "ridersPerWeek": 58
+  "ridersPerWeek": 68
+ },
+ {
+  "name": "X-C1>PARK+LC4",
+  "type": "express",
+  "label": "C1 → PARK → LC4",
+  "path": [
+   "Dorm_C1",
+   "Park",
+   "LC4"
+  ],
+  "legs": [
+   {
+    "from": "Dorm_C1",
+    "to": "Park",
+    "km": 2.185
+   },
+   {
+    "from": "Park",
+    "to": "LC4",
+    "km": 0.394
+   },
+   {
+    "from": "LC4",
+    "to": "Dorm_C1",
+    "km": 1.605
+   }
+  ],
+  "loopKm": 4.184,
+  "loopMin": 6.8,
+  "pickups": [
+   "Dorm_C1"
+  ],
+  "drops": [
+   "Park",
+   "LC4"
+  ],
+  "ridersPerWeek": 65
  },
  {
   "name": "X-C9>SC1+SC3",
@@ -1431,7 +1549,7 @@
    "SC1",
    "SC2_SC3"
   ],
-  "ridersPerWeek": 166
+  "ridersPerWeek": 383
  },
  {
   "name": "X-C9>SC1+SOC",
@@ -1468,7 +1586,7 @@
    "SC1",
    "Social"
   ],
-  "ridersPerWeek": 169
+  "ridersPerWeek": 393
  },
  {
   "name": "X-C9>LC4+LC3",
@@ -1505,7 +1623,7 @@
    "LC4",
    "LC3"
   ],
-  "ridersPerWeek": 396
+  "ridersPerWeek": 528
  },
  {
   "name": "X-C9>LC3+LC1",
@@ -1542,7 +1660,44 @@
    "LC3",
    "Lecture"
   ],
-  "ridersPerWeek": 181
+  "ridersPerWeek": 220
+ },
+ {
+  "name": "X-C9>PARK+LC3",
+  "type": "express",
+  "label": "C9 → PARK → LC3",
+  "path": [
+   "Dorm_C9",
+   "Park",
+   "LC3_Opp"
+  ],
+  "legs": [
+   {
+    "from": "Dorm_C9",
+    "to": "Park",
+    "km": 2.019
+   },
+   {
+    "from": "Park",
+    "to": "LC3_Opp",
+    "km": 0.566
+   },
+   {
+    "from": "LC3_Opp",
+    "to": "Dorm_C9",
+    "km": 1.455
+   }
+  ],
+  "loopKm": 4.04,
+  "loopMin": 6.6,
+  "pickups": [
+   "Dorm_C9"
+  ],
+  "drops": [
+   "Park",
+   "LC3"
+  ],
+  "ridersPerWeek": 207
  },
  {
   "name": "X-C9>LC4+LC1",
@@ -1579,7 +1734,44 @@
    "LC4",
    "Lecture"
   ],
-  "ridersPerWeek": 243
+  "ridersPerWeek": 336
+ },
+ {
+  "name": "X-C9>LC4+PARK",
+  "type": "express",
+  "label": "C9 → LC4 → PARK",
+  "path": [
+   "Dorm_C9",
+   "LC4_Opp",
+   "Park"
+  ],
+  "legs": [
+   {
+    "from": "Dorm_C9",
+    "to": "LC4_Opp",
+    "km": 1.563
+   },
+   {
+    "from": "LC4_Opp",
+    "to": "Park",
+    "km": 0.456
+   },
+   {
+    "from": "Park",
+    "to": "Dorm_C9",
+    "km": 2.021
+   }
+  ],
+  "loopKm": 4.04,
+  "loopMin": 6.6,
+  "pickups": [
+   "Dorm_C9"
+  ],
+  "drops": [
+   "LC4",
+   "Park"
+  ],
+  "ridersPerWeek": 323
  },
  {
   "name": "X-EFM>SC1+SC3",
@@ -1616,7 +1808,7 @@
    "SC1",
    "SC2_SC3"
   ],
-  "ridersPerWeek": 285
+  "ridersPerWeek": 760
  },
  {
   "name": "X-EFM>SOC+SC1",
@@ -1653,7 +1845,7 @@
    "Social",
    "SC1"
   ],
-  "ridersPerWeek": 269
+  "ridersPerWeek": 746
  },
  {
   "name": "X-EFM>LC4+LC3",
@@ -1690,7 +1882,7 @@
    "LC4",
    "LC3"
   ],
-  "ridersPerWeek": 648
+  "ridersPerWeek": 917
  },
  {
   "name": "X-EFM>LC3+LC1",
@@ -1727,7 +1919,44 @@
    "LC3",
    "Lecture"
   ],
-  "ridersPerWeek": 213
+  "ridersPerWeek": 307
+ },
+ {
+  "name": "X-EFM>PARK+LC3",
+  "type": "express",
+  "label": "EFM → PARK → LC3",
+  "path": [
+   "Green",
+   "Park",
+   "LC3_Opp"
+  ],
+  "legs": [
+   {
+    "from": "Green",
+    "to": "Park",
+    "km": 1.261
+   },
+   {
+    "from": "Park",
+    "to": "LC3_Opp",
+    "km": 0.566
+   },
+   {
+    "from": "LC3_Opp",
+    "to": "Green",
+    "km": 0.583
+   }
+  ],
+  "loopKm": 2.41,
+  "loopMin": 4.1,
+  "pickups": [
+   "Green"
+  ],
+  "drops": [
+   "Park",
+   "LC3"
+  ],
+  "ridersPerWeek": 307
  },
  {
   "name": "X-EFM>LC4+LC1",
@@ -1764,7 +1993,44 @@
    "LC4",
    "Lecture"
   ],
-  "ridersPerWeek": 435
+  "ridersPerWeek": 610
+ },
+ {
+  "name": "X-EFM>PARK+LC4",
+  "type": "express",
+  "label": "EFM → PARK → LC4",
+  "path": [
+   "Green",
+   "Park",
+   "LC4"
+  ],
+  "legs": [
+   {
+    "from": "Green",
+    "to": "Park",
+    "km": 1.261
+   },
+   {
+    "from": "Park",
+    "to": "LC4",
+    "km": 0.394
+   },
+   {
+    "from": "LC4",
+    "to": "Green",
+    "km": 0.755
+   }
+  ],
+  "loopKm": 2.41,
+  "loopMin": 4.1,
+  "pickups": [
+   "Green"
+  ],
+  "drops": [
+   "Park",
+   "LC4"
+  ],
+  "ridersPerWeek": 610
  },
  {
   "name": "X-C1+C2>SC1+SC3",
@@ -1808,7 +2074,7 @@
    "SC1",
    "SC2_SC3"
   ],
-  "ridersPerWeek": 103
+  "ridersPerWeek": 221
  },
  {
   "name": "X-C2+C1>SC1+SOC",
@@ -1852,7 +2118,7 @@
    "SC1",
    "Social"
   ],
-  "ridersPerWeek": 111
+  "ridersPerWeek": 219
  },
  {
   "name": "X-C1+C2>LC4+LC3",
@@ -1896,7 +2162,7 @@
    "LC4",
    "LC3"
   ],
-  "ridersPerWeek": 258
+  "ridersPerWeek": 302
  },
  {
   "name": "X-C1+C2>LC3+LC1",
@@ -1940,7 +2206,51 @@
    "LC3",
    "Lecture"
   ],
-  "ridersPerWeek": 102
+  "ridersPerWeek": 114
+ },
+ {
+  "name": "X-C1+C2>PARK+LC3",
+  "type": "express",
+  "label": "C1 → C2 → PARK → LC3",
+  "path": [
+   "Dorm_C1",
+   "Dorm_C2",
+   "Park",
+   "LC3_Opp"
+  ],
+  "legs": [
+   {
+    "from": "Dorm_C1",
+    "to": "Dorm_C2",
+    "km": 0.474
+   },
+   {
+    "from": "Dorm_C2",
+    "to": "Park",
+    "km": 2.229
+   },
+   {
+    "from": "Park",
+    "to": "LC3_Opp",
+    "km": 0.566
+   },
+   {
+    "from": "LC3_Opp",
+    "to": "Dorm_C1",
+    "km": 1.433
+   }
+  ],
+  "loopKm": 4.702,
+  "loopMin": 7.8,
+  "pickups": [
+   "Dorm_C1",
+   "Dorm_C2"
+  ],
+  "drops": [
+   "Park",
+   "LC3"
+  ],
+  "ridersPerWeek": 107
  },
  {
   "name": "X-C1+C2>LC4+LC1",
@@ -1984,7 +2294,51 @@
    "LC4",
    "Lecture"
   ],
-  "ridersPerWeek": 166
+  "ridersPerWeek": 204
+ },
+ {
+  "name": "X-C1+C2>PARK+LC4",
+  "type": "express",
+  "label": "C1 → C2 → PARK → LC4",
+  "path": [
+   "Dorm_C1",
+   "Dorm_C2",
+   "Park",
+   "LC4"
+  ],
+  "legs": [
+   {
+    "from": "Dorm_C1",
+    "to": "Dorm_C2",
+    "km": 0.474
+   },
+   {
+    "from": "Dorm_C2",
+    "to": "Park",
+    "km": 2.229
+   },
+   {
+    "from": "Park",
+    "to": "LC4",
+    "km": 0.394
+   },
+   {
+    "from": "LC4",
+    "to": "Dorm_C1",
+    "km": 1.605
+   }
+  ],
+  "loopKm": 4.702,
+  "loopMin": 7.8,
+  "pickups": [
+   "Dorm_C1",
+   "Dorm_C2"
+  ],
+  "drops": [
+   "Park",
+   "LC4"
+  ],
+  "ridersPerWeek": 197
  },
  {
   "name": "X-C1+C5>SC1+SC3",
@@ -2028,7 +2382,7 @@
    "SC1",
    "SC2_SC3"
   ],
-  "ridersPerWeek": 135
+  "ridersPerWeek": 355
  },
  {
   "name": "X-C5+C1>SC1+SOC",
@@ -2072,7 +2426,7 @@
    "SC1",
    "Social"
   ],
-  "ridersPerWeek": 132
+  "ridersPerWeek": 352
  },
  {
   "name": "X-C1+C5>LC3+LC4",
@@ -2116,7 +2470,7 @@
    "LC3",
    "LC4"
   ],
-  "ridersPerWeek": 292
+  "ridersPerWeek": 410
  },
  {
   "name": "X-C1+C5>LC3+LC1",
@@ -2160,7 +2514,51 @@
    "LC3",
    "Lecture"
   ],
-  "ridersPerWeek": 106
+  "ridersPerWeek": 158
+ },
+ {
+  "name": "X-C1+C5>PARK+LC3",
+  "type": "express",
+  "label": "C1 → C5 → PARK → LC3",
+  "path": [
+   "Dorm_C1",
+   "Dorm_C5",
+   "Park",
+   "LC3_Opp"
+  ],
+  "legs": [
+   {
+    "from": "Dorm_C1",
+    "to": "Dorm_C5",
+    "km": 0.367
+   },
+   {
+    "from": "Dorm_C5",
+    "to": "Park",
+    "km": 2.336
+   },
+   {
+    "from": "Park",
+    "to": "LC3_Opp",
+    "km": 0.566
+   },
+   {
+    "from": "LC3_Opp",
+    "to": "Dorm_C1",
+    "km": 1.433
+   }
+  ],
+  "loopKm": 4.702,
+  "loopMin": 7.8,
+  "pickups": [
+   "Dorm_C1",
+   "Dorm_C5"
+  ],
+  "drops": [
+   "Park",
+   "LC3"
+  ],
+  "ridersPerWeek": 142
  },
  {
   "name": "X-C1+C5>LC4+LC1",
@@ -2204,7 +2602,51 @@
    "LC4",
    "Lecture"
   ],
-  "ridersPerWeek": 206
+  "ridersPerWeek": 286
+ },
+ {
+  "name": "X-C1+C5>PARK+LC4",
+  "type": "express",
+  "label": "C1 → C5 → PARK → LC4",
+  "path": [
+   "Dorm_C1",
+   "Dorm_C5",
+   "Park",
+   "LC4"
+  ],
+  "legs": [
+   {
+    "from": "Dorm_C1",
+    "to": "Dorm_C5",
+    "km": 0.367
+   },
+   {
+    "from": "Dorm_C5",
+    "to": "Park",
+    "km": 2.336
+   },
+   {
+    "from": "Park",
+    "to": "LC4",
+    "km": 0.394
+   },
+   {
+    "from": "LC4",
+    "to": "Dorm_C1",
+    "km": 1.605
+   }
+  ],
+  "loopKm": 4.702,
+  "loopMin": 7.8,
+  "pickups": [
+   "Dorm_C1",
+   "Dorm_C5"
+  ],
+  "drops": [
+   "Park",
+   "LC4"
+  ],
+  "ridersPerWeek": 270
  },
  {
   "name": "X-C5+C2>SC1",
@@ -2241,7 +2683,7 @@
   "drops": [
    "SC1"
   ],
-  "ridersPerWeek": 161
+  "ridersPerWeek": 408
  },
  {
   "name": "X-C5+C2>SC3+SC1",
@@ -2285,7 +2727,7 @@
    "SC2_SC3",
    "SC1"
   ],
-  "ridersPerWeek": 176
+  "ridersPerWeek": 420
  },
  {
   "name": "X-C5+C2>SC1+SOC",
@@ -2329,51 +2771,7 @@
    "SC1",
    "Social"
   ],
-  "ridersPerWeek": 177
- },
- {
-  "name": "X-C5+C2>SC3+SOC",
-  "type": "express",
-  "label": "C5 → C2 → SC3 → SOC",
-  "path": [
-   "Dorm_C5",
-   "Dorm_C2",
-   "SC2_SC3",
-   "Social"
-  ],
-  "legs": [
-   {
-    "from": "Dorm_C5",
-    "to": "Dorm_C2",
-    "km": 0.108
-   },
-   {
-    "from": "Dorm_C2",
-    "to": "SC2_SC3",
-    "km": 1.602
-   },
-   {
-    "from": "SC2_SC3",
-    "to": "Social",
-    "km": 0.432
-   },
-   {
-    "from": "Social",
-    "to": "Dorm_C5",
-    "km": 1.067
-   }
-  ],
-  "loopKm": 3.209,
-  "loopMin": 5.6,
-  "pickups": [
-   "Dorm_C5",
-   "Dorm_C2"
-  ],
-  "drops": [
-   "SC2_SC3",
-   "Social"
-  ],
-  "ridersPerWeek": 31
+  "ridersPerWeek": 415
  },
  {
   "name": "X-C5+C2>LC4+LC3",
@@ -2417,7 +2815,7 @@
    "LC4",
    "LC3"
   ],
-  "ridersPerWeek": 390
+  "ridersPerWeek": 502
  },
  {
   "name": "X-C5+C2>LC3+LC1",
@@ -2461,7 +2859,51 @@
    "LC3",
    "Lecture"
   ],
-  "ridersPerWeek": 160
+  "ridersPerWeek": 182
+ },
+ {
+  "name": "X-C5+C2>PARK+LC3",
+  "type": "express",
+  "label": "C5 → C2 → PARK → LC3",
+  "path": [
+   "Dorm_C5",
+   "Dorm_C2",
+   "Park",
+   "LC3_Opp"
+  ],
+  "legs": [
+   {
+    "from": "Dorm_C5",
+    "to": "Dorm_C2",
+    "km": 0.108
+   },
+   {
+    "from": "Dorm_C2",
+    "to": "Park",
+    "km": 2.229
+   },
+   {
+    "from": "Park",
+    "to": "LC3_Opp",
+    "km": 0.566
+   },
+   {
+    "from": "LC3_Opp",
+    "to": "Dorm_C5",
+    "km": 1.591
+   }
+  ],
+  "loopKm": 4.494,
+  "loopMin": 7.5,
+  "pickups": [
+   "Dorm_C5",
+   "Dorm_C2"
+  ],
+  "drops": [
+   "Park",
+   "LC3"
+  ],
+  "ridersPerWeek": 165
  },
  {
   "name": "X-C5+C2>LC1+LC4",
@@ -2505,7 +2947,51 @@
    "Lecture",
    "LC4"
   ],
-  "ridersPerWeek": 256
+  "ridersPerWeek": 354
+ },
+ {
+  "name": "X-C5+C2>PARK+LC4",
+  "type": "express",
+  "label": "C5 → C2 → PARK → LC4",
+  "path": [
+   "Dorm_C5",
+   "Dorm_C2",
+   "Park",
+   "LC4"
+  ],
+  "legs": [
+   {
+    "from": "Dorm_C5",
+    "to": "Dorm_C2",
+    "km": 0.108
+   },
+   {
+    "from": "Dorm_C2",
+    "to": "Park",
+    "km": 2.229
+   },
+   {
+    "from": "Park",
+    "to": "LC4",
+    "km": 0.394
+   },
+   {
+    "from": "LC4",
+    "to": "Dorm_C5",
+    "km": 1.763
+   }
+  ],
+  "loopKm": 4.494,
+  "loopMin": 7.5,
+  "pickups": [
+   "Dorm_C5",
+   "Dorm_C2"
+  ],
+  "drops": [
+   "Park",
+   "LC4"
+  ],
+  "ridersPerWeek": 337
  },
  {
   "name": "X-C2+C9>SC1",
@@ -2542,7 +3028,7 @@
   "drops": [
    "SC1"
   ],
-  "ridersPerWeek": 224
+  "ridersPerWeek": 514
  },
  {
   "name": "X-C2+C9>SC1+SC3",
@@ -2586,7 +3072,7 @@
    "SC1",
    "SC2_SC3"
   ],
-  "ridersPerWeek": 238
+  "ridersPerWeek": 526
  },
  {
   "name": "X-C2+C9>SC1+SOC",
@@ -2630,7 +3116,7 @@
    "SC1",
    "Social"
   ],
-  "ridersPerWeek": 247
+  "ridersPerWeek": 534
  },
  {
   "name": "X-C2+C9>SOC+SC3",
@@ -2674,7 +3160,7 @@
    "Social",
    "SC2_SC3"
   ],
-  "ridersPerWeek": 37
+  "ridersPerWeek": 32
  },
  {
   "name": "X-C2+C9>LC4+LC3",
@@ -2718,7 +3204,7 @@
    "LC4",
    "LC3"
   ],
-  "ridersPerWeek": 574
+  "ridersPerWeek": 725
  },
  {
   "name": "X-C2+C9>LC1+LC3",
@@ -2762,7 +3248,51 @@
    "Lecture",
    "LC3"
   ],
-  "ridersPerWeek": 259
+  "ridersPerWeek": 289
+ },
+ {
+  "name": "X-C2+C9>PARK+LC3",
+  "type": "express",
+  "label": "C2 → C9 → PARK → LC3",
+  "path": [
+   "Dorm_C2",
+   "Dorm_C9",
+   "Park",
+   "LC3_Opp"
+  ],
+  "legs": [
+   {
+    "from": "Dorm_C2",
+    "to": "Dorm_C9",
+    "km": 0.344
+   },
+   {
+    "from": "Dorm_C9",
+    "to": "Park",
+    "km": 2.019
+   },
+   {
+    "from": "Park",
+    "to": "LC3_Opp",
+    "km": 0.566
+   },
+   {
+    "from": "LC3_Opp",
+    "to": "Dorm_C2",
+    "km": 1.698
+   }
+  ],
+  "loopKm": 4.627,
+  "loopMin": 7.7,
+  "pickups": [
+   "Dorm_C2",
+   "Dorm_C9"
+  ],
+  "drops": [
+   "Park",
+   "LC3"
+  ],
+  "ridersPerWeek": 272
  },
  {
   "name": "X-C2+C9>LC1+LC4",
@@ -2806,6 +3336,50 @@
    "Lecture",
    "LC4"
   ],
-  "ridersPerWeek": 351
+  "ridersPerWeek": 472
+ },
+ {
+  "name": "X-C2+C9>LC4+PARK",
+  "type": "express",
+  "label": "C2 → C9 → LC4 → PARK",
+  "path": [
+   "Dorm_C2",
+   "Dorm_C9",
+   "LC4_Opp",
+   "Park"
+  ],
+  "legs": [
+   {
+    "from": "Dorm_C2",
+    "to": "Dorm_C9",
+    "km": 0.344
+   },
+   {
+    "from": "Dorm_C9",
+    "to": "LC4_Opp",
+    "km": 1.563
+   },
+   {
+    "from": "LC4_Opp",
+    "to": "Park",
+    "km": 0.456
+   },
+   {
+    "from": "Park",
+    "to": "Dorm_C2",
+    "km": 2.264
+   }
+  ],
+  "loopKm": 4.627,
+  "loopMin": 7.7,
+  "pickups": [
+   "Dorm_C2",
+   "Dorm_C9"
+  ],
+  "drops": [
+   "LC4",
+   "Park"
+  ],
+  "ridersPerWeek": 455
  }
 ]

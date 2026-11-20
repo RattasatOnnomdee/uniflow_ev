@@ -51,12 +51,13 @@ SIDES = {
     "Dorm_C9": ["Dorm_C9"], "Green": ["Green"],
     "SC1": ["SC1", "SC1_Opp"], "SC2_SC3": ["SC2_SC3", "SC2"], "Social": ["Social", "Station11"],
     "LC3": ["LC3", "LC3_Opp"], "LC4": ["LC4", "LC4_Opp"], "Lecture": ["Lecture", "Library_LC1"],
-    "Engineering": ["Engineering", "Station8"],
+    "Engineering": ["Engineering", "Station8"], "Park": ["Park", "Park_Opp"],
 }
-CLUSTERS = {"SC": ["SC1", "SC2_SC3", "Social"], "LC": ["LC3", "LC4", "Lecture"], "EGR": ["Engineering"]}
+CLUSTERS = {"SC": ["SC1", "SC2_SC3", "Social"], "LC": ["LC3", "LC4", "Lecture", "Park"], "EGR": ["Engineering"]}
+# Park (อุทยานเรียนรู้ 100 ปี) = stop of the ปิยชาติ building, added 2026-11-20 (one statistics class), ~400 m from LC4
 SHORT = {"Dorm": "B", "Dorm_C1": "C1", "Dorm_C2": "C2", "Dorm_C5": "C5", "Dorm_C9": "C9", "Green": "EFM",
          "SC1": "SC1", "SC2_SC3": "SC3", "Social": "SOC", "LC3": "LC3", "LC4": "LC4", "Lecture": "LC1",
-         "Engineering": "EGR"}
+         "Engineering": "EGR", "Park": "PARK"}
 
 
 def loop_km(D, path):

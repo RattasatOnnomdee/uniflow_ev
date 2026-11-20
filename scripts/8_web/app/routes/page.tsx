@@ -1,26 +1,53 @@
 "use client";
 import { useState } from "react";
 import { DAYS, NO_PASSENGER, hhmm, stopName } from "@/lib/data";
-import { Badge, DayTabs, useDay } from "@/components/ui";
+import { Badge, DayTabs, useDay, StaffNote } from "@/components/ui";
 import MapSvg from "@/components/MapSvg";
+import { PLANNER } from "@/lib/planner";
+
+const DORM_STOPS = [...new Set(PLANNER.dorms.flatMap((d) => [d.home]))];
 
 export default function RoutesPage() {
   const [di, setDi] = useDay();
   const [sel, setSel] = useState<string | null>(null);
+  const [from, setFrom] = useState("");          // dorm stop (picks up there)
+  const [to, setTo] = useState("");              // class building (its stop is on the path)
   const day = DAYS[di];
+  const shown = day.routes.filter((r) => {
+    if (from && !r.path.includes(from)) return false;
+    if (to && !r.path.includes(PLANNER.buildings[to])) return false;
+    return true;
+  });
   const route = sel ? day.routes.find((r) => r.id === sel) ?? null : null;
 
   return (
     <>
+      <StaffNote who="เจ้าหน้าที่" />
       <h1>เส้นทางวัน{day.day}</h1>
       <DayTabs day={di} onChange={(d) => { setDi(d); setSel(null); }} />
       <p className="muted">
         {day.routes.length} เส้นทาง · {day.trips.length} เที่ยว · ใช้รถ {day.buses.length} คันร่วมกันทุกเส้นทาง ·
         กดเส้นทางเพื่อดูป้ายและเวลา (รถวิ่งวนกลับป้ายแรกโดยไม่รับคน)
       </p>
+      <div className="controls card">
+        <label>จาก
+          <select value={from} onChange={(e) => setFrom(e.target.value)}>
+            <option value="">ทุกป้ายหอ</option>
+            {DORM_STOPS.map((s) => <option key={s} value={s}>{stopName(s)}</option>)}
+          </select>
+        </label>
+        <label>ไป
+          <select value={to} onChange={(e) => setTo(e.target.value)}>
+            <option value="">ทุกตึก</option>
+            {Object.keys(PLANNER.buildings).sort().map((b) => <option key={b} value={b}>ตึก {b}</option>)}
+          </select>
+        </label>
+        <span className="muted small">{shown.length} จาก {day.routes.length} สาย</span>
+      </div>
       <div className="split">
         <div className="list">
-          {day.routes.map((r) => {
+          {shown.length === 0 && <div className="card muted">ไม่มีสายที่วิ่งจากป้ายนี้ไปตึกนี้ในวัน{day.day}</div>}
+          {shown.map((r) => {
             const trips = day.trips.filter((t) => t.route === r.id);
             return (
               <button key={r.id} className={"route-row" + (sel === r.id ? " on" : "")} onClick={() => setSel(sel === r.id ? null : r.id)}>
