@@ -21,84 +21,68 @@
 /opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
   from pandas.core.computation.check import NUMEXPR_INSTALLED
 fixed demand-20 done
-fixed speed+20 done
 fixed speed-20 done
-fixed dwell-20 done
 fixed base done
+fixed dwell-20 done
+fixed speed+20 done
 fixed dwell+20 done
-fixed dwell-20 hold done
 fixed speed+20 hold done
-fixed demand+20 done
+fixed dwell-20 hold done
 fixed worst done
+fixed demand+20 done
           label      scenario  late_week  n  riders_week  km_day  late_ci95  late_pct  buses_max  buses_day
-      ACO fixed          base      36.76 25       5062.0  868.14       5.38      0.73       24.6      20.60
-      ACO fixed     demand-20       8.12 25       4050.0  867.90       1.60      0.20       24.6      20.60
-      ACO fixed     demand+20     232.48 25       6074.0  868.15      18.33      3.83       24.8      20.64
-      ACO fixed      speed-20      66.40 25       5062.0  878.85       8.30      1.31       27.8      22.64
-      ACO fixed      speed+20      69.16 25       5062.0  860.74      11.78      1.37       23.2      19.04
-      ACO fixed      dwell-20      55.12 25       5062.0  867.05       8.63      1.09       24.4      20.08
-      ACO fixed      dwell+20      49.72 25       5062.0  869.01       4.98      0.98       25.2      20.92
-      ACO fixed         worst     317.72 25       6074.0  881.01      12.18      5.23       28.2      23.04
-      ACO fixed speed+20 hold      40.40 25       5062.0  862.14       7.23      0.80       23.6      19.44
-      ACO fixed dwell-20 hold      39.08 25       5062.0  867.38       6.89      0.77       24.6      20.36
-    ACO+h fixed          base       7.00 25       5062.0 1350.64       2.87      0.14       29.2      25.68
-    ACO+h fixed     demand-20       2.80 25       4050.0 1350.57       1.02      0.07       29.2      25.68
-    ACO+h fixed     demand+20     112.52 25       6074.0 1350.90      16.43      1.85       29.2      25.72
-    ACO+h fixed      speed-20      48.92 25       5062.0 1356.50       7.94      0.97       33.4      29.04
-    ACO+h fixed      speed+20      21.00 25       5062.0 1346.95       6.42      0.41       27.8      24.40
-    ACO+h fixed      dwell-20      15.40 25       5062.0 1349.81       5.72      0.30       28.2      24.80
-    ACO+h fixed      dwell+20      26.20 25       5062.0 1351.08       5.43      0.52       31.0      27.40
-    ACO+h fixed         worst     313.12 25       6074.0 1356.53      34.01      5.16       34.4      30.04
-    ACO+h fixed speed+20 hold       8.76 25       5062.0 1347.75       4.10      0.17       28.8      25.16
-    ACO+h fixed dwell-20 hold       7.92 25       5062.0 1350.69       3.86      0.16       28.8      25.32
-       GA fixed          base      10.76 25       5062.0  419.83       2.59      0.21       13.8       9.96
-       GA fixed     demand-20       2.44 25       4050.0  419.70       0.73      0.06       13.8       9.96
-       GA fixed     demand+20     280.16 25       6074.0  420.08      15.15      4.61       14.0      10.00
-       GA fixed      speed-20      39.84 25       5062.0  424.82       4.69      0.79       16.0      11.80
-       GA fixed      speed+20      84.96 25       5062.0  415.84       4.80      1.68       13.4       9.88
-       GA fixed      dwell-20      49.64 25       5062.0  418.53       6.21      0.98       13.8       9.96
-       GA fixed      dwell+20      22.44 25       5062.0  420.34       3.66      0.44       14.6      10.52
-       GA fixed         worst     365.76 25       6074.0  425.65      17.32      6.02       16.2      12.20
-       GA fixed speed+20 hold      27.84 25       5062.0  416.29       5.07      0.55       13.8       9.96
-       GA fixed dwell-20 hold      24.52 25       5062.0  418.66       4.40      0.48       13.8       9.96
-      PSO fixed          base     134.64 25       5062.0  744.10      15.64      2.66       19.2      15.80
-      PSO fixed     demand-20      43.12 25       4050.0  743.87       7.82      1.06       19.2      15.80
-      PSO fixed     demand+20     394.96 25       6074.0  744.30      22.82      6.50       19.2      15.80
-      PSO fixed      speed-20     158.56 25       5062.0  753.52      15.25      3.13       21.2      17.84
-      PSO fixed      speed+20     202.68 25       5062.0  736.70      22.71      4.00       18.0      14.84
-      PSO fixed      dwell-20     178.48 25       5062.0  742.96      18.46      3.53       18.4      15.48
-      PSO fixed      dwell+20     145.16 25       5062.0  744.90      15.76      2.87       19.6      16.32
-      PSO fixed         worst     465.84 25       6074.0  755.13      21.90      7.67       21.6      18.24
-      PSO fixed speed+20 hold     148.36 25       5062.0  738.36      17.58      2.93       18.4      15.24
-      PSO fixed dwell-20 hold     144.40 25       5062.0  743.08      17.30      2.85       18.8      15.64
-       SA fixed          base      12.20 25       5062.0  700.81       6.85      0.24       16.6      12.72
-       SA fixed     demand-20       2.80 25       4050.0  700.71       2.01      0.07       16.6      12.72
-       SA fixed     demand+20     216.20 25       6074.0  700.90      23.30      3.56       16.6      12.80
-       SA fixed      speed-20      39.92 25       5062.0  706.26      11.61      0.79       18.6      14.48
-       SA fixed      speed+20      71.16 25       5062.0  694.00      13.62      1.41       16.4      12.12
-       SA fixed      dwell-20      39.80 25       5062.0  699.29       7.71      0.79       16.6      12.64
-       SA fixed      dwell+20      21.72 25       5062.0  700.37       9.39      0.43       17.4      13.24
-       SA fixed         worst     298.36 25       6074.0  707.29      24.10      4.91       19.0      15.12
-       SA fixed speed+20 hold      21.72 25       5062.0  695.12       7.20      0.43       16.4      12.36
-       SA fixed dwell-20 hold      19.76 25       5062.0  699.89       7.09      0.39       16.6      12.64
-old-mid (fixed)          base    2354.40  5       5062.0 1854.14      26.82     46.51        8.0       8.00
-old-mid (fixed)     demand-20    1658.20  5       4050.0 1854.14      16.93     40.94        8.0       8.00
-old-mid (fixed)     demand+20    3103.80  5       6074.0 1854.14      23.64     51.10        8.0       8.00
-old-mid (fixed)      speed-20    2578.80  5       5062.0 1854.14      19.62     50.94        9.0       9.00
-old-mid (fixed)      speed+20    2210.80  5       5062.0 1854.14      22.81     43.67        7.0       7.00
-old-mid (fixed)      dwell-20    2220.60  5       5062.0 1854.14      22.15     43.87        7.0       7.00
-old-mid (fixed)      dwell+20    2486.80  5       5062.0 1854.14      19.89     49.13        8.0       8.00
-old-mid (fixed)         worst    3558.60  5       6074.0 1854.14      20.73     58.59       10.0      10.00
-old-mid (fixed) speed+20 hold    2277.20  5       5062.0 1854.92      20.40     44.99        8.0       7.40
-old-mid (fixed) dwell-20 hold    2278.60  5       5062.0 1854.14      21.09     45.01        7.0       7.00
-Traceback (most recent call last):
-  File "/Users/rattasatonnomdee/Desktop/Uniflow_EV_Final/scripts/7_robustness/sensitivity.py", line 296, in <module>
-    summary()
-    ~~~~~~~^^
-  File "/Users/rattasatonnomdee/Desktop/Uniflow_EV_Final/scripts/7_robustness/sensitivity.py", line 216, in summary
-    plot(s)
-    ~~~~^^^
-  File "/Users/rattasatonnomdee/Desktop/Uniflow_EV_Final/scripts/7_robustness/sensitivity.py", line 234, in plot
-    w, x = 0.8 / len(labels), np.arange(len(scen))
-           ~~~~^~~~~~~~~~~~~
-ZeroDivisionError: float division by zero
+      ACO fixed          base      10.04 25       4999.0  687.40       2.65      0.20       21.4      17.96
+      ACO fixed     demand-20       4.08 25       4001.0  687.00       1.53      0.10       21.4      17.96
+      ACO fixed     demand+20     192.76 25       5997.0  687.50      15.41      3.21       21.4      17.96
+      ACO fixed      speed-20      47.12 25       4999.0  697.70       6.71      0.94       24.0      19.92
+      ACO fixed      speed+20       7.68 25       4999.0  677.90       2.34      0.15       20.2      16.28
+      ACO fixed      dwell-20       8.56 25       4999.0  684.79       2.69      0.17       21.0      17.52
+      ACO fixed      dwell+20      14.00 25       4999.0  688.87       2.93      0.28       21.8      18.24
+      ACO fixed         worst     288.24 25       5997.0  698.52      19.06      4.81       24.2      20.08
+      ACO fixed speed+20 hold       8.00 25       4999.0  679.58       2.38      0.16       20.2      16.56
+      ACO fixed dwell-20 hold       8.56 25       4999.0  684.83       2.69      0.17       21.0      17.52
+       GA fixed          base      97.12 25       4999.0  673.46      24.04      1.94       18.8      15.76
+       GA fixed     demand-20      34.24 25       4001.0  672.85      10.24      0.86       18.8      15.68
+       GA fixed     demand+20     395.36 25       5997.0  673.72      48.82      6.59       18.8      15.80
+       GA fixed      speed-20     167.16 25       4999.0  683.49      34.43      3.34       21.2      17.52
+       GA fixed      speed+20      95.00 25       4999.0  666.48      25.14      1.90       18.0      14.48
+       GA fixed      dwell-20      93.44 25       4999.0  671.03      23.53      1.87       18.2      15.20
+       GA fixed      dwell+20     107.68 25       4999.0  675.88      25.56      2.15       19.6      16.08
+       GA fixed         worst     522.24 25       5997.0  684.89      57.64      8.71       21.6      17.76
+       GA fixed speed+20 hold      96.36 25       4999.0  668.29      24.91      1.93       18.0      14.72
+       GA fixed dwell-20 hold      93.44 25       4999.0  671.03      23.53      1.87       18.2      15.20
+      PSO fixed          base     512.16 25       4999.0  670.61      78.42     10.25       19.4      15.64
+      PSO fixed     demand-20     274.40 25       4001.0  669.85      59.35      6.86       19.4      15.56
+      PSO fixed     demand+20     970.04 25       5997.0  670.83      96.52     16.18       19.4      15.68
+      PSO fixed      speed-20     604.88 25       4999.0  680.21      68.98     12.10       21.4      17.36
+      PSO fixed      speed+20     502.56 25       4999.0  663.22      81.24     10.05       18.2      14.32
+      PSO fixed      dwell-20     502.64 25       4999.0  668.29      79.43     10.05       19.2      15.24
+      PSO fixed      dwell+20     527.80 25       4999.0  672.21      77.26     10.56       19.4      15.96
+      PSO fixed         worst    1128.28 25       5997.0  681.81      90.37     18.81       21.8      17.64
+      PSO fixed speed+20 hold     505.44 25       4999.0  665.17      80.41     10.11       18.4      14.56
+      PSO fixed dwell-20 hold     502.64 25       4999.0  668.64      79.43     10.05       19.2      15.28
+       SA fixed          base      14.40 25       4999.0  641.60       3.16      0.29       21.4      16.76
+       SA fixed     demand-20       3.48 25       4001.0  641.42       1.48      0.09       21.2      16.72
+       SA fixed     demand+20     249.28 25       5997.0  641.63      17.76      4.16       21.6      16.80
+       SA fixed      speed-20      87.08 25       4999.0  652.12      20.43      1.74       23.8      18.88
+       SA fixed      speed+20      15.60 25       4999.0  633.75       4.91      0.31       19.8      15.36
+       SA fixed      dwell-20      12.24 25       4999.0  640.08       3.13      0.24       21.0      16.52
+       SA fixed      dwell+20      21.32 25       4999.0  643.00       4.04      0.43       22.0      17.04
+       SA fixed         worst     383.72 25       5997.0  654.17      29.33      6.40       24.6      19.28
+       SA fixed speed+20 hold      16.60 25       4999.0  636.21       5.06      0.33       20.2      15.80
+       SA fixed dwell-20 hold      12.24 25       4999.0  640.23       3.13      0.24       21.0      16.52
+old-mid (fixed)          base    2259.60  5       4999.0 1854.14      11.98     45.20        8.0       8.00
+old-mid (fixed)     demand-20    1581.00  5       4001.0 1854.14      18.14     39.52        8.0       8.00
+old-mid (fixed)     demand+20    2992.00  5       5997.0 1854.14      20.70     49.89        8.0       8.00
+old-mid (fixed)      speed-20    2499.80  5       4999.0 1854.14      12.92     50.01        9.0       9.00
+old-mid (fixed)      speed+20    2120.00  5       4999.0 1854.14      13.41     42.41        7.0       7.00
+old-mid (fixed)      dwell-20    2127.40  5       4999.0 1854.14      10.49     42.56        7.0       7.00
+old-mid (fixed)      dwell+20    2397.00  5       4999.0 1854.14      11.14     47.95        8.0       8.00
+old-mid (fixed)         worst    3490.20  5       5997.0 1854.14      24.93     58.20       10.0      10.00
+old-mid (fixed) speed+20 hold    2181.40  5       4999.0 1854.14       8.24     43.64        8.0       7.60
+old-mid (fixed) dwell-20 hold    2184.60  5       4999.0 1854.14       9.85     43.70        7.0       7.00
+part   metric
+fixed  buses     0.300000
+       km        0.166667
+       late      0.950000
+Name: share significant, dtype: float64

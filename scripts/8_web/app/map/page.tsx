@@ -10,7 +10,7 @@ import {
 } from "@/lib/livemap";
 
 type Mode = "schedule" | "replay";
-type Method = "GA" | "old";
+type Method = "new" | "old";
 const OLD_COLORS: Record<string, string> = { "1A": "#cf222e", "1B": "#9a6700", "2": "#116329", "3": "#6639ba", "5": "#0550ae" };
 
 /** Names drawn on the map: the dorm stops and the class building stops (others: tap to see). */
@@ -23,12 +23,12 @@ const LABELS: Record<string, string> = (() => {
 const SPEEDS = [0.5, 1, 2, 5];   // simulated minutes per second
 
 /** Bus map: "schedule" = where each bus should be now by the timetable; "replay" = one simulated
- * morning (GA or the old timetable) with loads and students waiting at the stops. */
+ * morning (the new timetable or the old timetable) with loads and students waiting at the stops. */
 export default function MapPage() {
   const [di, setDi] = useDay();
   const day = DAYS[di];
   const [mode, setMode] = useState<Mode>("schedule");
-  const [method, setMethod] = useState<Method>("GA");
+  const [method, setMethod] = useState<Method>("new");
   const [map, setMap] = useState<MapData | null>(null);
   const [replays, setReplays] = useState<Record<string, Replay>>({});
   const [t, setT] = useState(8 * 60);
@@ -49,7 +49,7 @@ export default function MapPage() {
   const rkey = `${method}_${di}`;
   useEffect(() => {
     if (mode !== "replay") return;
-    for (const m of ["GA", "old"] as Method[]) {
+    for (const m of ["new", "old"] as Method[]) {
       const k = `${m}_${di}`;
       if (replays[k]) continue;
       fetch(`/data/replay/${k}.json`).then((r) => r.json()).then((d: Replay) => setReplays((o) => ({ ...o, [k]: d })));
@@ -107,7 +107,7 @@ export default function MapPage() {
       <div className="controls card">
         {mode === "replay" && (
           <div className="tabs small-tabs" role="tablist" style={{ margin: 0 }}>
-            <button className={method === "GA" ? "on" : ""} onClick={() => setMethod("GA")}>ตารางใหม่</button>
+            <button className={method === "new" ? "on" : ""} onClick={() => setMethod("new")}>ตารางใหม่</button>
             <button className={method === "old" ? "on" : ""} onClick={() => setMethod("old")}>ระบบเดิม</button>
           </div>
         )}
@@ -141,7 +141,7 @@ export default function MapPage() {
         <div className="side">
           {mode === "schedule"
             ? <ScheduleSide day={day} t={t} stop={stop} onStop={setStop} onJump={(v) => { setT(v); setFollow(false); }} />
-            : rep ? <ReplaySide rep={rep} other={replays[`${method === "GA" ? "old" : "GA"}_${di}`]} day={day} t={t} stop={stop} /> : <div className="card muted">กำลังโหลด…</div>}
+            : rep ? <ReplaySide rep={rep} other={replays[`${method === "new" ? "old" : "new"}_${di}`]} day={day} t={t} stop={stop} /> : <div className="card muted">กำลังโหลด…</div>}
         </div>
       </div>
     </>
@@ -327,7 +327,7 @@ function ReplaySide({ rep, other, t }: { rep: Replay; other?: Replay; day: Day; 
     }
     return { waiting, lateNow, maxWait, onboard, running, full };
   }, [rep, t]);
-  const name = (m: string) => (m === "GA" ? "ตารางใหม่" : "ระบบเดิม");
+  const name = (m: string) => (m === "new" ? "ตารางใหม่" : "ระบบเดิม");
   return (
     <>
       <div className="card">

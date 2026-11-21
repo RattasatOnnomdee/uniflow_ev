@@ -3,11 +3,11 @@
 Assumptions (write these in the report, section 1.4):
   - Total students = 1,124: every Faculty of Science and Technology student living in the campus
     dorms (data/raw/real_data.xlsx, row "Faculty of Science and Technology").
-  - Equal share: 1,124 / 11 programs of the faculty = 102 each (the remainder goes one each to
-    the first programs), then / 4 years = 25-26 per year. Computer Science counts as one program
-    and is split in half: ภาคปกติ and ภาคพิเศษ (51 each, then / 4 years).
-  - 7 programs have timetables (data/clean/class_sessions.csv). The other 4 are "pending": their
-    students already get a dorm, but have no trips until their timetables are added.
+  - Equal share: 1,124 / 19 programs of the faculty (PROGRAMS) = 59 each (the remainder goes one each
+    to the first programs), then / 4 years = 14-15 per year. Computer Science counts as one program
+    and is split in half: ภาคปกติ and ภาคพิเศษ (then / 4 years).
+  - Every program has a timetable now (data/clean/class_sessions.csv, 2026-11-20). A program without
+    one would be "pending": its students get a dorm but no trips.
   - Each dorm building waits at one stop (data/config/dorm_stop.csv): B -> Dorm, C01 -> Dorm_C1,
     C02-C03 -> Dorm_C2, C04-C06 -> Dorm_C5, C07-C11 -> Dorm_C9, E/F/M -> Green (E is next to M).
   - Dorm buildings are the ones where science students live in real_data.xlsx (26 buildings);

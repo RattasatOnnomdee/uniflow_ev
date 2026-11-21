@@ -1,7 +1,8 @@
 """Export the results for the web app (scripts/web, Next.js) as JSON files in scripts/8_web/public/data/.
 
-Timetable (step 5, ViaBus-style boards and driver run sheets) from the best method (GA):
-  for every day the GA run with the fewest late students on the test seeds (then fewest buses, then km)
+Timetable (step 5, ViaBus-style boards and driver run sheets) from the best method (ALGO, picked
+  automatically by best_algo(): the lowest mean fitness C = 31 L + B on the test seeds):
+  for every day the ALGO run with the fewest late students on the test seeds (then fewest buses, then km)
   is decoded into trips (route, departure). For each trip:
     times    planned time at every stop of the route (sim.planned_times: 40 km/h, 15 s per stop),
              the time printed on the boards; operating rule: a bus never leaves a stop before it
@@ -33,7 +34,27 @@ ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT / "results" / ("experiment_robust" if os.environ.get("UNIFLOW_FITNESS") == "robust" else "experiment")
 SENS = ROOT / "results" / "sensitivity"
 OUT = Path(__file__).resolve().parent / "public" / "data"
-ALGO = "GA"
+ALGORITHMS = ["GA", "SA", "PSO", "ACO"]
+
+
+def best_algo():
+    """The algorithm the web shows: the lowest mean C = 31 L + B (fitness.py) over the 25 test
+    measurements (5 runs x 5 test seeds), L = late students summed over the week, B = buses on the
+    busiest day; ties -> fewer late, then fewer buses. UNIFLOW_WEB_ALGO=<name> overrides."""
+    if os.environ.get("UNIFLOW_WEB_ALGO"):
+        return os.environ["UNIFLOW_WEB_ALGO"]
+    import fitness
+    runs = pd.read_csv(EXP / "runs.csv", encoding="utf-8-sig")
+    runs = runs[runs.method.isin(ALGORITHMS)]
+    w = runs.groupby(["method", "run", "test_seed"]).agg(late=("late", "sum"), buses=("buses", "max")).reset_index()
+    w["C"] = [fitness.fitness(l, b) for l, b in zip(w.late, w.buses)]
+    m = w.groupby("method")[["C", "late", "buses"]].mean().sort_values(["C", "late", "buses"])
+    print("best algorithm by mean C = 31 L + B on the test seeds:")
+    print(m.round(1).to_string())
+    return m.index[0]
+
+
+ALGO = best_algo()
 DORM_TH = {"Dorm": "หอเอเชียนเกมส์", "Dorm_C1": "หลังหอ C1", "Dorm_C2": "หอ C2", "Dorm_C5": "หอ C5", "Dorm_C9": "หอ C9",
            "Green": "โรงอาหาร Green"}
 
@@ -299,7 +320,7 @@ def _road_graph():
 
 def export_map():
     """map.json: the road network (background) and the road shape of every stop-to-stop leg used by
-    the GA timetables and the old routes, so buses on the map follow the roads."""
+    the new timetables (ALGO) and the old routes, so buses on the map follow the roads."""
     import networkx as nx
     G, xy, shape = _road_graph()
     stops = json.load(open(ROOT / "data" / "derived" / "osm_stops.json"))
@@ -341,7 +362,7 @@ def export_map():
 
 
 def export_replay():
-    """replay/<method>_<day>.json: one simulated morning (first test seed) of GA and of the old
+    """replay/<method>_<day>.json: one simulated morning (first test seed) of the new timetable (ALGO, file "new") and of the old
     timetable (old-mid), for the map's replay mode. Per trip: its stops with arrive / leave time,
     students on / off and the load; per student: stop, when they reach it, when they board, late."""
     sys.path.insert(0, str(ROOT / "scripts" / "4_baseline"))
@@ -356,8 +377,8 @@ def export_replay():
     seed = ev.TEST_SEEDS[0]
     for i, day in enumerate(ev.DAYS):
         p = day_problem(day, best[day]["run"], riders)
-        ga = sorted(p.trips, key=lambda t: t[1])
-        for method, net, trips, first_out in (("GA", p.net, ga, True), ("old", old_net, old, False)):
+        new = sorted(p.trips, key=lambda t: t[1])
+        for method, net, trips, first_out in (("new", p.net, new, True), ("old", old_net, old, False)):
             r = ev.evaluate_day(net, trips, p.riders, seed, i, enforce_first_out=first_out, keep_passengers=True)
             pax = r["_pax"]
             t0 = min(x["at_stop"] for x in pax if x["at_stop"] is not None) - 10

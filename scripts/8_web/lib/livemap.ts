@@ -11,7 +11,7 @@ export type ReplayTrip = {
 /** [stop, reaches the stop, boards (null = never), deadline, late] */
 export type ReplayStudent = [string, number, number | null, number, boolean];
 export type Replay = {
-  method: "GA" | "old"; day: string; seed: number; t0: number; t1: number;
+  method: "new" | "old"; day: string; seed: number; t0: number; t1: number;
   riders: number; late: number; no_route: number; buses: number; wait_min: number; ride_min: number;
   trips: ReplayTrip[]; students: ReplayStudent[];
 };

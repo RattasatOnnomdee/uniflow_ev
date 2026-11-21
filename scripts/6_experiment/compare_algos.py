@@ -68,13 +68,13 @@ def route_table(algo, sched, runs):
 def convergence(out=OUT):
     """fig_convergence.png: best-so-far late students (search seeds, summed) and buses vs evaluations,
     mean over the 25 runs (5 days x 5 runs) of each algorithm. Read from the fitness:
-    late = F // 1e9, buses = (F mod 1e9) // 1e6 (section 6.4)."""
+    late = C // 31, buses = C mod 31 (fitness.py: C = 31 L + B, B <= 30)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     h = pd.read_csv(out / "histories.csv")
-    h["late"] = h.best_f // 1e9
-    h["buses"] = (h.best_f % 1e9) // 1e6
+    h["late"] = h.best_f // 31
+    h["buses"] = h.best_f % 31
     m = h.groupby(["algo", "evaluations"])[["late", "buses"]].mean().reset_index()
     fig, ax = plt.subplots(1, 2, figsize=(10, 3.6))
     for a in ALGOS:

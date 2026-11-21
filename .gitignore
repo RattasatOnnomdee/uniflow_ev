@@ -14,3 +14,7 @@ __pycache__/
 
 # too big for GitHub (115 MB, limit 100 MB); recreated by scripts/6_experiment/run_experiment.py
 results/experiment/passengers.csv
+
+# 190 MB, over GitHub's 100 MB limit; kept locally only
+results/archive/experiment_shape_18programs/passengers.csv
+results/archive/experiment_shape_18programs/passengers.csv
