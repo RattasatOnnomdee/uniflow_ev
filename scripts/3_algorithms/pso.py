@@ -1,5 +1,5 @@
 """Particle Swarm Optimization (Kennedy & Eberhart 1995; inertia weight: Shi & Eberhart 1998)
-for one day's schedule (encoding.DayProblem).
+for the bus routes (problem.RouteProblem).
 
 SWARM particles move in real numbers inside [lo, hi]; a particle is scored at its rounded position
 (problem.clip), the usual way to use PSO on whole numbers.

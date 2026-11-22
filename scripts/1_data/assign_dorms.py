@@ -2,7 +2,7 @@
 
 Assumptions (write these in the report, section 1.4):
   - Total students = 1,124: every Faculty of Science and Technology student living in the campus
-    dorms (data/raw/real_data.xlsx, row "Faculty of Science and Technology").
+    dorms (data/raw/หอใน.xlsx, row "Faculty of Science and Technology").
   - Equal share: 1,124 / 19 programs of the faculty (PROGRAMS) = 59 each (the remainder goes one each
     to the first programs), then / 4 years = 14-15 per year. Computer Science counts as one program
     and is split in half: ภาคปกติ and ภาคพิเศษ (then / 4 years).
@@ -10,7 +10,7 @@ Assumptions (write these in the report, section 1.4):
     one would be "pending": its students get a dorm but no trips.
   - Each dorm building waits at one stop (data/config/dorm_stop.csv): B -> Dorm, C01 -> Dorm_C1,
     C02-C03 -> Dorm_C2, C04-C06 -> Dorm_C5, C07-C11 -> Dorm_C9, E/F/M -> Green (E is next to M).
-  - Dorm buildings are the ones where science students live in real_data.xlsx (26 buildings);
+  - Dorm buildings are the ones where science students live in หอใน.xlsx (26 buildings);
     each building gets the same number of students (+-1), with programs and years mixed.
 
 Output: data/clean/students.csv      -> student_id, program, year, has_timetable, dorm, home_stop, alt_stop
@@ -58,8 +58,8 @@ EXCLUDE_DORMS = set()   # dorm buildings to leave out (none: E01/E02 use the Gre
 
 
 def read_dorms():
-    """Dorm buildings + total science students from the pivot table in real_data.xlsx."""
-    x = pd.read_excel(ROOT / "data" / "raw" / "real_data.xlsx", header=None, dtype=str)
+    """Dorm buildings + total science students from the pivot table in หอใน.xlsx."""
+    x = pd.read_excel(ROOT / "data" / "raw" / "หอใน.xlsx", header=None, dtype=str)
     header_row = x.index[x[0] == "Row Labels"][0]
     sci_row = x.index[x[0] == "Faculty of Science and Technology"][0]
     header, sci = x.loc[header_row], x.loc[sci_row]

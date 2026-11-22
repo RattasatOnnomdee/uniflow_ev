@@ -1,4 +1,4 @@
-"""Genetic Algorithm (Holland 1975) for one day's schedule (encoding.DayProblem).
+"""Genetic Algorithm (Holland 1975) for the bus routes (problem.RouteProblem).
 
   population  POP (40): generations until the 4,000-evaluation budget is used (about 100)
   selection   tournament of TOUR (3): the lowest fitness of TOUR random schedules wins

@@ -1,3 +1,0 @@
-﻿name,params,late_mean,late_worst,buses_mean,buses_max,km,evaluations,seconds
-base,{},0.17,1,15.17,20,658.06,4000.0,435.17
-chosen,{'p_best': 0.2},0.22,1,13.83,18,679.41,4000.0,375.43

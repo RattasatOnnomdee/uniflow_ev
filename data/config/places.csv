@@ -1,0 +1,11 @@
+place,type,members,coord_stops,note
+Dorm_B,dorm,B03|B04|B05|B06|B07|B08,Dorm,Asian Games dorms (B): one point at the Asian Games dorm stop
+Dorm_C,dorm,C01|C02|C03|C04|C05|C06|C07|C08|C09|C10|C11,Dorm_C1|Dorm_C2|Dorm_C5|Dorm_C9,C row: middle of the 4 C stops
+Dorm_EFM,dorm,E01|E02|F03|F04|F05|F06|F07|M01|M02,Green,E F M dorms: one point at Green
+SC,building,SC,SC1,
+SC3,building,SC3,SC2_SC3,
+LI,building,LI,Social,social sciences lecture building
+LC1,building,LC1,Lecture,
+LC23,building,LC2|LC3|UNKNOWN,LC3,LC2 and LC3 are joined; 3 CS sessions with no building go here
+LC45,building,LC4|LC5|ปิยชาติ,LC4,LC4 and LC5 are joined; 1 session at ปิยชาติ uses the nearest point
+EGR,building,EGR,Engineering,

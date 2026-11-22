@@ -1,23 +1,14 @@
 #!/usr/bin/env bash
-# Uniflow EV: run the whole pipeline in order (folders 1_ ... 8_ = steps).
-# Run from anywhere:  bash scripts/run_all.sh            (all steps, ~6-7 h on 10 cores)
-#                     bash scripts/run_all.sh 6           (start from step 6)
-# Step 5 (tuning) is skipped: the chosen values are already the defaults in the code.
+# Run the whole pipeline in order. Usage: bash scripts/run_all.sh [first step, default 1]
 set -euo pipefail
 cd "$(dirname "$0")/.."
-FROM=${1:-1}
-W=${WORKERS:-10}
-PY="python3 -W ignore"
-step() { [ "$1" -ge "$FROM" ]; }
-
-if step 1; then echo "== 1 data";        $PY scripts/1_data/clean_sessions.py; $PY scripts/1_data/assign_dorms.py
-                                          $PY scripts/1_data/build_demand.py;   $PY scripts/1_data/build_route_pool.py; fi
-# 2_core and 3_algorithms are libraries (imported by the steps below), nothing to run
-if step 4; then echo "== 4 baseline";    $PY scripts/4_baseline/run_baseline.py; fi
-# step 6: 5 fixed lines for the whole week (encoding.WeekProblem), fitness C = 31 L + B, 12,000 evaluations
-if step 6; then echo "== 6 experiment";  UNIFLOW_BUDGET=12000 $PY scripts/6_experiment/run_experiment.py --workers "$W"   # ~6 h
-                                          $PY scripts/6_experiment/compare_algos.py GA; fi
-# step 7: part 1 only (schedules kept, conditions +-20%); for the report, not shown on the web
-if step 7; then echo "== 7 robustness";  $PY scripts/7_robustness/sensitivity.py --fixed; fi                               # ~15 min
-if step 8; then echo "== 8 web data";    $PY scripts/8_web/export_web.py; fi
-echo "done. web: cd scripts/8_web && npm run dev"
+from=${1:-1}
+step() { [ "$1" -ge "$from" ] && { echo "== step $1: $2"; shift 2; "$@"; } || true; }
+step 1 "clean timetables"      python3 scripts/1_data/clean_sessions.py
+step 2 "students and dorms"    python3 scripts/1_data/assign_dorms.py
+step 3 "simplified map"        python3 scripts/1_data/build_map.py
+step 4 "first-class trips"     python3 scripts/1_data/build_demand.py
+step 5 "experiment (~4 h)"      python3 scripts/4_experiment/run_experiment.py --headways 10,5,3 --seeds 10 --workers 10
+step 6 "replications"          python3 scripts/4_experiment/replicate.py --reps 30 --workers 10
+step 7 "tables and figures"    python3 scripts/4_experiment/report.py
+step 8 "notebook"              jupyter nbconvert --to notebook --execute --inplace notebooks/uniflow_ev.ipynb

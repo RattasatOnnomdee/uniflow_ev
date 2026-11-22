@@ -1,5 +1,5 @@
 """Ant Colony Optimization, MAX-MIN Ant System (Stützle & Hoos 2000; Dorigo & Stützle 2004)
-for one day's schedule (encoding.DayProblem).
+for the bus routes (problem.RouteProblem).
 
 Every gene j has a pheromone value tau[j][v] for each value v it can take. An ant builds a schedule
 gene by gene, choosing value v with probability  tau[j][v]^ALPHA / sum.  After each round of ANTS ants:
