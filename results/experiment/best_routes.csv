@@ -1,4 +1,0 @@
-﻿headway,algorithm,seed,F,late_pct_search,late_pct_replications,buses,occupancy_pct,routes
-10,SA,8,9.3088,5.28,6.02,4,37.0,Dorm_C -> LC23 -> LI -> SC -> SC3 | Dorm_EFM -> LC45 -> Dorm_C -> SC -> LC1 | Dorm_B -> SC -> LI -> Dorm_EFM -> LC23 | Dorm_B -> Dorm_C -> LI -> EGR -> LC45
-5,SA,5,10.7867,4.91,5.39,5,28.7,Dorm_EFM -> LC45 -> LC23 | Dorm_C -> Dorm_B -> EGR -> SC -> LI | Dorm_B -> Dorm_C -> LC1 -> LC45 -> LC23
-3,GA,7,12.0406,4.08,4.0,6,27.2,Dorm_B -> Dorm_C -> Dorm_EFM -> LC23 -> LC45 | Dorm_C -> Dorm_B -> LC1 -> SC
