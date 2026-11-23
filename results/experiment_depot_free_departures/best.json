@@ -1,0 +1,5253 @@
+{
+ "RS_0": [
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "SC",
+    "LC4",
+    "EGR",
+    "LC1",
+    "LC2"
+   ],
+   "deps": [
+    450,
+    520,
+    600,
+    640,
+    660,
+    790,
+    860
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm"
+   ],
+   "blds": [
+    "LC5",
+    "LC4",
+    "SC",
+    "SC3"
+   ],
+   "deps": [
+    450,
+    510,
+    640,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C5"
+   ],
+   "blds": [
+    "SC3",
+    "LC4",
+    "LI",
+    "LC5",
+    "SC"
+   ],
+   "deps": [
+    450,
+    500,
+    670,
+    770
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Green",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LC5",
+    "LC1",
+    "LC3",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    480,
+    670,
+    780,
+    880
+   ]
+  }
+ ],
+ "SA_0": [
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm_C9",
+    "Dorm",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC2",
+    "LC5",
+    "LC3",
+    "LC1",
+    "SC",
+    "LC4",
+    "SC3",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    540,
+    610,
+    640,
+    770,
+    790,
+    870,
+    970
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Green",
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C2",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LC5",
+    "LC1",
+    "LC2",
+    "SC3",
+    "LI",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    510,
+    520,
+    550,
+    750
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Dorm",
+    "Dorm_C9",
+    "Dorm_C2",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "SC",
+    "EGR",
+    "SC3"
+   ],
+   "deps": [
+    450,
+    550
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "EGR",
+    "LC5",
+    "LC2",
+    "LI",
+    "LC4",
+    "LC3",
+    "SC",
+    "SC3"
+   ],
+   "deps": [
+    450,
+    550
+   ]
+  }
+ ],
+ "GA_0": [
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "SC3",
+    "LI",
+    "LC2",
+    "SC",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    550,
+    730,
+    740
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Green",
+    "Dorm",
+    "Dorm_C2",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "SC",
+    "EGR",
+    "SC3",
+    "LC5",
+    "LC2"
+   ],
+   "deps": [
+    450,
+    520,
+    600,
+    790,
+    800
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm",
+    "Green",
+    "Dorm_C2",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "SC",
+    "LC5",
+    "SC3",
+    "LC2"
+   ],
+   "deps": [
+    450,
+    540,
+    600,
+    790,
+    800
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C1",
+    "Green",
+    "Dorm"
+   ],
+   "blds": [
+    "LC3",
+    "LI",
+    "LC1",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    530,
+    620,
+    730,
+    760,
+    860,
+    910
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C9",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC5",
+    "LC3",
+    "LI",
+    "EGR",
+    "LC4",
+    "SC",
+    "LC1",
+    "LC2"
+   ],
+   "deps": [
+    450,
+    500,
+    550,
+    730,
+    770,
+    880
+   ]
+  }
+ ],
+ "PSO_0": [
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC5",
+    "LC4",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    540,
+    620,
+    670,
+    760,
+    770,
+    830
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LC3",
+    "EGR",
+    "LC1",
+    "LC5",
+    "SC3",
+    "LC4",
+    "SC"
+   ],
+   "deps": [
+    450,
+    540,
+    620,
+    670,
+    740,
+    770,
+    830
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LC3",
+    "LC4",
+    "LC5",
+    "LC2",
+    "SC3",
+    "EGR",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    540,
+    670,
+    780,
+    880
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LC3",
+    "LC4",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    530,
+    620,
+    700,
+    860,
+    930
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LC3",
+    "LC4",
+    "LC5",
+    "LC2",
+    "SC3",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    520,
+    620,
+    670,
+    750,
+    760
+   ]
+  }
+ ],
+ "ACO_0": [
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    510,
+    540,
+    550,
+    570,
+    740,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    610,
+    970
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    570,
+    640,
+    870
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    510,
+    550,
+    650,
+    830
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    570,
+    610,
+    790,
+    830
+   ]
+  }
+ ],
+ "RS_1": [
+  {
+   "dorms": [
+    "Green",
+    "Dorm"
+   ],
+   "blds": [
+    "LC5",
+    "LC1",
+    "LC2"
+   ],
+   "deps": [
+    450,
+    860
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C2",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC2",
+    "SC3",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    550,
+    590,
+    770,
+    880
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC3",
+    "LC5",
+    "LC4",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    550,
+    710,
+    790
+   ]
+  }
+ ],
+ "SA_1": [
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Dorm_C9",
+    "Dorm",
+    "Green",
+    "Dorm_C1",
+    "Dorm_C2"
+   ],
+   "blds": [
+    "LC4",
+    "LC2",
+    "LC5",
+    "LI",
+    "EGR",
+    "LC1",
+    "SC3",
+    "LC3",
+    "SC"
+   ],
+   "deps": [
+    450,
+    520,
+    550,
+    630,
+    750,
+    780,
+    870,
+    960
+   ]
+  },
+  {
+   "dorms": [
+    "Green"
+   ],
+   "blds": [
+    "SC3",
+    "SC",
+    "EGR",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    560
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C1",
+    "Dorm"
+   ],
+   "blds": [
+    "LC4",
+    "LC3",
+    "LC1",
+    "LC5",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    460,
+    550
+   ]
+  }
+ ],
+ "GA_1": [
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C1",
+    "Dorm"
+   ],
+   "blds": [
+    "SC3",
+    "LC4",
+    "LC3",
+    "LC1",
+    "SC",
+    "LC5",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    460,
+    500,
+    550,
+    600,
+    690,
+    850
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LI",
+    "SC3",
+    "LC4",
+    "LC3",
+    "LC1",
+    "LC2",
+    "LC5",
+    "EGR",
+    "SC"
+   ],
+   "deps": [
+    450,
+    490,
+    540,
+    600,
+    690,
+    850
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm"
+   ],
+   "blds": [
+    "LC2",
+    "LC4",
+    "LC5",
+    "LC1",
+    "SC3",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    640,
+    770,
+    860,
+    950
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm",
+    "Dorm_C2",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "EGR",
+    "LC5",
+    "LC2",
+    "LI",
+    "SC",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    660,
+    780,
+    870,
+    900
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "SC3",
+    "LC2",
+    "LC5",
+    "LC3",
+    "LC1",
+    "LI",
+    "SC",
+    "LC4",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    470,
+    480,
+    510,
+    550,
+    600,
+    690,
+    850
+   ]
+  }
+ ],
+ "PSO_1": [
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C5",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LC3",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    550,
+    710,
+    870
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C2",
+    "Green",
+    "Dorm_C5",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC2",
+    "LC5",
+    "LC4",
+    "SC3",
+    "EGR",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    520,
+    610,
+    780,
+    800,
+    850,
+    900
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC4",
+    "LC5",
+    "LI",
+    "LC2",
+    "SC"
+   ],
+   "deps": [
+    450,
+    550,
+    720,
+    870
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C5",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LC3",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    550,
+    690,
+    870
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C9",
+    "Green",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC1",
+    "LC2",
+    "LC5",
+    "EGR",
+    "LC4",
+    "LC3",
+    "LI",
+    "SC"
+   ],
+   "deps": [
+    450,
+    460,
+    630,
+    660,
+    670,
+    780,
+    860,
+    970
+   ]
+  }
+ ],
+ "ACO_1": [
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    520,
+    540,
+    550,
+    570,
+    760,
+    920
+   ]
+  },
+  {
+   "dorms": [
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    520,
+    540,
+    550,
+    780,
+    800
+   ]
+  },
+  {
+   "dorms": [
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    520,
+    540,
+    760,
+    920,
+    930
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Dorm_C1",
+    "Dorm",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    520,
+    540,
+    640,
+    740,
+    750,
+    760,
+    920
+   ]
+  },
+  {
+   "dorms": [
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    670,
+    760,
+    820
+   ]
+  }
+ ],
+ "RS_2": [
+  {
+   "dorms": [
+    "Green",
+    "Dorm",
+    "Dorm_C2"
+   ],
+   "blds": [
+    "EGR",
+    "LC4",
+    "SC",
+    "LC3",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    550,
+    720,
+    820,
+    940,
+    980
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Green",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC2",
+    "LI",
+    "SC",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    480,
+    520,
+    550,
+    570,
+    620,
+    810,
+    820
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LC5",
+    "SC3",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    570,
+    640,
+    660,
+    750,
+    790,
+    840,
+    970
+   ]
+  }
+ ],
+ "SA_2": [
+  {
+   "dorms": [
+    "Green",
+    "Dorm"
+   ],
+   "blds": [
+    "LI",
+    "SC3",
+    "EGR",
+    "LC1",
+    "SC"
+   ],
+   "deps": [
+    450,
+    550
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Green",
+    "Dorm"
+   ],
+   "blds": [
+    "LC5",
+    "LI",
+    "LC4",
+    "LC1",
+    "EGR",
+    "SC3",
+    "LC2",
+    "SC"
+   ],
+   "deps": [
+    450,
+    460,
+    490,
+    550
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C9",
+    "Dorm_C5",
+    "Green"
+   ],
+   "blds": [
+    "LC2",
+    "SC",
+    "LC4",
+    "LC5",
+    "LC3",
+    "LC1",
+    "LI",
+    "SC3",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    520,
+    540,
+    640,
+    760,
+    790,
+    880,
+    940
+   ]
+  }
+ ],
+ "GA_2": [
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "SC3",
+    "EGR",
+    "SC",
+    "LC1",
+    "LC3",
+    "LC4",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    550,
+    600,
+    780,
+    880
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC2",
+    "LC4",
+    "SC3",
+    "LI",
+    "LC5",
+    "LC3",
+    "SC"
+   ],
+   "deps": [
+    450,
+    520,
+    540,
+    630,
+    700,
+    780,
+    970
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "SC3",
+    "EGR",
+    "SC",
+    "LC1",
+    "LC3",
+    "LC4",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    550,
+    590,
+    780,
+    880
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "SC3",
+    "LC5",
+    "LC1",
+    "SC",
+    "LC3",
+    "LI",
+    "EGR",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    640,
+    770,
+    910
+   ]
+  }
+ ],
+ "PSO_2": [
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Green",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC3",
+    "LC5",
+    "LC4",
+    "SC3",
+    "EGR",
+    "SC",
+    "LI",
+    "LC2",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    550,
+    560,
+    570,
+    630,
+    870,
+    960
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C1",
+    "Green",
+    "Dorm_C5",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LC3",
+    "LC5",
+    "LC4",
+    "SC3",
+    "EGR",
+    "SC",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    550,
+    560,
+    570,
+    630,
+    870,
+    960
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC5",
+    "SC",
+    "LC2",
+    "LC4",
+    "SC3",
+    "LI",
+    "EGR",
+    "LC1",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    520,
+    550,
+    580,
+    690,
+    780,
+    980
+   ]
+  }
+ ],
+ "ACO_2": [
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    480,
+    540,
+    620,
+    630,
+    760
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    540,
+    620,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    540,
+    850,
+    940
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC4",
+    "LC5",
+    "LC2"
+   ],
+   "deps": [
+    450,
+    500,
+    540,
+    620,
+    630,
+    970
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC4",
+    "LC5",
+    "LC2"
+   ],
+   "deps": [
+    450,
+    650
+   ]
+  }
+ ],
+ "RS_3": [
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC4",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC2"
+   ],
+   "deps": [
+    450
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm",
+    "Dorm_C2"
+   ],
+   "blds": [
+    "LC1",
+    "LC4",
+    "LC3",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    550,
+    590,
+    680,
+    750,
+    840
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C5",
+    "Dorm_C2"
+   ],
+   "blds": [
+    "LI",
+    "LC5",
+    "SC"
+   ],
+   "deps": [
+    450,
+    470,
+    530,
+    620,
+    750,
+    770,
+    840
+   ]
+  }
+ ],
+ "SA_3": [
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C9",
+    "Dorm_C1",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "EGR",
+    "SC",
+    "LI",
+    "SC3",
+    "LC1",
+    "LC2",
+    "LC5",
+    "LC3",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    510,
+    530,
+    550,
+    630,
+    750,
+    780,
+    870
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Green",
+    "Dorm_C9",
+    "Dorm_C2"
+   ],
+   "blds": [
+    "SC",
+    "LC5",
+    "SC3",
+    "LC1",
+    "LC4",
+    "LI",
+    "LC2",
+    "EGR",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    520,
+    550,
+    630,
+    640,
+    760,
+    790,
+    870
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Green",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LC2"
+   ],
+   "deps": [
+    450
+   ]
+  }
+ ],
+ "GA_3": [
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C9",
+    "Green",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "SC3",
+    "LC5",
+    "LC4",
+    "LC1",
+    "LC2",
+    "EGR",
+    "SC",
+    "LI",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    510,
+    550,
+    610,
+    630,
+    640,
+    750,
+    920
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Green"
+   ],
+   "blds": [
+    "LC2",
+    "LC5",
+    "LC4",
+    "LC3",
+    "SC"
+   ],
+   "deps": [
+    450,
+    550,
+    560,
+    770
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C2",
+    "Green",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "SC",
+    "EGR",
+    "SC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    560,
+    610,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C5",
+    "Green",
+    "Dorm"
+   ],
+   "blds": [
+    "LC4",
+    "LC2",
+    "LC3",
+    "SC"
+   ],
+   "deps": [
+    450,
+    550,
+    560,
+    600,
+    770,
+    880
+   ]
+  }
+ ],
+ "PSO_3": [
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Green",
+    "Dorm_C1",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Dorm"
+   ],
+   "blds": [
+    "LC2",
+    "LC5",
+    "LC4",
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    510,
+    660,
+    750,
+    800,
+    830,
+    850,
+    940
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Green",
+    "Dorm"
+   ],
+   "blds": [
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC5",
+    "LC2",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    560,
+    610,
+    640,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LI",
+    "SC",
+    "LC1",
+    "LC2",
+    "LC5",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    550,
+    560,
+    610,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Green",
+    "Dorm"
+   ],
+   "blds": [
+    "LI",
+    "SC",
+    "LC3",
+    "EGR",
+    "SC3",
+    "LC5",
+    "LC2",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    560,
+    620,
+    640,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LI",
+    "SC",
+    "LC1",
+    "LC2",
+    "LC5",
+    "LC3",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    560,
+    610,
+    790
+   ]
+  }
+ ],
+ "ACO_3": [
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "LC4",
+    "LC5",
+    "LC2",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    520,
+    540,
+    640,
+    790,
+    820
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "SC3",
+    "EGR",
+    "LC4",
+    "LC5",
+    "LC2",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    540,
+    610,
+    790,
+    870,
+    880,
+    970
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "SC3",
+    "EGR",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    540,
+    640,
+    680,
+    790,
+    970
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "SC3",
+    "EGR",
+    "LC4",
+    "LC3",
+    "LC2",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    520,
+    540,
+    610,
+    820
+   ]
+  }
+ ],
+ "RS_4": [
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm"
+   ],
+   "blds": [
+    "LI",
+    "LC1",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    460,
+    530,
+    660
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C9",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC3",
+    "LC2",
+    "EGR",
+    "LI",
+    "SC"
+   ],
+   "deps": [
+    450,
+    510,
+    600,
+    650,
+    760,
+    850,
+    950
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C2"
+   ],
+   "blds": [
+    "SC",
+    "LC4",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    480,
+    550,
+    740,
+    840,
+    940
+   ]
+  },
+  {
+   "dorms": [
+    "Green"
+   ],
+   "blds": [
+    "LC3",
+    "SC",
+    "SC3"
+   ],
+   "deps": [
+    450,
+    530,
+    610,
+    750,
+    790,
+    910
+   ]
+  }
+ ],
+ "SA_4": [
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Dorm"
+   ],
+   "blds": [
+    "LC3",
+    "LC4",
+    "SC3",
+    "LI",
+    "SC"
+   ],
+   "deps": [
+    450,
+    550
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm",
+    "Green"
+   ],
+   "blds": [
+    "LC2",
+    "SC",
+    "SC3",
+    "LC4",
+    "LC3",
+    "LC5",
+    "LC1",
+    "LI",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    520,
+    640,
+    720,
+    790,
+    880,
+    970
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C2",
+    "Dorm_C9",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC2",
+    "LC1",
+    "EGR",
+    "LC4",
+    "SC3",
+    "LC5",
+    "LI",
+    "SC",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    530,
+    550
+   ]
+  }
+ ],
+ "GA_4": [
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C5",
+    "Green",
+    "Dorm_C2",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LI",
+    "LC1",
+    "LC2",
+    "LC5",
+    "LC4",
+    "EGR",
+    "SC",
+    "SC3",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    480,
+    550,
+    590,
+    630,
+    790,
+    850
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C5",
+    "Dorm_C2"
+   ],
+   "blds": [
+    "LC3",
+    "SC",
+    "LC2",
+    "LC1",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    550,
+    590,
+    630,
+    640,
+    650,
+    720,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C2",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "LC2",
+    "LC5",
+    "LC4",
+    "EGR",
+    "SC",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    480,
+    550,
+    580,
+    790,
+    850
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C9",
+    "Green",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC5",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    510,
+    530,
+    550,
+    630,
+    750,
+    880,
+    930
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C9",
+    "Green",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "EGR",
+    "LC3",
+    "LC4",
+    "LC2",
+    "SC",
+    "SC3",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    490,
+    540,
+    670,
+    730,
+    830,
+    860,
+    960
+   ]
+  }
+ ],
+ "PSO_4": [
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Green",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    520,
+    540,
+    550,
+    640,
+    810,
+    890,
+    970
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LC3",
+    "LC2",
+    "SC",
+    "LC4",
+    "EGR",
+    "SC3",
+    "LC5",
+    "LI"
+   ],
+   "deps": [
+    450,
+    460,
+    550,
+    590,
+    700,
+    720,
+    780,
+    840
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LC3",
+    "SC",
+    "LC5",
+    "LI",
+    "LC4",
+    "EGR",
+    "SC3",
+    "LC2"
+   ],
+   "deps": [
+    450,
+    460,
+    550,
+    720,
+    840
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "LC5",
+    "LC4",
+    "LC2",
+    "LC3",
+    "SC3",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    520,
+    550,
+    640,
+    810,
+    980
+   ]
+  }
+ ],
+ "ACO_4": [
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    630
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    520,
+    550
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    640,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    640
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    520,
+    550,
+    750,
+    840,
+    870,
+    930
+   ]
+  }
+ ],
+ "RS_5": [
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C2",
+    "Green",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC5",
+    "EGR",
+    "LI",
+    "SC"
+   ],
+   "deps": [
+    450,
+    610,
+    620,
+    680,
+    760,
+    870
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Green",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC3",
+    "LC4",
+    "LC2",
+    "LC1",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    470,
+    500,
+    550,
+    620,
+    690,
+    830
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C9",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC2",
+    "SC",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    580,
+    660,
+    830
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C2"
+   ],
+   "blds": [
+    "LC4",
+    "LC5",
+    "SC3",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    500,
+    520,
+    590,
+    620,
+    690,
+    740
+   ]
+  }
+ ],
+ "SA_5": [
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Green"
+   ],
+   "blds": [
+    "EGR",
+    "LC2",
+    "LC4",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    550
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Green",
+    "Dorm_C5",
+    "Dorm_C1",
+    "Dorm_C9",
+    "Dorm_C2"
+   ],
+   "blds": [
+    "EGR",
+    "LC3",
+    "LC2",
+    "LI",
+    "LC4",
+    "SC3",
+    "SC"
+   ],
+   "deps": [
+    450,
+    540,
+    560
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LI",
+    "LC5",
+    "SC",
+    "SC3",
+    "EGR",
+    "LC1",
+    "LC4",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    550
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C1",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LI",
+    "SC",
+    "LC2",
+    "LC4",
+    "SC3",
+    "LC5",
+    "LC3",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    520,
+    640,
+    760,
+    790,
+    880,
+    950
+   ]
+  }
+ ],
+ "GA_5": [
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C9",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LC2",
+    "LC5",
+    "SC",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    480,
+    540,
+    630,
+    720
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "EGR",
+    "SC3",
+    "LC3",
+    "SC",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    540,
+    570
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C9",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LI",
+    "LC3",
+    "SC",
+    "LC5",
+    "EGR",
+    "SC3"
+   ],
+   "deps": [
+    450,
+    550,
+    610,
+    840,
+    850,
+    950
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LI",
+    "LC1",
+    "EGR",
+    "LC5",
+    "LC2",
+    "LC4",
+    "LC3",
+    "SC",
+    "SC3"
+   ],
+   "deps": [
+    450,
+    470,
+    520,
+    560,
+    610,
+    700,
+    780
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "EGR",
+    "SC3",
+    "LC3",
+    "SC",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    540,
+    570
+   ]
+  }
+ ],
+ "PSO_5": [
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    520,
+    550,
+    800
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    510,
+    550,
+    820
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Green"
+   ],
+   "blds": [
+    "LC2",
+    "LC5",
+    "LC3",
+    "SC3",
+    "EGR",
+    "LC4",
+    "SC",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    490,
+    540,
+    630,
+    700,
+    770
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC2",
+    "LC5",
+    "LI",
+    "LC1",
+    "SC3",
+    "LC3",
+    "EGR",
+    "SC",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    540,
+    640,
+    780
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC2",
+    "LC5",
+    "LI",
+    "LC1",
+    "SC3",
+    "LC3",
+    "SC",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    630,
+    700,
+    780,
+    880
+   ]
+  }
+ ],
+ "ACO_5": [
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC4",
+    "LC3",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    520,
+    540,
+    740,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC2",
+    "LC3",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    520,
+    540,
+    810
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC2",
+    "LC5",
+    "LC4",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    540,
+    600,
+    880
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC2",
+    "LC3",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    480,
+    540,
+    600,
+    640,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC4",
+    "LC3",
+    "LC2",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    510,
+    540,
+    740,
+    790
+   ]
+  }
+ ],
+ "RS_6": [
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C2"
+   ],
+   "blds": [
+    "LC4",
+    "LI",
+    "SC3",
+    "SC",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    590,
+    710,
+    760,
+    940
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Dorm_C1",
+    "Dorm"
+   ],
+   "blds": [
+    "EGR",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    600,
+    790,
+    880,
+    890
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C2",
+    "Dorm"
+   ],
+   "blds": [
+    "SC",
+    "LI",
+    "LC3",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    550,
+    600,
+    790,
+    960
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "SC",
+    "SC3",
+    "LC5",
+    "LC1",
+    "LC2"
+   ],
+   "deps": [
+    450,
+    500,
+    540,
+    580,
+    700,
+    760,
+    820,
+    910
+   ]
+  }
+ ],
+ "SA_6": [
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Dorm_C9",
+    "Dorm_C2",
+    "Green",
+    "Dorm_C1",
+    "Dorm"
+   ],
+   "blds": [
+    "LC1",
+    "LC4",
+    "LC2",
+    "LC3",
+    "SC3",
+    "LC5",
+    "SC"
+   ],
+   "deps": [
+    450,
+    530,
+    550,
+    790,
+    870,
+    960
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Green",
+    "Dorm_C2",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "SC",
+    "SC3",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    550
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C2",
+    "Dorm",
+    "Green",
+    "Dorm_C1",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC2",
+    "LC4",
+    "LC5",
+    "EGR",
+    "LC1",
+    "LI",
+    "SC3",
+    "LC3",
+    "SC"
+   ],
+   "deps": [
+    450,
+    490,
+    520,
+    550,
+    630,
+    750,
+    780
+   ]
+  }
+ ],
+ "GA_6": [
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C9",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Green"
+   ],
+   "blds": [
+    "EGR",
+    "SC3",
+    "LC2",
+    "LC3",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    550,
+    640,
+    680,
+    730,
+    860,
+    920,
+    980
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm_C9",
+    "Dorm",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LI",
+    "SC",
+    "LC5",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    550,
+    640,
+    730,
+    870
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm",
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LI",
+    "SC",
+    "LC4",
+    "SC3",
+    "EGR",
+    "LC2",
+    "LC3",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    540,
+    680,
+    770,
+    790,
+    890,
+    950,
+    980
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Green",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LC2",
+    "LC4",
+    "EGR",
+    "SC",
+    "LC3",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    520,
+    530,
+    630,
+    750
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C9",
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LI",
+    "SC",
+    "LC1",
+    "EGR",
+    "LC4",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    470,
+    550,
+    640,
+    730,
+    880,
+    910,
+    980
+   ]
+  }
+ ],
+ "PSO_6": [
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC2",
+    "LI",
+    "LC3",
+    "SC",
+    "SC3",
+    "LC4",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    490,
+    620,
+    740,
+    790,
+    850
+   ]
+  },
+  {
+   "dorms": [
+    "Green"
+   ],
+   "blds": [
+    "LI",
+    "LC1",
+    "LC3",
+    "LC4",
+    "EGR",
+    "SC",
+    "LC2"
+   ],
+   "deps": [
+    450,
+    480,
+    550,
+    790,
+    900,
+    960
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LI",
+    "SC",
+    "LC1",
+    "SC3",
+    "EGR",
+    "LC2",
+    "LC3",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    540,
+    680,
+    770,
+    870,
+    950,
+    960
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C5",
+    "Green"
+   ],
+   "blds": [
+    "EGR",
+    "LC5",
+    "SC"
+   ],
+   "deps": [
+    450,
+    500,
+    520,
+    710,
+    720,
+    820,
+    900,
+    970
+   ]
+  }
+ ],
+ "ACO_6": [
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "SC3",
+    "EGR",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    500,
+    550,
+    700,
+    740,
+    770,
+    790,
+    900
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    640,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Dorm"
+   ],
+   "blds": [
+    "LC5",
+    "LC2",
+    "LC3",
+    "LC4",
+    "SC3",
+    "EGR",
+    "SC",
+    "LI",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    510,
+    550,
+    640,
+    720
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Dorm"
+   ],
+   "blds": [
+    "LC5",
+    "LC4",
+    "SC3",
+    "LC3",
+    "LC2",
+    "SC",
+    "LI",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    550,
+    640,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Dorm_C1",
+    "Dorm"
+   ],
+   "blds": [
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4",
+    "SC3",
+    "EGR",
+    "SC",
+    "LI",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    550,
+    560,
+    790,
+    910,
+    960
+   ]
+  }
+ ],
+ "RS_7": [
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm"
+   ],
+   "blds": [
+    "SC",
+    "LC1",
+    "LC3",
+    "LC4",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    460,
+    550,
+    590,
+    630,
+    700,
+    810,
+    960
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Green"
+   ],
+   "blds": [
+    "LC3",
+    "LC2",
+    "SC"
+   ],
+   "deps": [
+    450,
+    540,
+    560,
+    790,
+    820
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC2",
+    "LI",
+    "LC4",
+    "EGR",
+    "SC3"
+   ],
+   "deps": [
+    450,
+    540,
+    880
+   ]
+  }
+ ],
+ "SA_7": [
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Dorm_C9",
+    "Dorm_C1",
+    "Green",
+    "Dorm_C2",
+    "Dorm"
+   ],
+   "blds": [
+    "SC3",
+    "LC1",
+    "SC",
+    "EGR",
+    "LC2",
+    "LI",
+    "LC3",
+    "LC4",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    510,
+    550,
+    630,
+    780,
+    870
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Green",
+    "Dorm_C9",
+    "Dorm_C2"
+   ],
+   "blds": [
+    "SC3",
+    "LC4",
+    "LC3",
+    "LI",
+    "SC",
+    "LC2",
+    "LC5",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    530,
+    550,
+    640,
+    740,
+    970
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C1",
+    "Dorm_C5",
+    "Dorm",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LC2",
+    "LC4",
+    "SC",
+    "LC3",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    550
+   ]
+  }
+ ],
+ "GA_7": [
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C9",
+    "Dorm"
+   ],
+   "blds": [
+    "LI",
+    "EGR",
+    "SC",
+    "LC5",
+    "LC2",
+    "LC1",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    510,
+    550,
+    780,
+    910
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LC1",
+    "EGR",
+    "LC2",
+    "LC5",
+    "LC4",
+    "SC3",
+    "LI",
+    "SC"
+   ],
+   "deps": [
+    450,
+    550,
+    570,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C5",
+    "Green"
+   ],
+   "blds": [
+    "LC5",
+    "EGR",
+    "SC",
+    "LC3",
+    "LC2",
+    "LC1",
+    "LI",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    630
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC5",
+    "LC3",
+    "LI",
+    "EGR",
+    "SC3",
+    "LC4",
+    "SC"
+   ],
+   "deps": [
+    450,
+    480,
+    540,
+    620,
+    700,
+    780,
+    840,
+    920
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LI",
+    "EGR",
+    "LC3",
+    "SC",
+    "LC2",
+    "LC1",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    630
+   ]
+  }
+ ],
+ "PSO_7": [
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C2",
+    "Green"
+   ],
+   "blds": [
+    "LC5",
+    "LC3",
+    "LC2",
+    "LC4",
+    "SC3",
+    "EGR",
+    "LI",
+    "SC",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    510,
+    550,
+    600,
+    770,
+    820
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm_C5",
+    "Green",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LI",
+    "LC3",
+    "SC3",
+    "EGR",
+    "SC",
+    "LC2",
+    "LC1",
+    "LC4",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    470,
+    530,
+    630,
+    780,
+    910,
+    930,
+    970
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Green",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LI",
+    "EGR",
+    "LC4",
+    "SC",
+    "SC3",
+    "LC2",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    510,
+    550,
+    900
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Green",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LI",
+    "EGR",
+    "LC4",
+    "SC",
+    "LC3",
+    "LC2",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    510,
+    550,
+    900
+   ]
+  }
+ ],
+ "ACO_7": [
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "SC3",
+    "EGR",
+    "LC4",
+    "LC2",
+    "LC5",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    580,
+    670
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "LC4",
+    "LC5",
+    "LC3",
+    "LC2"
+   ],
+   "deps": [
+    450,
+    510,
+    520,
+    550,
+    580,
+    640,
+    840
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "SC3",
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    550,
+    610,
+    640,
+    840
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "SC3",
+    "EGR",
+    "LC4",
+    "LC5",
+    "LC2",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    510,
+    550,
+    610,
+    690,
+    790,
+    810
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "SC3",
+    "EGR",
+    "LC4",
+    "LC2",
+    "LC5",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    550,
+    670,
+    690,
+    720,
+    730
+   ]
+  }
+ ],
+ "RS_8": [
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C2",
+    "Dorm"
+   ],
+   "blds": [
+    "SC",
+    "LC2",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    530,
+    650,
+    790,
+    840,
+    850,
+    950
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1"
+   ],
+   "blds": [
+    "EGR",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    520,
+    530,
+    670,
+    700,
+    780,
+    820
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Green",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "EGR",
+    "LI",
+    "SC",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    570
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C5",
+    "Dorm_C2"
+   ],
+   "blds": [
+    "SC3",
+    "SC"
+   ],
+   "deps": [
+    450,
+    550,
+    610,
+    650,
+    740,
+    820,
+    920
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm",
+    "Green",
+    "Dorm_C2"
+   ],
+   "blds": [
+    "SC",
+    "LI",
+    "SC3",
+    "EGR",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    500,
+    770,
+    790,
+    820,
+    970
+   ]
+  }
+ ],
+ "SA_8": [
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC1",
+    "SC3",
+    "LC4",
+    "LC5",
+    "LC3",
+    "SC",
+    "LI",
+    "LC2",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    550,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm"
+   ],
+   "blds": [
+    "SC",
+    "EGR",
+    "LC4",
+    "SC3",
+    "LC2",
+    "LC3",
+    "LC5",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    520,
+    550
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Green",
+    "Dorm_C2",
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm"
+   ],
+   "blds": [
+    "SC",
+    "LI",
+    "LC5",
+    "SC3",
+    "EGR",
+    "LC1",
+    "LC2",
+    "LC4",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    520,
+    630,
+    760,
+    780,
+    870,
+    960
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C1",
+    "Dorm_C9",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC3",
+    "SC",
+    "LI",
+    "SC3"
+   ],
+   "deps": [
+    450,
+    460,
+    550
+   ]
+  }
+ ],
+ "GA_8": [
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Green",
+    "Dorm_C9",
+    "Dorm"
+   ],
+   "blds": [
+    "LC1",
+    "LC4",
+    "LC5",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    490,
+    520,
+    620,
+    700,
+    720,
+    790,
+    870
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC2",
+    "LC4",
+    "EGR",
+    "LC5",
+    "SC",
+    "SC3",
+    "LI",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    460,
+    490,
+    550,
+    760
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC2",
+    "LC4",
+    "EGR",
+    "LC5",
+    "SC",
+    "SC3",
+    "LI",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    460,
+    490,
+    550,
+    780
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC2",
+    "LC4",
+    "EGR",
+    "SC",
+    "LI",
+    "SC3",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    470,
+    490,
+    550,
+    640,
+    770
+   ]
+  }
+ ],
+ "PSO_8": [
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C2",
+    "Green",
+    "Dorm_C9",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LI",
+    "SC3",
+    "EGR",
+    "SC",
+    "LC3",
+    "LC4",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    490,
+    550,
+    590,
+    750,
+    800
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C2",
+    "Green",
+    "Dorm_C9",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LI",
+    "SC3",
+    "EGR",
+    "SC",
+    "LC3",
+    "LC4",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    490,
+    550,
+    590,
+    760,
+    800
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC3",
+    "EGR",
+    "SC",
+    "LC3",
+    "LC2",
+    "LC4",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    480,
+    550,
+    590,
+    630,
+    750,
+    780
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC3",
+    "LC2",
+    "LC5",
+    "LC4",
+    "SC3",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    550,
+    570,
+    610,
+    760,
+    780
+   ]
+  }
+ ],
+ "ACO_8": [
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LC3",
+    "LC4",
+    "LC5",
+    "LC2",
+    "SC3",
+    "EGR",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    550,
+    610,
+    770,
+    970
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LC3",
+    "LC4",
+    "LC5",
+    "LC2",
+    "SC3",
+    "EGR",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    640
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LC3",
+    "LC4",
+    "LC5",
+    "LC2",
+    "SC3",
+    "EGR",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    520,
+    550
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LC3",
+    "LC4",
+    "LC5",
+    "LC2",
+    "SC3",
+    "EGR",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    550,
+    870
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LC3",
+    "LC4",
+    "LC5",
+    "LC2",
+    "SC3",
+    "EGR",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    520,
+    550,
+    790
+   ]
+  }
+ ],
+ "RS_9": [
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C5",
+    "Dorm"
+   ],
+   "blds": [
+    "EGR",
+    "SC",
+    "LC4",
+    "LI"
+   ],
+   "deps": [
+    450,
+    490,
+    520,
+    620,
+    760,
+    950,
+    980
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C1",
+    "Dorm_C9",
+    "Dorm"
+   ],
+   "blds": [
+    "LC4",
+    "LC3",
+    "LC5",
+    "LC1"
+   ],
+   "deps": [
+    450,
+    540,
+    730,
+    760,
+    810,
+    980
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C1"
+   ],
+   "blds": [
+    "LC4",
+    "LC2",
+    "SC3",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    480,
+    510,
+    740,
+    860
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Green",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LC2",
+    "LC3",
+    "LC1",
+    "LI",
+    "LC5",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    530,
+    640,
+    680,
+    710,
+    780,
+    860,
+    890
+   ]
+  }
+ ],
+ "SA_9": [
+  {
+   "dorms": [
+    "Dorm_C1",
+    "Dorm_C5",
+    "Dorm",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LC3",
+    "SC",
+    "SC3",
+    "EGR",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    550,
+    960
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm_C2",
+    "Dorm"
+   ],
+   "blds": [
+    "EGR",
+    "LC5",
+    "LC2",
+    "LC4",
+    "SC3",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    550,
+    610,
+    790,
+    920
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm",
+    "Dorm_C9",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LI",
+    "SC",
+    "LC4",
+    "LC5",
+    "LC3",
+    "LC2",
+    "SC3",
+    "LC1",
+    "EGR"
+   ],
+   "deps": [
+    450,
+    520,
+    540,
+    640,
+    760,
+    790,
+    800,
+    880
+   ]
+  }
+ ],
+ "GA_9": [
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    550,
+    700,
+    880,
+    930
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LC2",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC1",
+    "LC3",
+    "LC5",
+    "LC4"
+   ],
+   "deps": [
+    450,
+    470,
+    530,
+    630,
+    650,
+    710,
+    760,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C2",
+    "Dorm",
+    "Dorm_C1",
+    "Green",
+    "Dorm_C9",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC3",
+    "LI",
+    "LC4",
+    "EGR",
+    "SC3",
+    "LC1",
+    "LC2",
+    "LC5",
+    "SC"
+   ],
+   "deps": [
+    450,
+    510,
+    610,
+    650,
+    760,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C9",
+    "Dorm_C1",
+    "Dorm_C5"
+   ],
+   "blds": [
+    "LC3",
+    "LI",
+    "LC4",
+    "EGR",
+    "SC3",
+    "LC1",
+    "LC2",
+    "LC5",
+    "SC"
+   ],
+   "deps": [
+    450,
+    530,
+    610,
+    650,
+    770,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm_C9",
+    "Dorm"
+   ],
+   "blds": [
+    "LC4",
+    "LC3",
+    "SC"
+   ],
+   "deps": [
+    450,
+    550,
+    710,
+    860,
+    890,
+    910,
+    970
+   ]
+  }
+ ],
+ "PSO_9": [
+  {
+   "dorms": [
+    "Dorm_C5",
+    "Dorm_C2",
+    "Dorm_C9",
+    "Dorm_C1",
+    "Green"
+   ],
+   "blds": [
+    "LC3",
+    "LC2",
+    "SC",
+    "LC1",
+    "EGR",
+    "SC3"
+   ],
+   "deps": [
+    450,
+    460,
+    550,
+    620,
+    760,
+    910
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LC3",
+    "EGR",
+    "LC4",
+    "LC5",
+    "SC3",
+    "LC1",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    550,
+    620,
+    670,
+    680,
+    730,
+    900,
+    950
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC2",
+    "SC",
+    "LC1",
+    "LC4",
+    "LC5"
+   ],
+   "deps": [
+    450,
+    510,
+    610,
+    710,
+    760,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Green",
+    "Dorm",
+    "Dorm_C9"
+   ],
+   "blds": [
+    "LC3",
+    "EGR",
+    "LC4",
+    "LC5",
+    "SC3",
+    "LC1",
+    "SC",
+    "LI"
+   ],
+   "deps": [
+    450,
+    550,
+    620,
+    670,
+    680,
+    730,
+    900,
+    950
+   ]
+  }
+ ],
+ "ACO_9": [
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "SC3",
+    "LC4",
+    "LC5",
+    "LC2",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC4",
+    "LC5",
+    "LC2",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    550,
+    640
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC4",
+    "LC5",
+    "LC2",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    550,
+    790
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "EGR",
+    "SC3",
+    "LC4",
+    "LC5",
+    "LC2",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    520,
+    550,
+    680,
+    690,
+    730,
+    880
+   ]
+  },
+  {
+   "dorms": [
+    "Dorm",
+    "Dorm_C1",
+    "Dorm_C2",
+    "Dorm_C5",
+    "Dorm_C9",
+    "Green"
+   ],
+   "blds": [
+    "LC1",
+    "LI",
+    "SC",
+    "SC3",
+    "LC4",
+    "LC5",
+    "LC2",
+    "LC3"
+   ],
+   "deps": [
+    450,
+    550
+   ]
+  }
+ ]
+}
