@@ -35,7 +35,7 @@ def holm(pvals):
 
 
 def main():
-    folder = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / "experiment_depot_free_departures"
+    folder = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / "experiment_depot_routing_only"
     runs = pd.read_csv(folder / "runs.csv")
     table = runs.pivot(index="seed", columns="algo", values="Z")       # rows = seed, columns = algorithm
 

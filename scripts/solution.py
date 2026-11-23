@@ -1,15 +1,16 @@
 """Solution format shared by every algorithm.
 
-A solution is a list of 3-5 routes. Each route is a dict:
+A solution is a list of 5 routes. Each route is a dict:
     {"dorms": [dorm stop ids in visiting order],
      "blds":  [building ids in visiting order],     # the bus visits all dorms first, then the buildings
-     "deps":  [departure times, minutes after midnight, sorted]}
+     "deps":  [departure times, minutes after midnight]}   # always DEPS: every 10 min 07:30-16:20 (not searched)
 Example:
-    {"dorms": ["Dorm", "Dorm_C1"], "blds": ["LC5", "LC4", "SC3"], "deps": [450, 530, 620, 780]}
+    {"dorms": ["Dorm", "Dorm_C2"], "blds": ["LC5", "LC4", "SC3"], "deps": [450, 460, ..., 980]}
 
+The algorithms choose only "dorms" and "blds" (which points, in which order).
 Rules (C1-C4 in docs/problem_definition.md):
-    C1  3 <= number of routes <= 5
-    C2  departures on the 10-minute grid between 07:30 and 16:20, first one at 07:30, at most K_MAX
+    C1  5 routes
+    C2  departures = DEPS (every 10 min 07:30-16:20)
     C3  every building is on at least one route
     C4  every dorm stop is on at least one route
     and every route has at least one dorm stop and one building, no point twice in the same route.
@@ -18,7 +19,7 @@ import copy
 
 import numpy as np
 
-from model import FIXED_DEPS, GRID, K_MAX, R_MAX, R_MIN, SLOTS, T_FIRST, T_LAST
+from model import DEPS, R_MAX, R_MIN
 
 
 def route_km(route, data):
@@ -39,13 +40,8 @@ def problems(sol, data):
             out.append(f"route {k}: point repeated")
         if any(p not in data.dorms for p in r["dorms"]) or any(p not in data.blds for p in r["blds"]):
             out.append(f"route {k}: unknown point")
-        d = r["deps"]
-        if FIXED_DEPS:                                   # fixed-headway version: departures are given
-            if d != FIXED_DEPS:
-                out.append(f"C2: route {k} departures must be every 10 min")
-        elif not d or d[0] != T_FIRST or d != sorted(set(d)) or len(d) > K_MAX \
-                or any(t not in SLOTS for t in d):
-            out.append(f"C2: route {k} departures {d}")
+        if r["deps"] != DEPS:
+            out.append(f"C2: route {k} departures must be every 10 min 07:30-16:20")
     covered = {p for r in sol for p in r["blds"]}
     out += [f"C3: {b} has no route" for b in data.blds if b not in covered]
     covered = {p for r in sol for p in r["dorms"]}
@@ -71,18 +67,6 @@ def _cheapest_insert(sol, p, part, data):
     sol[k][part].insert(pos, p)
 
 
-def fix_deps(deps, rng):
-    """Snap to the grid, keep 07:30, drop duplicates, at most K_MAX (extra ones dropped at random)."""
-    if FIXED_DEPS:                                       # fixed-headway version: always the same departures
-        return list(FIXED_DEPS)
-    snapped = {min(max(T_FIRST + GRID * round((t - T_FIRST) / GRID), T_FIRST), T_LAST) for t in deps}
-    snapped.add(T_FIRST)
-    rest = sorted(snapped - {T_FIRST})
-    if len(rest) > K_MAX - 1:
-        rest = sorted(rng.choice(rest, K_MAX - 1, replace=False).tolist())
-    return [T_FIRST] + [int(t) for t in rest]
-
-
 def repair(sol, data, rng):
     """Return a valid copy of sol, changing as little as possible."""
     sol = copy.deepcopy(sol)
@@ -90,7 +74,7 @@ def repair(sol, data, rng):
     while len(sol) > R_MAX:
         sol.pop(int(rng.integers(len(sol))))
     while len(sol) < R_MIN:
-        sol.append({"dorms": [str(rng.choice(data.dorms))], "blds": [str(rng.choice(data.blds))], "deps": [T_FIRST]})
+        sol.append({"dorms": [str(rng.choice(data.dorms))], "blds": [str(rng.choice(data.blds))], "deps": list(DEPS)})
     # each route: known points, no repeats, at least one dorm and one building
     for r in sol:
         r["dorms"] = list(dict.fromkeys(p for p in r["dorms"] if p in data.dorms))
@@ -99,7 +83,7 @@ def repair(sol, data, rng):
             r["dorms"] = [str(rng.choice(data.dorms))]
         if not r["blds"]:
             r["blds"] = [str(rng.choice(data.blds))]
-        r["deps"] = fix_deps(r["deps"], rng)
+        r["deps"] = list(DEPS)
     # C3, C4: every point on some route, inserted where it adds the least distance
     for part, pts in (("dorms", data.dorms), ("blds", data.blds)):
         for p in pts:
@@ -109,9 +93,9 @@ def repair(sol, data, rng):
 
 
 def random_solution(data, rng):
-    """Random valid solution: random route count, points spread over routes, random departures."""
-    R = int(rng.integers(R_MIN, R_MAX + 1))
-    sol = [{"dorms": [], "blds": [], "deps": []} for _ in range(R)]
+    """Random valid solution: 5 routes, every point spread over the routes in random order, fixed departures."""
+    R = R_MIN
+    sol = [{"dorms": [], "blds": [], "deps": list(DEPS)} for _ in range(R)]
     for part, pts in (("dorms", data.dorms), ("blds", data.blds)):
         pts = list(rng.permutation(pts))
         for i, p in enumerate(pts):                    # every point once, spread round-robin
@@ -120,9 +104,6 @@ def random_solution(data, rng):
             for p in pts:
                 if p not in r[part] and rng.random() < 0.15:
                     r[part].insert(int(rng.integers(len(r[part]) + 1)), str(p))
-    for r in sol:
-        k = int(rng.integers(1, K_MAX + 1))
-        r["deps"] = [T_FIRST] + sorted(rng.choice(SLOTS[1:], k - 1, replace=False).tolist())
     return repair(sol, data, rng)
 
 
@@ -130,6 +111,5 @@ def to_text(sol):
     """Readable one-line-per-route description."""
     lines = []
     for k, r in enumerate(sol):
-        deps = ", ".join(f"{t // 60:02d}:{t % 60:02d}" for t in r["deps"])
-        lines.append(f"route {k + 1}: {' -> '.join(r['dorms'])} | {' -> '.join(r['blds'])}   departs {deps}")
+        lines.append(f"route {k + 1}: {' -> '.join(r['dorms'])} | {' -> '.join(r['blds'])}")
     return "\n".join(lines)

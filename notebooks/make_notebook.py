@@ -751,21 +751,20 @@ M("""
 M("""
 ## ขั้นที่ 9: Z ของตารางเก่า
 
-    Z = λ1 · (L + 0.5 · E / 60) / N + λ2 · (B − B_min) / (B_old − B_min)
+    Z = λ1 · (L + 0.5 · E / 60) / N + λ2 · D / D_old
 
-รอเกิน 1 ชั่วโมงนับเท่ากับสายครึ่งครั้ง ตารางเก่ามี B = B_old พจน์รอบรถจึงเท่ากับ 1 พอดี ระบบใหม่ต้องได้ Z ต่ำกว่าค่านี้
-
-น้ำหนัก λ1 = 0.7, λ2 = 0.3 หมายความว่ารถ 1 รอบแลกกับคนสายประมาณ 12 คน (≈ 27.4 × 0.3 / 0.7)
-ดูเหตุผลในข้อ 6.1 ของ `docs/problem_definition.md`
+- D = กิโลเมตรถนนที่รถวิ่งรวมต่อวัน, D_old = ของตารางเก่า = 204 รอบ × ความยาว 1 วงของแต่ละสาย × 1.35 (ระยะถนน)
+- รอเกิน 1 ชั่วโมงนับเท่ากับสายครึ่งครั้ง ตารางเก่ามี D = D_old พจน์ระยะทางจึงเท่ากับ 1 พอดี ระบบใหม่ต้องได้ Z ต่ำกว่าค่านี้
+- น้ำหนัก λ1 = 0.7, λ2 = 0.3 (ดูเหตุผลในข้อ 6.1 ของ `docs/problem_definition.md`)
 """)
 K('''
 print("▶ ขั้นที่ 9: คำนวณ Z ของตารางเก่า")
-lam1, lam2 = 0.7, 0.3            # 1 bus round = about 12 late students (docs 6.1)
+lam1, lam2 = 0.7, 0.3
 L_norm = (old_late.mean() * N + 0.5 * old_E.mean() / 60) / N
-B_norm = (B_old - B_min) / (B_old - B_min)
-Z_old = lam1 * L_norm + lam2 * B_norm
-print(f"   N = {N}, B_min = {B_min}, B_old = {B_old}")
-print(f"   Z_old = {lam1} x {L_norm:.3f} + {lam2} x {B_norm:.0f} = {Z_old:.3f}")
+D_norm = 1.0                     # the old timetable drives exactly D_old
+Z_old = lam1 * L_norm + lam2 * D_norm
+print(f"   N = {N}, B_old = {B_old} รอบ/วัน")
+print(f"   Z_old = {lam1} x {L_norm:.3f} + {lam2} x {D_norm:.0f} = {Z_old:.3f}")
 ''')
 
 import ast as _ast
@@ -785,7 +784,8 @@ def src(file, names=None, drop=("ROOT",)):
         name = getattr(node, "name", None)
         if name is None and isinstance(node, _ast.Assign):
             tg = node.targets[0]
-            name = tg.id if isinstance(tg, _ast.Name) else (tg.elts[0].id if isinstance(tg, _ast.Tuple) else None)
+            first = tg.elts[0] if isinstance(tg, _ast.Tuple) else tg
+            name = first.id if isinstance(first, _ast.Name) else None
         if name in drop:
             continue
         if names is not None and name not in names:
@@ -802,11 +802,11 @@ M("""
 
 ส่วนนี้คือหัวใจของโปรเจกต์ ทุกอัลกอริทึม (GA, PSO, SA, ACO) จะใช้โค้ดชุดนี้ร่วมกัน
 
-- **solution** = สาย 3–5 สาย แต่ละสายมีลำดับจุด (หอก่อน แล้วค่อยตึก) และเวลาออก
-- ทุกสายออกจากจุดพักรถศูนย์ประชุม วิ่งเปล่าไปหอแรก และวิ่งเปล่ากลับมาจอดที่ศูนย์ประชุม (C9)
-- เวลาออกมี 2 แบบ: **แบบ A** อัลกอริทึมเลือกเอง, **แบบ B** ออกทุก 10 นาทีตายตัว (ตั้ง `UNIFLOW_HEADWAY=10` ก่อนโหลด `model.py`)
-  notebook นี้รันแบบ A ส่วนผลของแบบ B อ่านจากโฟลเดอร์ผลในขั้นที่ 11.5
-- **ตัวจำลอง** รับ solution แล้วคืนค่า L (คนสาย), B (รอบรถต่อวัน) และ Z
+- **solution** = 5 สาย แต่ละสายคือลำดับจุด (หอก่อน แล้วค่อยตึก) **อัลกอริทึมเลือกแค่ส่วนนี้**
+- ล็อกเหมือนกันทุกคำตอบ: ทุกสายออกจากจุดพักรถศูนย์ประชุมทุก 10 นาที 07:30–16:20, สายละ 6 คัน,
+  ปกติรอบละ 1 คัน รอบที่คนเยอะปล่อยรถว่างของสายนั้นเพิ่ม, รถเต็มต้องรอคันหลัง
+- รถวิ่งเปล่าจากศูนย์ประชุมไปหอแรก และวิ่งเปล่ากลับมาจอดที่ศูนย์ประชุมทุกรอบ (C9)
+- **ตัวจำลอง** รับ solution แล้วคืนค่า L (คนสาย), E (รอเกิน), B (คัน-รอบต่อวัน), D (กม. ต่อวัน) และ Z
 
 โค้ดชุดเดียวกันอยู่ใน `scripts/model.py`, `scripts/solution.py`, `scripts/simulate.py` และ `scripts/test_simulate.py`
 (เซลล์ด้านล่างดึงโค้ดมาจากไฟล์เหล่านี้ตอนสร้าง notebook จึงตรงกันทุกบรรทัด)
@@ -820,17 +820,17 @@ K("import os\nfrom dataclasses import dataclass, field\n\n" + src("model.py") + 
 
 print("▶ ขั้นที่ 10.1: โหลดข้อมูลของระบบใหม่ ...")
 data = load_data()
-print(f"   {len(data.dorms)} ป้ายหอ, {len(data.blds)} ตึก, N = {data.N}, B_min = {data.B_min}, B_old = {B_OLD}")
+print(f"   {len(data.dorms)} ป้ายหอ, {len(data.blds)} ตึก, N = {data.N}, D_old = {D_OLD} กม. ต่อวัน, {len(DEPS)} รอบต่อสาย")
 ''')
 
 M("""
 ### 10.2 รูปแบบ solution
 
 ```
-solution = [ สาย1, สาย2, …, สายR ]        R = 3–5
-สาย r   = { "dorms": ["Dorm", "Dorm_C1"],          ← ป้ายหอตามลำดับ
-            "blds":  ["LC5", "LC4", "SC3"],        ← ตึกตามลำดับ (รถผ่านหอครบแล้วค่อยไปตึก)
-            "deps":  [450, 530, 620, 780] }         ← เวลาออก (นาทีนับจากเที่ยงคืน) 450 = 07:30
+solution = [ สาย1, สาย2, สาย3, สาย4, สาย5 ]
+สาย r   = { "dorms": ["Dorm", "Dorm_C2"],          ← ป้ายหอตามลำดับ        (อัลกอริทึมเลือก)
+            "blds":  ["LC5", "LC4", "SC3"],        ← ตึกตามลำดับ          (อัลกอริทึมเลือก)
+            "deps":  [450, 460, …, 980] }          ← ทุก 10 นาที 07:30–16:20 (ล็อก ไม่ได้เลือก)
 ```
 
 ฟังก์ชันที่ทุกอัลกอริทึมใช้ร่วมกัน:
@@ -838,7 +838,7 @@ solution = [ สาย1, สาย2, …, สายR ]        R = 3–5
 | ฟังก์ชัน | ทำอะไร |
 |---|---|
 | `problems(sol)` / `is_valid(sol)` | ตรวจ C1–C4 แล้วบอกว่าผิดข้อไหน |
-| `repair(sol)` | ซ่อมให้ถูกเงื่อนไข เช่น จำนวนสาย, เวลาออกให้ลง grid, จุดที่ไม่มีสายผ่านจะถูกแทรกในตำแหน่งที่เพิ่มระยะน้อยที่สุด |
+| `repair(sol)` | ซ่อมให้ถูกเงื่อนไข: 5 สาย, เวลาออกตามตาราง, จุดที่ไม่มีสายผ่านถูกแทรกในตำแหน่งที่เพิ่มระยะน้อยที่สุด |
 | `random_solution()` | สุ่ม solution ที่ถูกเงื่อนไข (ใช้เป็นจุดเริ่มของอัลกอริทึม) |
 | `to_text(sol)` | แสดง solution ให้อ่านง่าย |
 """)
@@ -974,7 +974,7 @@ M("""
 | **SA** | ทำ move ทีละครั้ง ถ้าแย่ลงยังรับได้ด้วยความน่าจะเป็น e^(−ΔZ/T) และค่อย ๆ ลด T |
 | **GA** | chromosome = solution ทั้งชุด, crossover = ลูกได้สายทั้งสายจากพ่อและแม่, mutation = 1 move |
 | **PSO** | particle คัดลอกสายจาก best ของตัวเอง (c1) และ best ของฝูง (c2) แล้วสุ่ม move (w) |
-| **ACO** | มดสร้างสายทีละจุดตาม pheromone(i→j)^α × (1/ระยะ)^β และเลือกเวลาออกตามความน่าจะเป็นที่เรียนรู้ |
+| **ACO** | มดสร้างสายทีละจุดตาม pheromone(i→j)^α × (1/ระยะ)^β |
 
 `Budget` นับจำนวนครั้งที่ประเมิน จำ solution ที่ดีที่สุด และเก็บประวัติไว้วาดกราฟ convergence
 """)
@@ -984,7 +984,7 @@ M("""
 ### 11.3 ลองรันสั้น ๆ (งบ 300 ครั้ง) ให้เห็นว่าทุกตัวทำงาน
 
 การทดลองจริงใช้งบ 2,000 ครั้ง รัน 10 ครั้งต่ออัลกอริทึม ด้วย `python3 scripts/run_experiment.py 2000 10`
-(ใช้เวลานาน จึงรันจาก terminal แล้วอ่านผลในขั้นที่ 12 โค้ดที่ใช้รันอยู่ในขั้นที่ 12.6)
+(ใช้เวลานาน จึงรันจาก terminal แล้วอ่านผลในขั้นที่ 12 โค้ดที่ใช้รันอยู่ในขั้นที่ 12.5)
 """)
 K('''
 print("▶ ขั้นที่ 11.3: ลองรันทุกอัลกอริทึม งบ 300 ครั้ง ...")
@@ -1016,8 +1016,7 @@ M("""
 - D_old = 1,129.9 กม./วัน ของตารางเก่า (204 รอบ × ความยาว 1 วงของแต่ละสาย)
 - 1 กม./วัน ≈ คนสาย 1.8 ครั้ง
 
-รันด้วย `UNIFLOW_ROUTING_ONLY=1 python3 scripts/run_experiment.py 2000 10` ผลอยู่ใน `results/experiment_depot_routing_only/`
-ใน notebook นี้ เปิดกติกาแบบ D ชั่วคราวด้วยตัวแปร `ROUTING_ONLY` ฯลฯ ตอนคำนวณ แล้วคืนค่าเดิม (ฟังก์ชัน `version_D()` ด้านล่าง)
+รันด้วย `python3 scripts/run_experiment.py 2000 10` ผลอยู่ใน `results/experiment_depot_routing_only/`
 """)
 M("""
 ### 12.0 ฟังก์ชันที่ใช้ในขั้นนี้
@@ -1072,30 +1071,16 @@ print("▶ ขั้นที่ 12.0: โหลดฟังก์ชันท�
 ''')
 
 K('''
-from contextlib import contextmanager
-
-
-@contextmanager
-def version_D():
-    """Switch the simulator to the rules of version D for a block of code, then switch back."""
-    global ROUTING_ONLY, ONE_BUS_PER_DEP, EARLIER_IF_FULL, BUS_PER_ROUTE
-    saved = (ROUTING_ONLY, ONE_BUS_PER_DEP, EARLIER_IF_FULL, BUS_PER_ROUTE)
-    ROUTING_ONLY, ONE_BUS_PER_DEP, EARLIER_IF_FULL, BUS_PER_ROUTE = True, False, False, 6
-    try:
-        yield
-    finally:
-        ROUTING_ONLY, ONE_BUS_PER_DEP, EARLIER_IF_FULL, BUS_PER_ROUTE = saved
-
-
 print("▶ ขั้นที่ 12.1: ผลแบบ D (งบ 2,000 ครั้ง × 10 การรัน) ...")
 RES_D = ROOT / "results" / "experiment_depot_routing_only"
 runs_D = pd.read_csv(RES_D / "runs.csv")
 gD = runs_D.groupby("algo")
 summary_D = pd.DataFrame({"Z": gD.Z.mean(), "Z_sd": gD.Z.std(), "late %": gD.late_rate.mean() * 100,
-                          "km / day": gD.km.mean(), "extra wait (min/trip)": gD.early_min_per_trip.mean(),
-                          "bus rounds": gD.B.mean(), "buses used": gD.buses.mean()}).sort_values("Z").round(3)
-summary_D.loc["old timetable"] = [round(Z_old, 3), None, round(old_late.mean() * 100, 1), 1129.9,
+                          "km per round": (gD.km.mean() / gD.B.mean()), "extra wait (min/trip)": gD.early_min_per_trip.mean(),
+                          "bus rounds": gD.B.mean(), "buses on road": gD.buses.mean()}).sort_values("Z").round(3)
+summary_D.loc["old timetable"] = [round(Z_old, 3), None, round(old_late.mean() * 100, 1), round(D_OLD / B_old, 2),
                                   round(old_E.mean() / N, 2), B_old, None]
+print("   km per round = กม. ที่รถวิ่ง 1 รอบโดยเฉลี่ย (ศูนย์ประชุม → หอ → ตึก → กลับ, ระยะถนน)")
 summary_D
 ''')
 K('''
@@ -1110,7 +1095,7 @@ ax[1].set_xlabel("evaluations"); ax[1].set_title("convergence"); ax[1].legend()
 for a in order_D:
     r = runs_D[runs_D.algo == a]
     ax[2].scatter(r.km, r.late_rate * 100, label=a, alpha=.7)
-ax[2].set_xlabel("km per day"); ax[2].set_ylabel("late %"); ax[2].set_title("each run: distance vs late"); ax[2].legend()
+ax[2].set_xlabel("road km per day"); ax[2].set_ylabel("late %"); ax[2].set_title("each run: distance vs late"); ax[2].legend()
 plt.tight_layout()
 ''')
 
@@ -1152,20 +1137,20 @@ K('''
 print("▶ ขั้นที่ 12.3: ตารางเดินรถแบบ D ...")
 best_all_D = json.load(open(RES_D / "best.json"))
 rows = []
-with version_D():
-    for algo, row in (runs_D.sort_values("Z").groupby("algo").head(1).set_index("algo").loc[order_D].iterrows()):
-        sol_d = best_all_D[f"{algo}_{int(row.seed)}"]
-        r = evaluate(sol_d, data, seeds=SEEDS_FINAL, detail=True)
-        rows.append(dict(algo=algo, seed=int(row.seed), Z=round(r["Z"], 3), late=f"{r['late_rate']:.1%}",
-                         km=round(r["D"]), bus_rounds=r["B"], buses=r["buses"], buses_per_route=r["buses_per_route"]))
-    display(pd.DataFrame(rows).set_index("algo"))
+for algo, row in (runs_D.sort_values("Z").groupby("algo").head(1).set_index("algo").loc[order_D].iterrows()):
+    sol_d = best_all_D[f"{algo}_{int(row.seed)}"]
+    r = evaluate(sol_d, data, seeds=SEEDS_FINAL, detail=True)
+    rows.append(dict(algo=algo, seed=int(row.seed), Z=round(r["Z"], 3), late=f"{r['late_rate']:.1%}",
+                     km_per_round=round(r["D"] / r["B"], 2), bus_rounds=r["B"], buses=r["buses"],
+                     buses_per_route=r["buses_per_route"]))
+display(pd.DataFrame(rows).set_index("algo"))
 
-    key_D = runs_D.sort_values("Z").iloc[0]
-    top_D = best_all_D[f"{key_D.algo}_{int(key_D.seed)}"]
-    tables_D, d_D = timetable(top_D, data)
-    duties_D = bus_duties(top_D, data, assign_buses(top_D, data, d_D)[0])
+key_D = runs_D.sort_values("Z").iloc[0]
+top_D = best_all_D[f"{key_D.algo}_{int(key_D.seed)}"]
+tables_D, d_D = timetable(top_D, data)
+duties_D = bus_duties(top_D, data, assign_buses(top_D, data, d_D)[0])
 print(f"   คำตอบที่ดีที่สุดรวม: {key_D.algo} seed {int(key_D.seed)} | Z {d_D['Z']:.3f} | สาย {d_D['late_rate']:.1%} | "
-      f"{d_D['D']:,.0f} กม./วัน | {d_D['B']} คัน-รอบ | หมุนเวียนรถ {len(duties_D)} คัน (วิ่งพร้อมกันสูงสุด {d_D['buses']} คัน)")
+      f"{d_D['B']} คัน-รอบ | หมุนเวียนรถ {len(duties_D)} คัน (วิ่งพร้อมกันสูงสุด {d_D['buses']} คัน)")
 for k, t in tables_D.items():
     rt = top_D[k - 1]
     display(Markdown(f"#### สาย {k}: {' → '.join(rt['dorms'])} → {' → '.join(rt['blds'])}  ({len(t)} คัน-รอบ/วัน)"))
@@ -1213,40 +1198,7 @@ plt.tight_layout()
 ''')
 
 M("""
-### 12.5 เทียบทุกแบบ (คำตอบของ SA, เฉลี่ย 10 การรัน)
-
-| แบบ | อัลกอริทึมเลือก | ล็อกไว้ |
-|---|---|---|
-| A | เส้นทาง + เวลาออก + จำนวนสาย | ปล่อยหลายคันต่อรอบได้ (≤ 5 คัน/สาย) |
-| B | เส้นทาง + จำนวนสาย | ออกทุก 10 นาที, ปล่อยหลายคันได้ (≤ 10 คัน/สาย) |
-| C | เส้นทาง + เวลาออก | 5 สาย × 6 คัน, รอบละ 1 คัน, ถ้ารถเต็มขึ้นคันก่อนหน้าได้ |
-| **D** | **เส้นทางอย่างเดียว** | **5 สาย × 6 คัน, ออกทุก 10 นาที, ปล่อยรถว่างของสายเพิ่มได้, ถ้ารถเต็มรอคันหลัง** |
-| D รอบแรก | เส้นทางอย่างเดียว | เหมือน D แต่รอบละ 1 คันเสมอ (เก็บไว้เทียบ) |
-
-Z ของแบบ D ใช้ระยะทาง ส่วนแบบอื่นใช้คัน-รอบ จึงเทียบ Z ข้ามแบบไม่ได้ ให้ดูคนสาย ระยะทาง และรอบรถแทน
-""")
-K('''
-versions = {"A": "experiment_depot_free_departures", "B": "experiment_depot_headway_10",
-            "C": "experiment_depot_fleet6_1bus", "D (main)": "experiment_depot_routing_only",
-            "D first try (1 bus)": "experiment_depot_routing_only_v1_1bus"}
-rows = []
-for v, folder in versions.items():
-    f = ROOT / "results" / folder / "runs.csv"
-    if not f.exists():
-        continue
-    r = pd.read_csv(f)
-    r = r[r.algo == "SA"]
-    rows.append({"version": v, "late %": round(r.late_rate.mean() * 100, 1),
-                 "extra wait (min/trip)": round(r.early_min_per_trip.mean(), 1), "bus rounds": round(r.B.mean(), 1),
-                 "km / day": round(r.km.mean()) if "km" in r else None, "buses used": round(r.buses.mean(), 1)})
-rows.append({"version": "old timetable", "late %": round(old_late.mean() * 100, 1),
-             "extra wait (min/trip)": round(old_E.mean() / N, 1), "bus rounds": B_old, "km / day": 1130, "buses used": None})
-pd.DataFrame(rows).set_index("version")
-''')
-
-
-M("""
-### 12.6 โค้ดที่รันจาก terminal (เพื่อให้อ่านได้ครบทุกขั้น)
+### 12.5 โค้ดที่รันจาก terminal (เพื่อให้อ่านได้ครบทุกขั้น)
 
 สองส่วนนี้ไม่รันใน notebook เพราะ:
 - **การทดลอง** (`scripts/run_experiment.py`) ใช้ 9 process พร้อมกัน ใช้เวลาประมาณ 50 นาที ถ้ารันใน notebook ทีละครั้งจะใช้ประมาณ 7–8 ชั่วโมง
@@ -1255,7 +1207,7 @@ M("""
 เซลล์ด้านล่างแค่นิยามฟังก์ชันให้อ่าน (ไม่ได้เรียกใช้):
 
 ```bash
-UNIFLOW_ROUTING_ONLY=1 python3 scripts/run_experiment.py 2000 10              # แบบ D -> results/experiment_depot_routing_only/
+python3 scripts/run_experiment.py 2000 10                                     # -> results/experiment_depot_routing_only/
 python3 scripts/stats.py results/experiment_depot_routing_only                 # สถิติ
 python3 scripts/export_timetable.py results/experiment_depot_routing_only all  # ตาราง PDF/HTML/Excel ทุกอัลกอริทึม
 ```
@@ -1266,7 +1218,7 @@ K(src("export_timetable.py", names=["COLORS", "KIND_CLASS", "CHROME", "SHORT", "
                                      "routes_info", "route_svg", "html_route", "html_duties", "CSS", "write_html",
                                      "write_xlsx", "export"]).replace("def load(", "def load_export(", 1)
   .replace("sol, top = load(folder, algo)", "sol, top = load_export(folder, algo)", 1)
-  + "\n\nprint('▶ ขั้นที่ 12.6: นิยามฟังก์ชันรันการทดลองและทำไฟล์ตารางแล้ว (ไม่ได้เรียกใช้)')")
+  + "\n\nprint('▶ ขั้นที่ 12.5: นิยามฟังก์ชันรันการทดลองและทำไฟล์ตารางแล้ว (ไม่ได้เรียกใช้)')")
 
 nb = nbf.v4.new_notebook(cells=C, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}})
 nbf.write(nb, "/Users/rattasatonnomdee/Desktop/Uniflow_EV_Final/notebooks/uniflow_ev.ipynb")

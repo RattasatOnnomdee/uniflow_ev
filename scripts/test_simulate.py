@@ -49,18 +49,18 @@ check("bus too late", evaluate([route(450)], world(3, 455)), {"L": 3, "B": 1})
 check("too early: not late, but waiting counted", evaluate([route(450)], world(3, 480)),
       {"L": 0, "B": 1, "E": 50.0}, tol=0.3)
 
-# 4. 200 students need 6 buses, but a route may use at most 5 -> 175 seats, 25 late
-check("max 5 buses per route", evaluate([route(450)], world(200, OK)), {"L": 25, "B": 5})
+# 4. 220 students need 7 buses, but a route has only 6 -> 210 seats, 10 late
+check("max 6 buses per route", evaluate([route(450)], world(220, OK)), {"L": 10, "B": 6})
 
 # 5. 40 students -> 2 buses (35 + 5), nobody late
 check("2 buses for 40 students", evaluate([route(450)], world(40, OK)), {"L": 0, "B": 2})
 
 # 6. departures 07:30 and 07:40, class 07:50: only the 07:40 bus (arrives 07:43.3) is in the window,
 #    the 07:30 bus (07:33.3) is 16.7 min early -> not taken, but a listed departure always runs 1 bus.
-#    The 07:30 bus is back at about 07:37, so at 07:40 all 5 buses of the route are free: 175 seats, 25 late.
-check("only the bus in the window is used", evaluate([route(450, 460)], world(200, OK + 10)), {"L": 25, "B": 6})
+#    The 07:30 bus is back at about 07:37, so at 07:40 all 6 buses of the route are free: 210 seats, 10 late.
+check("only the bus in the window is used", evaluate([route(450, 460)], world(220, OK + 10)), {"L": 10, "B": 7})
 
-# 7. fleet limit C6: 7 routes x 5 buses would be 35 > 30 buses
+# 7. fleet limit C6: 7 routes x 6 buses would be 42 > 30 buses
 check("max 30 buses in total", evaluate([route(450) for _ in range(7)], world(1000, OK)), {"B": 30})
 
 # 8. depot (C9): D -- X -- A on a line, D-X 1.5 km, X-A 1.5 km. The bus leaves D at 07:30, drives empty 3 km
@@ -77,25 +77,11 @@ def depot_world(n, start):
 check("depot: on time", evaluate([route(450)], depot_world(3, 466)), {"L": 0, "B": 1})
 check("depot: empty run makes it late", evaluate([route(450)], depot_world(3, 464)), {"L": 3, "B": 1})
 
-# 9. version C rules (1 bus per departure, earlier bus if full): departures 07:30 and 07:40, 40 students,
-#    class 07:50. Everyone wants the 07:40 bus (arrives 07:43.3, in the 5-10 min window); it takes 35.
-#    Old rule: the other 5 wait for a later bus -> there is none -> 5 late.
-#    New rule: the other 5 take the 07:30 bus (arrives 07:33.3, still on time) -> 0 late,
-#    they wait 16.7 - 10 = 6.7 min too long each -> E = 33.3 min. Each departure sends exactly 1 bus -> B = 2.
-simulate.ONE_BUS_PER_DEP = True
-check("C: 1 bus per departure, old rule", evaluate([route(450, 460)], world(40, OK + 10)), {"L": 5, "B": 2})
-simulate.EARLIER_IF_FULL = True
-check("C: earlier bus if full", evaluate([route(450, 460)], world(40, OK + 10)), {"L": 0, "B": 2, "E": 100 / 3},
-      tol=0.5)                                                      # E depends a little on the random 15-20 s stop
-simulate.ONE_BUS_PER_DEP = simulate.EARLIER_IF_FULL = False
-
-# 10. version D (routing only): distance term. Depot world D -- X -- A: one round = D->A 3 km + A->X 1.5 km
-#     + X->D 1.5 km = 6 km; 2 departures x 1 bus -> D = 12 km per day.
-simulate.ROUTING_ONLY = simulate.ONE_BUS_PER_DEP = True
-r10 = evaluate([route(450, 460)], depot_world(3, 466))
-check("D: km per day", r10, {"D": 12.0, "B": 2})
-check("D: Z uses km", r10, {"Z": 0.7 * (r10["L"] + 0.5 * r10["E"] / 60) / 3 + 0.3 * 12.0 / simulate.D_OLD})
-simulate.ROUTING_ONLY = simulate.ONE_BUS_PER_DEP = False
+# 9. distance term. Depot world D -- X -- A: one round = D->A 3 km + A->X 1.5 km + X->D 1.5 km = 6 km;
+#    2 departures x 1 bus -> D = 12 km per day, and Z = 0.7 x (L + 0.5 E / 60) / N + 0.3 x D / D_old.
+r9 = evaluate([route(450, 460)], depot_world(3, 466))
+check("km per day", r9, {"D": 12.0, "B": 2})
+check("Z uses km", r9, {"Z": 0.7 * (r9["L"] + 0.5 * r9["E"] / 60) / 3 + 0.3 * 12.0 / simulate.D_OLD})
 
 simulate.SPEED, simulate.DWELL_S = _REAL
 print("all tests passed")

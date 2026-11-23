@@ -1,13 +1,14 @@
-"""Simulator of the new system: solution -> L (late), B (bus rounds per day), Z.
+"""Simulator: solution -> L (late), E (extra waiting), B (bus rounds per day), D (km per day), Z.
 
 Steps (docs/problem_definition.md, sections 3-6):
-  1. Times. For each route: time to reach each point = straight-line km / 30 km/h + 15-20 s at every stop before it.
-     Cycle time = to the last building + stop + empty run back to the first dorm stop.
+  1. Times. Every bus leaves the depot (convention centre), drives empty to the route's first dorm stop, serves
+     the route and drives empty back. Time to reach each point = road km (straight line x 1.35) / 20 km/h
+     + 50-70 s at every stop before it. Cycle time = to the last building + stop + empty run back to the depot.
   2. Rides. For each (dorm stop, building) pair: every departure of every route that visits both.
-  3. Buses per departure (m). With 17.5 s stops, each student counts 1/k on each of the k rides that
+  3. Buses per departure (m). With 60 s stops, each student counts 1/k on each of the k rides that
      reach the building 5-10 min before class (or 1 on the fallback ride below);
      m = ceil(most students on any weekday / 35), at least 1, limited by
-     C7 (<= 5 buses of the route on the road) and C6 (<= 30 buses in total). Same timetable every day.
+     C7 (<= 6 buses of the route on the road: the route's own buses) and C6 (<= 30 in total). Same every day.
   4. Each day, each seed (Sequential Random):
        - the student wants a ride (any route) that reaches the building 5-10 min before class and picks
          one of them at random ("Sequential Random"); if there is none, the latest ride that still
@@ -18,16 +19,16 @@ Steps (docs/problem_definition.md, sections 3-6):
        - early = minutes waited beyond 10 min before class (E, summed).
      Because every route visits all dorm stops before the buildings, the most people on a bus is when it
      leaves the last dorm stop, so capacity = 35 x m per departure.
-  5. B = sum of m (per day). L, E = mean over seeds over 5 days.
-     Z = lambda1 * (L + 0.5 * E / 60) / N + lambda2 * (B - B_min) / (B_old - B_min)
+  5. B = sum of m (per day), D = sum of m x round km (per day). L, E = mean over seeds over 5 days.
+     Z = lambda1 * (L + 0.5 * E / 60) / N + lambda2 * D / D_old
      (1 hour of extra waiting costs as much as half a late student)
 """
 import math
 
 import numpy as np
 
-from model import (B_OLD, BUS_PER_ROUTE, CAP, DWELL_S, EARLIER_IF_FULL, EARLY_COST, EARLY_MAX, FLEET, LAMBDA,
-                   LATE_MARGIN, ONE_BUS_PER_DEP, ROUTING_ONLY, SPEED, D_OLD)
+from model import (BUS_PER_ROUTE, CAP, D_OLD, DWELL_S, EARLY_COST, EARLY_MAX, FLEET, LAMBDA, LATE_MARGIN,
+                   SPEED)
 
 SEEDS_SEARCH = (0, 1, 2)          # same seeds for every solution while searching
 SEEDS_FINAL = tuple(range(10))    # final evaluation of the best solutions
@@ -132,7 +133,7 @@ def fleet(sol, data, deps, rides):
         used_total = sum(x[2] for x in on_road)
         used_route = sum(x[2] for x in on_road if x[1] == k)
         free = min(BUS_PER_ROUTE - used_route, FLEET - used_total)
-        need = 1 if ONE_BUS_PER_DEP else max(1, math.ceil(want[i] / CAP - 1e-9))   # version C: always 1 bus
+        need = max(1, math.ceil(want[i] / CAP - 1e-9))
         m[i] = max(0, min(need, free))
         if m[i]:
             on_road.append((t + cycle, k, m[i]))
@@ -165,12 +166,6 @@ def evaluate(sol, data, seeds=SEEDS_SEARCH, detail=False):
                     late += 1
                     continue
                 board, arrive, dep = rides_s[(day[0][i], day[1][i])]
-                if EARLIER_IF_FULL and seats[dep[p]] == 0:     # version C: full -> the latest earlier ride
-                    q = p - 1                                    # that has a seat and is still on time
-                    while q >= 0 and seats[dep[q]] == 0:
-                        q -= 1
-                    if q >= 0 and day[2][i] - arrive[q] >= LATE_MARGIN:
-                        p = q
                 while p < len(dep) and seats[dep[p]] == 0:      # full -> next ride
                     p += 1
                 if p == len(dep):
@@ -192,10 +187,7 @@ def evaluate(sol, data, seeds=SEEDS_SEARCH, detail=False):
     late_eff = L + EARLY_COST * E / 60                           # 1 hour extra wait = 0.5 late student
     loop = [route_loop_km(r, data) for r in sol]
     D = float(sum(mm * loop[k] for (k, _, _), mm in zip(deps, m)))   # km driven per day, empty runs included
-    if ROUTING_ONLY:                                             # version D: rounds are fixed, distance is the cost
-        Z = l1 * late_eff / data.N + l2 * D / D_OLD
-    else:
-        Z = l1 * late_eff / data.N + l2 * (B - data.B_min) / (B_OLD - data.B_min)
+    Z = l1 * late_eff / data.N + l2 * D / D_OLD
     out = {"L": L, "late_rate": L / data.N, "E": E, "early_min_per_trip": E / data.N, "B": B, "D": D, "Z": Z}
     if detail:
         def peak(route=None):                                  # most buses on the road at the same time

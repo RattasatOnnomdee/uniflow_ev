@@ -7,14 +7,14 @@ and returns the best solution it found and its history (best Z after each evalua
   SA   simulated annealing: one move at a time, sometimes accept a worse solution
   GA   genetic algorithm: population, tournament selection, route crossover, mutation by moves
   PSO  particle swarm: each particle copies routes from its own best and from the swarm best
-  ACO  ant colony: ants build routes point by point using pheromone on edges, route count and departure times
+  ACO  ant colony: ants build routes point by point using pheromone on edges
 """
 import copy
 import math
 
 import numpy as np
 
-from model import R_MAX, R_MIN, SLOTS, T_FIRST
+from model import DEPS, R_MIN
 from moves import random_move
 from simulate import evaluate
 from solution import random_solution, repair
@@ -85,11 +85,9 @@ GA_POP, GA_TOUR, GA_ELITE, GA_PCROSS, GA_PMUT = 30, 3, 2, 0.9, 0.7
 
 
 def crossover(a, b, data, rng):
-    """Child = a random mix of whole routes from both parents (3-5 routes), then repaired."""
+    """Child = 5 whole routes picked at random from both parents' 10 routes, then repaired."""
     pool = [copy.deepcopy(r) for r in a + b]
-    R = int(rng.integers(min(len(a), len(b)), max(len(a), len(b)) + 1))
-    R = min(max(R, R_MIN), R_MAX)
-    pick = rng.choice(len(pool), R, replace=False)
+    pick = rng.choice(len(pool), R_MIN, replace=False)
     return repair([pool[i] for i in pick], data, rng)
 
 
@@ -166,16 +164,12 @@ def particle_swarm(data, budget, seed):
 # ---------------------------------------------------------------- ACO
 
 ACO_ANTS, ACO_ALPHA, ACO_BETA, ACO_RHO = 20, 1.0, 2.0, 0.1
-ACO_P_DEP0 = 3 / len(SLOTS)          # start: about 3 departures per route
 
 
 def ant_colony(data, budget, seed):
-    """Each ant builds a whole solution:
-         1. number of routes R (pheromone on R = 3, 4, 5)
-         2. each route: start at a dorm stop, then choose the next point with probability
-            ~ pheromone(i->j)^alpha * (1/distance)^beta; dorm stops first, then buildings, then END
-         3. departures: each 10-minute slot is used with a probability learned like pheromone
-       Missing points are added by repair. After each round the pheromone evaporates (rho)
+    """Each ant builds a whole solution of 5 routes: each route starts at a dorm stop, then chooses the next
+       point with probability ~ pheromone(i->j)^alpha * (1/distance)^beta; dorm stops first, then buildings,
+       then END. Departures are fixed (DEPS). Missing points are added by repair. After each round the pheromone evaporates (rho)
        and the round's best ant and the overall best ant add pheromone on what they used."""
     rng, B = np.random.default_rng(seed), Budget(data, budget)
     n = len(data.ids)
@@ -186,18 +180,14 @@ def ant_colony(data, budget, seed):
     eta[:n, :n] = 1 / (data.dist + 0.05)              # closer = more attractive
     eta[:, END] = 1 / data.dist[data.dist > 0].mean()
     tau = np.ones((n + 1, n + 1))                     # pheromone on edges (row n = start of a route)
-    tau_R = np.ones(R_MAX - R_MIN + 1)
-    p_dep = np.full(len(SLOTS), ACO_P_DEP0)
-    p_dep[0] = 1.0                                    # 07:30 always
 
     def pick(cands, frm):
         w = tau[frm, cands] ** ACO_ALPHA * eta[frm, cands] ** ACO_BETA
         return cands[int(rng.choice(len(cands), p=w / w.sum()))]
 
     def build():
-        R = R_MIN + int(rng.choice(len(tau_R), p=tau_R / tau_R.sum()))
         sol = []
-        for _ in range(R):
+        for _ in range(R_MIN):
             cur, seq = n, []                          # row n = "route start"
             cur = pick(np.array(dorm_i), n); seq.append(cur)
             while True:                               # more dorm stops, or move on to buildings
@@ -211,13 +201,11 @@ def ant_colony(data, budget, seed):
                 if cur == END:
                     break
                 seq.append(cur)
-            deps = [SLOTS[s] for s in range(len(SLOTS)) if rng.random() < p_dep[s]]
             sol.append({"dorms": [data.ids[i] for i in seq if i in dorm_i],
-                        "blds": [data.ids[i] for i in seq if i in bld_i], "deps": deps})
+                        "blds": [data.ids[i] for i in seq if i in bld_i], "deps": list(DEPS)})
         return repair(sol, data, rng)
 
     def deposit(sol, amount):
-        tau_R[len(sol) - R_MIN] += amount
         for r in sol:
             seq = [n] + [data.idx[p] for p in r["dorms"] + r["blds"]] + [END]
             for a, b in zip(seq, seq[1:]):
@@ -230,16 +218,9 @@ def ant_colony(data, budget, seed):
         zs = [B.z(s) for s in ants]
         best = ants[int(np.argmin(zs))]
         tau *= 1 - ACO_RHO
-        tau_R *= 1 - ACO_RHO
         deposit(best, 1.0)
         if B.best is not None:
             deposit(B.best, 1.0)
-        used = np.zeros(len(SLOTS))                   # departure slots used by the overall best
-        for r in (B.best or best):
-            for t in r["deps"]:
-                used[SLOTS.index(t)] += 1 / len(B.best or best)
-        p_dep = np.clip((1 - ACO_RHO) * p_dep + ACO_RHO * used, 0.01, 0.9)
-        p_dep[0] = 1.0
         stall = stall + 1 if len(B.history) == before else 0
     return B.result("ACO")
 

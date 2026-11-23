@@ -3,34 +3,24 @@
   timetable_print.pdf   the same page as PDF (made with Chrome headless, if Chrome is installed)
   timetable_print.xlsx  formatted Excel, one sheet per route (to edit or print)
 
-Run:  python3 scripts/export_timetable.py results/experiment_depot_free_departures [all]
-      python3 scripts/export_timetable.py results/experiment_depot_headway_10 [all]
+Run:  python3 scripts/export_timetable.py results/experiment_depot_routing_only [all]
       with "all", also the best run of every algorithm -> <folder>/timetables/<ALGO>/timetable_print.*
-A folder named experiment_headway_<n> is exported in the fixed-headway mode (every n minutes).
 """
 import html
 import json
-import os
-import re
 import subprocess
 import sys
 from pathlib import Path
 
 folder = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else None
-if folder and (m := re.search(r"headway_(\d+)", folder.name)):
-    os.environ["UNIFLOW_HEADWAY"] = m.group(1)        # must be set before model.py is imported
-if folder and (m := re.search(r"fleet(\d+)", folder.name)):
-    os.environ["UNIFLOW_FIXED_FLEET"] = m.group(1)    # fixed-fleet results (version C)
-if folder and "routing_only" in folder.name:
-    os.environ["UNIFLOW_ROUTING_ONLY"] = "1"          # routing-only results (version D)
 
-import pandas as pd                                     # noqa: E402
-from openpyxl import Workbook                           # noqa: E402
-from openpyxl.styles import Alignment, Border, Font, PatternFill, Side  # noqa: E402
+import pandas as pd
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
-from model import CLEAN, DWELL_S, FIXED_DEPS, HEADWAY, load_data  # noqa: E402
-from simulate import SEEDS_FINAL, evaluate, route_loop_km, route_times  # noqa: E402
-from timetable import assign_buses, bus_duties  # noqa: E402
+from model import CLEAN, DWELL_S, HEADWAY, load_data
+from simulate import SEEDS_FINAL, evaluate, route_loop_km, route_times
+from timetable import assign_buses, bus_duties
 
 COLORS = ["#1f6fb2", "#d9480f", "#2b8a3e", "#862e9c", "#c2255c"]
 KIND_CLASS = {"ขึ้นรถ": "up", "ลงรถ": "down", "ออกรถ": "depot"}
@@ -141,14 +131,13 @@ def html_route(info, points, color):
         + "</th>" for p, kind, _ in stops)
         + f'<th class="depot">กลับ{html.escape(short(first))}</th>{{}}</tr>')
     n_rows = sum(info["m"])
-    if FIXED_DEPS:
-        h.append(f'<p class="big">รถออกทุก <b>{HEADWAY} นาที</b> ตั้งแต่ {hhmm(info["deps"][0])} ถึง '
-                 f'{hhmm(info["deps"][-1])} ({len(info["deps"])} รอบ) ทุกวันจันทร์–ศุกร์</p>')
-        extra = [(t, m) for t, m in zip(info["deps"], info["m"]) if m > 1]
-        h.append('<p>ช่วงคนเยอะปล่อยหลายคันพร้อมกัน: ' + (", ".join(f"{hhmm(t)} ({m} คัน)" for t, m in extra) or "-")
-                 + " รอบอื่นปล่อยรอบละ 1 คัน</p>")
+    h.append(f'<p class="big">รถออกทุก <b>{HEADWAY} นาที</b> ตั้งแต่ {hhmm(info["deps"][0])} ถึง '
+             f'{hhmm(info["deps"][-1])} ({len(info["deps"])} รอบ) ทุกวันจันทร์–ศุกร์</p>')
+    extra = [(t, m) for t, m in zip(info["deps"], info["m"]) if m > 1]
+    h.append('<p>ช่วงคนเยอะปล่อยหลายคันพร้อมกัน: ' + (", ".join(f"{hhmm(t)} ({m} คัน)" for t, m in extra) or "-")
+             + " รอบอื่นปล่อยรอบละ 1 คัน</p>")
     h.append(f'<p class="big">1 แถว = รถ 1 คันวิ่ง 1 รอบ (รวม {n_rows} คัน-รอบต่อวัน) อ่านจากซ้ายไปขวาตามที่รถวิ่ง'
-             + ("" if FIXED_DEPS else " ใช้ตารางเดียวกันทุกวันจันทร์–ศุกร์") + '</p>')
+             + '</p>')
     h.append('<table>' + head.format('รถ-รอบ</th><th>รอบที่</th><th class="bus">รถคันที่', ""))
     r = 0
     for n, (t, buses) in enumerate(zip(info["deps"], info["bus_of"]), start=1):
@@ -220,8 +209,7 @@ tr.alt td { background-color: #f8f9fa; } tr.alt td.bus { background: #fff3bf; }
 
 
 def write_html(path, infos, d, top, points):
-    mode = (f"รถทุกสายออกทุก {HEADWAY} นาที (07:30–16:20)" if FIXED_DEPS
-            else "เวลาออกของแต่ละสายเลือกโดยอัลกอริทึม")
+    mode = f"รถทุกสายออกจากศูนย์ประชุมทุก {HEADWAY} นาที (07:30–16:20) สายละ 6 คัน"
     h = [f"<!doctype html><html lang='th'><head><meta charset='utf-8'><title>ตารางเดินรถ Uniflow EV</title>"
          f"<style>{CSS}</style></head><body>",
          "<section class='page'><h1>ตารางเดินรถ EV คณะวิทยาศาสตร์ฯ (หอใน → ตึกเรียน)</h1>",
@@ -269,9 +257,8 @@ def write_xlsx(path, infos, points, duties=None):
         head = [""] + [f"{short(p)} (ออก)" if kind == "ออกรถ" else short(p) for p, kind, _ in stops] + [f"กลับ{short(first)}"]
         mins = [o for _, _, o in stops] + [info["cycle"]]
         extra = [(t, m) for t, m in zip(info["deps"], info["m"]) if m > 1]
-        ws["A3"] = ((f"รถออกทุก {HEADWAY} นาที {hhmm(info['deps'][0])}–{hhmm(info['deps'][-1])} ทุกวันจันทร์–ศุกร์ · "
-                     "ปล่อยหลายคัน: " + (", ".join(f"{hhmm(t)} ({m} คัน)" for t, m in extra) or "-") + " · ")
-                    if FIXED_DEPS else "ใช้ตารางเดียวกันทุกวันจันทร์–ศุกร์ · ") + \
+        ws["A3"] = (f"รถออกทุก {HEADWAY} นาที {hhmm(info['deps'][0])}–{hhmm(info['deps'][-1])} ทุกวันจันทร์–ศุกร์ · "
+                    "ปล่อยหลายคัน: " + (", ".join(f"{hhmm(t)} ({m} คัน)" for t, m in extra) or "-") + " · ") + \
             "1 แถว = รถ 1 คันวิ่ง 1 รอบ อ่านจากซ้ายไปขวาตามที่รถวิ่ง (รถคันที่ = เลขรถจริง คันเดียววิ่งได้หลายรอบ)"
         head = ["รถ-รอบ", "รอบที่", "รถคันที่"] + head[1:]
         rows, r = [], 0
