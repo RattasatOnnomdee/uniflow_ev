@@ -12,7 +12,7 @@ M("""
 notebook นี้มีโค้ดของทุกขั้นตอนอยู่ในตัว รันจากบนลงล่างจะได้ผลเหมือนสคริปต์ทุกอย่าง
 แต่ละขั้นจะพิมพ์ `▶ ขั้นที่ …` บอกว่ากำลังทำอะไรอยู่
 
-- โค้ดชุดเดียวกันเก็บไว้ใน `scripts/build_data.py` (ขั้นที่ 1–5), `scripts/old_timetable.py` (ขั้นที่ 7–8) และ `scripts/model.py`, `solution.py`, `simulate.py`, `test_simulate.py` (ขั้นที่ 10), `moves.py`, `algorithms.py` (ขั้นที่ 11), `stats.py`, `timetable.py`, `run_experiment.py`, `export_timetable.py` (ขั้นที่ 13) สำหรับรันจาก terminal
+- โค้ดชุดเดียวกันเก็บไว้ใน `scripts/build_data.py` (ขั้นที่ 1–5), `scripts/old_timetable.py` (ขั้นที่ 7–8) และ `scripts/model.py`, `solution.py`, `simulate.py`, `test_simulate.py` (ขั้นที่ 10), `moves.py`, `algorithms.py` (ขั้นที่ 11), `stats.py`, `timetable.py`, `run_experiment.py`, `export_timetable.py` (ขั้นที่ 12) สำหรับรันจาก terminal
   **ถ้าแก้โค้ดที่ใดที่หนึ่ง ต้องแก้อีกที่ให้ตรงกันด้วย**
 - นิยามปัญหาและที่มาของแต่ละส่วนอยู่ใน `docs/problem_definition.md`
 
@@ -30,8 +30,7 @@ notebook นี้มีโค้ดของทุกขั้นตอนอ�
 | 9 | คำนวณ Z ของตารางเก่า | Z_old |
 | 10 | ระบบใหม่: ค่าคงที่, รูปแบบ solution, ตัวจำลอง, ทดสอบ, สุ่ม 1,000 ชุด | Z ของ random baseline |
 | 11 | อัลกอริทึม RS, SA, GA, PSO, ACO และลองรันสั้น ๆ | ทุกตัวทำงานได้ |
-| 12 | trade-off ของน้ำหนัก λ (โมเดลก่อนเพิ่มจุดพักรถ) | เหตุผลที่เลือก λ1 = 0.7 |
-| **13** | **แบบ D (ผลหลัก): routing อย่างเดียว ตารางล็อกทุก 10 นาที Z = คนสาย + ระยะทาง**: ผล, สถิติ, ตารางเดินรถ, แผนที่, เทียบทุกแบบ, โค้ดที่รันจาก terminal | **ผลหลัก** |
+| **12** | **แบบ D (ผลหลัก): routing อย่างเดียว ตารางล็อกทุก 10 นาที Z = คนสาย + ระยะทาง**: ผล, สถิติ, ตารางเดินรถ, แผนที่, เทียบทุกแบบ, โค้ดที่รันจาก terminal | **ผลหลัก** |
 """)
 
 M("""
@@ -63,8 +62,9 @@ BUILDINGS = ["LC1", "LC2", "LC3", "LC4", "LC5", "SC", "SC3", "LI", "EGR"]
 FACULTY = "Faculty of Science and Technology"
 
 CAP = 35                      # seats per bus
-SPEED = 30.0                  # km/h
-DWELL_S = (15, 20)            # seconds stopped at each stop
+ROAD_FACTOR = 1.35            # road km = straight-line km x 1.35
+SPEED = 20.0                  # km/h average on campus
+DWELL_S = (50, 70)            # seconds stopped at each stop
 W0, W1 = 7 * 60 + 30, 18 * 60 # service window 07:30-18:00 (minutes after midnight)
 
 print("▶ ขั้นที่ 0: ตั้งค่าเสร็จ  project =", ROOT)
@@ -218,7 +218,7 @@ M("""
 2. **สาขา:** แบ่งเท่ากันทุกสาขา
 3. **ชั้นปี:** วนแบ่งเท่ากันในแต่ละสาขา
 4. **ตารางเรียน:** สุ่ม 1 กรณีของสาขาและชั้นปีนั้น แล้วเก็บ subject_id ของคาบแรกแต่ละวันไว้ในคอลัมน์ mon–fri
-5. **ป้ายขึ้นรถ:** ดูจาก `data/config/dorm_stop.csv`
+5. **ป้ายขึ้นรถ:** ดูจาก `data/stops/dorm_stop.csv`
 
 ### 3.1 จำนวนคนคณะวิทย์ในแต่ละตึกหอ
 """)
@@ -251,7 +251,7 @@ def build_students(first, rng):
     cases_by = first.groupby(["program", "year"])["case"].unique()
     wide = first.pivot(index="case", columns="day", values="subject_id").reindex(columns=DAYS_TH)
 
-    stop_of = pd.read_csv(ROOT / "data" / "config" / "dorm_stop.csv").set_index("dorm")["home_stop"]
+    stop_of = pd.read_csv(ROOT / "data" / "stops" / "dorm_stop.csv").set_index("dorm")["home_stop"]
     rows, year_turn = [], {p: 0 for p in programs}
     for i in range(n):
         p = prog[i]
@@ -323,7 +323,7 @@ DEPOT = "Convention"          # stops.csv: "ศูนย์ประชุม / 
 
 def build_points():
     stops = pd.read_csv(RAW / "stops.csv").set_index("id")
-    dorm_stops = pd.read_csv(ROOT / "data" / "config" / "dorm_stop.csv")["home_stop"].unique()
+    dorm_stops = pd.read_csv(ROOT / "data" / "stops" / "dorm_stop.csv")["home_stop"].unique()
     get = osm_centres()
 
     rows = [(s, "dorm", stops.at[s, "name_th"], stops.at[s, "lat"], stops.at[s, "lon"], "stops.csv")
@@ -366,8 +366,8 @@ points
 ''')
 M("ตารางระยะทาง (กม.):")
 K("dist.round(2)")
-M("เวลาวิ่งระหว่างจุดที่ 30 กม./ชม. (นาที) = ระยะ ÷ 30 × 60:")
-K("(dist / SPEED * 60).round(1)")
+M("เวลาวิ่งระหว่างจุด (นาที) = ระยะเส้นตรง × 1.35 (ระยะถนน) ÷ 20 กม./ชม. × 60:")
+K("(dist * ROAD_FACTOR / SPEED * 60).round(1)")
 
 M("""
 ## ขั้นที่ 5: ตรวจผล และดูความต้องการเดินทาง
@@ -501,7 +501,7 @@ old_rounds
 M("""
 ## ขั้นที่ 8: จำลองคนสายของตารางเก่า
 
-ใช้กฎเดียวกับระบบใหม่: ระยะเส้นตรง 30 กม./ชม. จอดป้ายละ 15–20 วินาที รถจุ 35 คน และเลือกรอบที่ถึงตึก 5–10 นาทีก่อนเรียน (ถ้าไม่มีใช้รอบสำรอง)
+ใช้กฎเดียวกับระบบใหม่: ระยะถนน (เส้นตรง × 1.35) 20 กม./ชม. จอดป้ายละ 50–70 วินาที รถจุ 35 คน และเลือกรอบที่ถึงตึก 5–10 นาทีก่อนเรียน (ถ้าไม่มีใช้รอบสำรอง)
 
 ข้อตกลงเพิ่มเติมสำหรับระบบเก่า:
 - ส่งรถ 1 คันต่อรอบ
@@ -672,7 +672,7 @@ def run_old(seed, routes, near, trips):
 
     def at(k, t0, p):                            # time the bus reaches stop p of route k
         _, km, n = routes[k]["pos"][p]
-        return t0 + km / SPEED * 60 + n * dwell
+        return t0 + km * ROAD_FACTOR / SPEED * 60 + n * dwell
 
     # every way to ride from dorm stop o to building b: (leave dorm, reach building, bus, board idx, alight idx)
     opts = {}
@@ -860,7 +860,7 @@ M("""
 
 `evaluate(sol)` ทำงานตามลำดับนี้
 
-1. **เวลาวิ่ง:** แต่ละสาย เวลาถึงแต่ละจุด = ระยะสะสม ÷ 30 กม./ชม. + เวลาจอด 15–20 วินาทีที่ป้ายก่อนหน้า
+1. **เวลาวิ่ง:** แต่ละสาย เวลาถึงแต่ละจุด = ระยะถนนสะสม ÷ 20 กม./ชม. + เวลาจอด 50–70 วินาทีที่ป้ายก่อนหน้า
    เวลาครบรอบ = ถึงตึกสุดท้าย + จอด + วิ่งเปล่ากลับป้ายแรก
 2. **ทางเลือก:** ทุกคู่ (ป้ายหอ, ตึก) หาทุกรอบของทุกสายที่ผ่านทั้งสองจุด
 3. **จำนวนคันต่อรอบ (m):**
@@ -887,6 +887,7 @@ M("""
 ### 10.4 ทดสอบกับกรณีเล็กที่คิดมือได้
 
 โลกเล็ก ๆ: มีป้ายหอ A กับตึก X ห่างกัน 1.5 กม. ขับ 3 นาที บวกจอดป้าย A อีก 15–20 วินาที
+(ข้อทดสอบตั้งความเร็ว 30 กม./ชม. และจอด 15–20 วินาทีชั่วคราว เพื่อให้คิดมือง่าย แล้วคืนค่าจริงตอนจบ)
 รถที่ออก 07:30 จึงถึง X ประมาณ 07:33.3 ใช้ได้กับคาบที่เริ่ม 07:38–07:43
 
 | กรณี | คิดมือ |
@@ -983,7 +984,7 @@ M("""
 ### 11.3 ลองรันสั้น ๆ (งบ 300 ครั้ง) ให้เห็นว่าทุกตัวทำงาน
 
 การทดลองจริงใช้งบ 2,000 ครั้ง รัน 10 ครั้งต่ออัลกอริทึม ด้วย `python3 scripts/run_experiment.py 2000 10`
-(ใช้เวลานาน จึงรันจาก terminal แล้วอ่านผลในขั้นที่ 13 โค้ดที่ใช้รันอยู่ในขั้นที่ 13.6)
+(ใช้เวลานาน จึงรันจาก terminal แล้วอ่านผลในขั้นที่ 12 โค้ดที่ใช้รันอยู่ในขั้นที่ 12.6)
 """)
 K('''
 print("▶ ขั้นที่ 11.3: ลองรันทุกอัลกอริทึม งบ 300 ครั้ง ...")
@@ -994,42 +995,7 @@ for name, f in ALGORITHMS.items():
 ''')
 
 M("""
-## ขั้นที่ 12: Trade-off ของน้ำหนัก λ1 (โมเดลก่อนเพิ่มจุดพักรถ)
-
-รันการทดลองด้วย λ1 = 0.5, 0.7 และ 0.9 (`python3 scripts/run_experiment.py 2000 10 0.5`)
-ชุดนี้รันก่อนเพิ่มจุดพักรถ (v3) ทั้ง 3 ค่า จึงเทียบกันเองได้ ทีมดูกราฟนี้แล้วเลือก 0.7 เพราะ 0.5 ต่างจาก 0.7 มาก แต่ 0.9 ต่างจาก 0.7 น้อย
-ดูว่าถ้าให้ความสำคัญกับคนทันมากขึ้นหรือน้อยลง คนสายกับรอบรถเปลี่ยนไปอย่างไร
-
-Z ของแต่ละ λ ใช้สูตรต่างกัน จึงเทียบกันข้าม λ ไม่ได้ ให้ดูคนสายกับรอบรถแทน
-""")
-K('''
-print("▶ ขั้นที่ 12: trade-off ...")
-sets = {"0.5": ROOT / "results" / "experiment_v3_lambda_0.5", "0.7": ROOT / "results" / "experiment_v3_free_departures",
-        "0.9": ROOT / "results" / "experiment_v3_lambda_0.9"}
-rows = []
-for lam, folder in sets.items():
-    if not (folder / "runs.csv").exists():
-        print(f"   ยังไม่มีผลของ λ1 = {lam} (รัน python3 scripts/run_experiment.py 2000 10 {lam})")
-        continue
-    r = pd.read_csv(folder / "runs.csv")
-    r = r[r.algo != "RS"]
-    for a, g in r.groupby("algo"):
-        rows.append(dict(lambda1=lam, algo=a, late=g.late_rate.mean(), wait=g.early_min_per_trip.mean(), B=g.B.mean()))
-trade = pd.DataFrame(rows)
-if len(trade):
-    fig, ax = plt.subplots(figsize=(8, 5))
-    for a, g in trade.groupby("algo"):
-        ax.plot(g.B, g.late * 100, "o-", label=a)
-        for _, x in g.iterrows():
-            ax.annotate(f"λ1={x.lambda1}", (x.B, x.late * 100), xytext=(4, 4), textcoords="offset points", fontsize=8)
-    ax.set_xlabel("bus rounds per day (B)"); ax.set_ylabel("late (%)"); ax.legend(); ax.grid(alpha=.3)
-    ax.set_title("trade-off: more weight on lateness -> more bus rounds")
-trade.round(3)
-''')
-
-
-M("""
-## ขั้นที่ 13: แบบ D (ผลหลัก) — routing อย่างเดียว
+## ขั้นที่ 12: แบบ D (ผลหลัก) — routing อย่างเดียว
 
 คำถามหลักของงาน: **เมื่อรถและตารางเวลาเท่ากัน อัลกอริทึมไหนจัดเส้นทางได้ดีที่สุด**
 
@@ -1054,7 +1020,7 @@ M("""
 ใน notebook นี้ เปิดกติกาแบบ D ชั่วคราวด้วยตัวแปร `ROUTING_ONLY` ฯลฯ ตอนคำนวณ แล้วคืนค่าเดิม (ฟังก์ชัน `version_D()` ด้านล่าง)
 """)
 M("""
-### 13.0 ฟังก์ชันที่ใช้ในขั้นนี้
+### 12.0 ฟังก์ชันที่ใช้ในขั้นนี้
 
 - `holm` ปรับ p-value เมื่อทดสอบหลายคู่ (จาก `scripts/stats.py`)
 - `stops_of`, `assign_buses`, `bus_duties`, `timetable` ทำตารางเดินรถ (จาก `scripts/timetable.py`)
@@ -1092,7 +1058,7 @@ def show_table(t, color):
                                 {"selector": "td, th", "props": "text-align:center;padding:3px 6px"}]))
 
 
-pages = {}                       # exported pages to preview (filled in 13.3)
+pages = {}                       # exported pages to preview (filled in 12.3)
 
 
 def preview(name, height=650):
@@ -1102,7 +1068,7 @@ def preview(name, height=650):
 
 
 pxy = points.set_index("point_id")[["x_m", "y_m"]]
-print("▶ ขั้นที่ 13.0: โหลดฟังก์ชันที่ใช้ในขั้นที่ 13 แล้ว (holm, timetable, show_table, preview)")
+print("▶ ขั้นที่ 12.0: โหลดฟังก์ชันที่ใช้ในขั้นที่ 12 แล้ว (holm, timetable, show_table, preview)")
 ''')
 
 K('''
@@ -1121,7 +1087,7 @@ def version_D():
         ROUTING_ONLY, ONE_BUS_PER_DEP, EARLIER_IF_FULL, BUS_PER_ROUTE = saved
 
 
-print("▶ ขั้นที่ 13.1: ผลแบบ D (งบ 2,000 ครั้ง × 10 การรัน) ...")
+print("▶ ขั้นที่ 12.1: ผลแบบ D (งบ 2,000 ครั้ง × 10 การรัน) ...")
 RES_D = ROOT / "results" / "experiment_depot_routing_only"
 runs_D = pd.read_csv(RES_D / "runs.csv")
 gD = runs_D.groupby("algo")
@@ -1149,13 +1115,13 @@ plt.tight_layout()
 ''')
 
 M("""
-### 13.2 ทดสอบทางสถิติ (แบบ D)
+### 12.2 ทดสอบทางสถิติ (แบบ D)
 
-เหมือนขั้นที่ 12.1: Friedman ทั้งหมดพร้อมกัน แล้ว Wilcoxon ทีละคู่ปรับด้วย Holm
+Friedman ทดสอบทุกอัลกอริทึมพร้อมกัน แล้ว Wilcoxon ทีละคู่ปรับด้วย Holm (ใช้ non-parametric เพราะมี 10 การรันและ Z ไม่ได้กระจายแบบปกติ)
 แสดง 2 ชุด: รวม RS (เส้นฐาน) และ 4 อัลกอริทึมหลักอย่างเดียว
 """)
 K('''
-print("▶ ขั้นที่ 13.2: สถิติแบบ D ...")
+print("▶ ขั้นที่ 12.2: สถิติแบบ D ...")
 table_D = runs_D.pivot(index="seed", columns="algo", values="Z")
 for label, t in (("ทุกตัว (รวม RS)", table_D), ("4 อัลกอริทึมหลัก", table_D.drop(columns="RS"))):
     chi2, p = stats.friedmanchisquare(*[t[a] for a in t.columns])
@@ -1172,7 +1138,7 @@ pairs_D.round(4)
 ''')
 
 M("""
-### 13.3 ตารางเดินรถแบบ D
+### 12.3 ตารางเดินรถแบบ D
 
 คำตอบที่ดีที่สุดของแต่ละอัลกอริทึม (ตารางเต็มของทุกตัวอยู่ใน `results/experiment_depot_routing_only/timetables/<ALGO>/`)
 ด้านล่างแสดงตารางเต็มของคำตอบที่ดีที่สุดรวม: 1 แถว = รถ 1 คันวิ่ง 1 รอบ, รถคันที่ = เลข สาย-คัน
@@ -1183,7 +1149,7 @@ M("""
 แลกกับต้องมีคนขับครบ 30 คน ถึงรถที่วิ่งพร้อมกันสูงสุดจะมีประมาณ 21 คัน
 """)
 K('''
-print("▶ ขั้นที่ 13.3: ตารางเดินรถแบบ D ...")
+print("▶ ขั้นที่ 12.3: ตารางเดินรถแบบ D ...")
 best_all_D = json.load(open(RES_D / "best.json"))
 rows = []
 with version_D():
@@ -1209,7 +1175,7 @@ display(duties_D.style.set_properties(**{"text-align": "center", "background-col
         .set_properties(subset=["จำนวนรอบ"], **{"background-color": "#fff3bf", "color": "#212529", "font-weight": "bold"}))
 ''')
 K('''
-print("▶ ขั้นที่ 13.3: สร้างไฟล์ตารางพร้อมใช้ของแบบ D (PDF/HTML/Excel ทุกอัลกอริทึม) ...")
+print("▶ ขั้นที่ 12.3: สร้างไฟล์ตารางพร้อมใช้ของแบบ D (PDF/HTML/Excel ทุกอัลกอริทึม) ...")
 res = subprocess.run([sys.executable, str(ROOT / "scripts" / "export_timetable.py"), str(RES_D), "all"],
                      capture_output=True, text=True, cwd=ROOT / "scripts")
 print("  ", sum(line.startswith("saved") for line in res.stdout.splitlines()), "ไฟล์")
@@ -1218,7 +1184,7 @@ preview(RES_D.name)
 ''')
 
 M("""
-### 13.4 แผนที่เส้นทางแบบ D
+### 12.4 แผนที่เส้นทางแบบ D
 
 - **ซ้าย:** สายรถใหม่ของคำตอบที่ดีที่สุดรวม เส้นประ = รถวิ่งเปล่าจากและกลับศูนย์ประชุม (สี่เหลี่ยมสีเทา)
 - **ขวา:** สายรถเก่า 5 สาย บนตำแหน่งเดียวกัน
@@ -1247,7 +1213,7 @@ plt.tight_layout()
 ''')
 
 M("""
-### 13.5 เทียบทุกแบบ (คำตอบของ SA, เฉลี่ย 10 การรัน)
+### 12.5 เทียบทุกแบบ (คำตอบของ SA, เฉลี่ย 10 การรัน)
 
 | แบบ | อัลกอริทึมเลือก | ล็อกไว้ |
 |---|---|---|
@@ -1280,11 +1246,11 @@ pd.DataFrame(rows).set_index("version")
 
 
 M("""
-### 13.6 โค้ดที่รันจาก terminal (เพื่อให้อ่านได้ครบทุกขั้น)
+### 12.6 โค้ดที่รันจาก terminal (เพื่อให้อ่านได้ครบทุกขั้น)
 
 สองส่วนนี้ไม่รันใน notebook เพราะ:
 - **การทดลอง** (`scripts/run_experiment.py`) ใช้ 9 process พร้อมกัน ใช้เวลาประมาณ 50 นาที ถ้ารันใน notebook ทีละครั้งจะใช้ประมาณ 7–8 ชั่วโมง
-- **ไฟล์ PDF/HTML/Excel** (`scripts/export_timetable.py`) ต้องเลือกแบบ (A–D) ก่อนโหลดโค้ด จึงเรียกเป็นสคริปต์ในขั้นที่ 13.3
+- **ไฟล์ PDF/HTML/Excel** (`scripts/export_timetable.py`) ต้องเลือกแบบ (A–D) ก่อนโหลดโค้ด จึงเรียกเป็นสคริปต์ในขั้นที่ 12.3
 
 เซลล์ด้านล่างแค่นิยามฟังก์ชันให้อ่าน (ไม่ได้เรียกใช้):
 
@@ -1300,7 +1266,7 @@ K(src("export_timetable.py", names=["COLORS", "KIND_CLASS", "CHROME", "SHORT", "
                                      "routes_info", "route_svg", "html_route", "html_duties", "CSS", "write_html",
                                      "write_xlsx", "export"]).replace("def load(", "def load_export(", 1)
   .replace("sol, top = load(folder, algo)", "sol, top = load_export(folder, algo)", 1)
-  + "\n\nprint('▶ ขั้นที่ 13.6: นิยามฟังก์ชันรันการทดลองและทำไฟล์ตารางแล้ว (ไม่ได้เรียกใช้)')")
+  + "\n\nprint('▶ ขั้นที่ 12.6: นิยามฟังก์ชันรันการทดลองและทำไฟล์ตารางแล้ว (ไม่ได้เรียกใช้)')")
 
 nb = nbf.v4.new_notebook(cells=C, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}})
 nbf.write(nb, "/Users/rattasatonnomdee/Desktop/Uniflow_EV_Final/notebooks/uniflow_ev.ipynb")

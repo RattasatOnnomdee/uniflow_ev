@@ -9,8 +9,14 @@ Run:  python3 scripts/test_simulate.py
 """
 import numpy as np
 
+import simulate
 from model import Data
 from simulate import evaluate
+
+# The cases below are worked out by hand with 30 km/h and 15-20 s stops on straight-line km (Data(...) here is
+# built directly, so no road factor). The project's real values (model.py) are set back at the end.
+_REAL = (simulate.SPEED, simulate.DWELL_S)
+simulate.SPEED, simulate.DWELL_S = 30.0, (15, 20)
 
 DIST = np.array([[0.0, 1.5], [1.5, 0.0]])
 OK = 460                      # 07:40: the 07:30 bus arrives about 6.7 min before class
@@ -76,7 +82,6 @@ check("depot: empty run makes it late", evaluate([route(450)], depot_world(3, 46
 #    Old rule: the other 5 wait for a later bus -> there is none -> 5 late.
 #    New rule: the other 5 take the 07:30 bus (arrives 07:33.3, still on time) -> 0 late,
 #    they wait 16.7 - 10 = 6.7 min too long each -> E = 33.3 min. Each departure sends exactly 1 bus -> B = 2.
-import simulate                                                   # noqa: E402
 simulate.ONE_BUS_PER_DEP = True
 check("C: 1 bus per departure, old rule", evaluate([route(450, 460)], world(40, OK + 10)), {"L": 5, "B": 2})
 simulate.EARLIER_IF_FULL = True
@@ -92,4 +97,5 @@ check("D: km per day", r10, {"D": 12.0, "B": 2})
 check("D: Z uses km", r10, {"Z": 0.7 * (r10["L"] + 0.5 * r10["E"] / 60) / 3 + 0.3 * 12.0 / simulate.D_OLD})
 simulate.ROUTING_ONLY = simulate.ONE_BUS_PER_DEP = False
 
+simulate.SPEED, simulate.DWELL_S = _REAL
 print("all tests passed")

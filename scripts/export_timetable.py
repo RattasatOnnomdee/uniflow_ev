@@ -29,7 +29,7 @@ from openpyxl import Workbook                           # noqa: E402
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side  # noqa: E402
 
 from model import CLEAN, DWELL_S, FIXED_DEPS, HEADWAY, load_data  # noqa: E402
-from simulate import SEEDS_FINAL, evaluate, route_times  # noqa: E402
+from simulate import SEEDS_FINAL, evaluate, route_loop_km, route_times  # noqa: E402
 from timetable import assign_buses, bus_duties  # noqa: E402
 
 COLORS = ["#1f6fb2", "#d9480f", "#2b8a3e", "#862e9c", "#c2255c"]
@@ -62,7 +62,8 @@ def routes_info(sol, data):
         stops = [(p, "ขึ้นรถ" if p in r["dorms"] else "ลงรถ", off[data.idx[p]]) for p in r["dorms"] + r["blds"]]
         if data.depot:                                   # C9: every bus leaves from and returns to the depot
             stops = [(data.depot, "ออกรถ", 0.0)] + stops
-        out.append(dict(k=k, stops=stops, cycle=cycle, deps=r["deps"], m=[buses[(k, t)] for t in r["deps"]]))
+        out.append(dict(k=k, stops=stops, cycle=cycle, deps=r["deps"], m=[buses[(k, t)] for t in r["deps"]],
+                        km=route_loop_km(r, data)))      # road km of one round: depot -> stops -> back
     bus_of, n_buses = assign_buses(sol, data, d)
     for info in out:
         info["bus_of"] = [bus_of[(info["k"], t)] for t in info["deps"]]
@@ -132,7 +133,7 @@ def html_route(info, points, color):
     short = short_name(points)
     h = [f'<section class="page"><h2 style="color:{color}">สาย {k}</h2>',
          f'<p class="path">{html.escape(seq)} → กลับ {html.escape(nm(first))} '
-         f'(ใช้เวลารอบละประมาณ {info["cycle"]:.0f} นาที)</p>']
+         f'(1 รอบ {info["km"]:.1f} กม. ใช้เวลาประมาณ {info["cycle"]:.0f} นาที)</p>']
     h.append('<div class="row"><div>')
     stops = info["stops"]
     head = ("<tr><th>{}</th>" + "".join(
@@ -226,20 +227,21 @@ def write_html(path, infos, d, top, points):
          "<section class='page'><h1>ตารางเดินรถ EV คณะวิทยาศาสตร์ฯ (หอใน → ตึกเรียน)</h1>",
          f"<p>{mode} · <b>อัลกอริทึม {top.algo}</b> (คำตอบที่ดีที่สุดจาก 10 การรัน คือ seed {int(top.seed)}) · "
          "ใช้เหมือนกันทุกวันจันทร์–ศุกร์</p>",
-         "<table class='summary'><tr><th>สาย</th><th>เส้นทาง</th><th>จำนวนรอบ/วัน</th><th>รอบแรก</th><th>รอบสุดท้าย</th></tr>"]
+         "<table class='summary'><tr><th>สาย</th><th>เส้นทาง</th><th>ระยะ 1 รอบ</th><th>เวลา 1 รอบ</th><th>จำนวนรอบ/วัน</th><th>รอบแรก</th><th>รอบสุดท้าย</th></tr>"]
     nm = name_of(points)
     for info in infos:
         h.append(f"<tr><td style='color:{COLORS[info['k'] - 1]};font-weight:700'>สาย {info['k']}</td>"
                  f"<td style='text-align:left'>{html.escape(' → '.join(nm(p) for p, _, _ in info['stops']))}</td>"
+                 f"<td>{info['km']:.1f} กม.</td><td>{info['cycle']:.0f} นาที</td>"
                  f"<td>{len(info['deps'])}</td><td>{hhmm(info['deps'][0])}</td><td>{hhmm(info['deps'][-1])}</td></tr>")
     h.append("</table>")
     h.append(f"<p>ผลจากการจำลอง (เฉลี่ย 10 ครั้ง): นักศึกษาไปสาย {d['late_rate']:.1%} · "
              f"รอเกิน 10 นาทีเฉลี่ย {d['early_min_per_trip']:.1f} นาทีต่อเที่ยว · "
-             f"รถออกรวม {d['B']} คัน-รอบต่อวัน · ระยะทางรวม {d['D']:,.0f} กม./วัน · ใช้รถพร้อมกันสูงสุด {d['buses']} คัน"
+             f"รถออกรวม {d['B']} คัน-รอบต่อวัน · ใช้รถพร้อมกันสูงสุด {d['buses']} คัน"
              + (f" · หมุนเวียนรถ {d['n_buses_assigned']} คัน (สายละ 6 คัน สลับกันออก 1→2→…→6 ให้คนขับได้พัก)"
                 if d['n_buses_assigned'] != d['buses'] else "") + "</p>")
-    h.append("<p class='note'>เวลาคิดจากระยะเส้นตรง ความเร็ว 30 กม./ชม. จอดจุดละประมาณ 17.5 วินาที "
-             "เวลาจริงอาจช้ากว่านี้ (ถนนจริงยาวกว่าเส้นตรงประมาณ 35%)</p></section>")
+    h.append("<p class='note'>ระยะ 1 รอบ = ศูนย์ประชุม → หอ → ตึก → กลับศูนย์ประชุม (ระยะถนน ≈ ระยะเส้นตรง × 1.35) · "
+             "เวลาคิดที่ความเร็วเฉลี่ย 20 กม./ชม. จอดป้ายละประมาณ 1 นาที</p></section>")
     for info in infos:
         h.append(html_route(info, points, COLORS[info["k"] - 1]))
     h.append(html_duties(d["duties"]))

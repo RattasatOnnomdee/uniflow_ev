@@ -18,8 +18,11 @@ CLEAN = ROOT / "data" / "clean"
 CAP = 35                      # seats per bus
 FLEET = 30                    # buses in total (C6)
 BUS_PER_ROUTE = 5             # buses per route at the same time (C7)
-SPEED = 30.0                  # km/h
-DWELL_S = (15, 20)            # seconds stopped at each stop
+# Driving (team choice 2026-11-23, "make it realistic"): the times with straight lines, 30 km/h and 15-20 s stops
+# were far too fast (two dorm stops in the same minute). Now:
+ROAD_FACTOR = 1.35            # road km = straight-line km x 1.35 (measured on the OSM road map of the campus)
+SPEED = 20.0                  # km/h average on campus (accelerating, braking, turns, speed bumps)
+DWELL_S = (50, 70)            # seconds stopped at each stop (students getting on and off, about 2 s each)
 R_MIN, R_MAX = 3, 5           # number of routes (C1)
 K_MAX = 8                     # departures per route
 T_FIRST = 7 * 60 + 30         # every route leaves at 07:30 (C2)
@@ -66,11 +69,11 @@ if FIXED_FLEET:
 # the algorithms choose only the routes (which dorms and buildings, in which order).
 # The algorithm cannot change the departures, so the cost term of Z uses the distance driven instead:
 #   Z = l1 * (L + 0.5 E/60) / N + l2 * D / D_OLD
-#   D = km driven per day (every departure: depot -> stops -> back to depot), D_OLD = 1129.9 km per day of the
+#   D = road km driven per day (every departure: depot -> stops -> back to depot), D_OLD = road km per day of the
 #   old timetable (204 rounds x loop length, scripts/old_timetable.py part 1).
 # Turn on with UNIFLOW_ROUTING_ONLY=1 (run_experiment.py writes to experiment_depot_routing_only/).
 ROUTING_ONLY = bool(os.environ.get("UNIFLOW_ROUTING_ONLY"))
-D_OLD = 1129.9
+D_OLD = round(1129.9 * ROAD_FACTOR, 1)   # = 1525.4 road km (1129.9 straight-line km, scripts/old_timetable.py)
 if ROUTING_ONLY:
     HEADWAY = GRID
     FIXED_DEPS = list(range(T_FIRST, T_LAST + 1, HEADWAY))
@@ -105,7 +108,7 @@ def load_data():
     points = pd.read_csv(CLEAN / "points.csv")
     dist = pd.read_csv(CLEAN / "distance_km.csv", index_col=0)
     ids = list(points["point_id"])
-    dist = dist.loc[ids, ids].to_numpy()
+    dist = dist.loc[ids, ids].to_numpy() * ROAD_FACTOR   # straight-line km -> road km
     dorms = list(points.loc[points["type"] == "dorm", "point_id"])
     blds = list(points.loc[points["type"] == "building", "point_id"])
     depot = next(iter(points.loc[points["type"] == "depot", "point_id"]), None)

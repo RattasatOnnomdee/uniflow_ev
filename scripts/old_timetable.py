@@ -37,9 +37,10 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 RAW, CLEAN = ROOT / "data" / "raw", ROOT / "data" / "clean"
 W0, W1 = 7 * 60 + 30, 18 * 60          # 07:30-18:00
-SPEED, WALK, CAP, WALK_MAX_KM = 30.0, 5.0, 35, 0.5
+SPEED, WALK, CAP, WALK_MAX_KM = 20.0, 5.0, 35, 0.5     # same driving as the new model (scripts/model.py)
+ROAD_FACTOR = 1.35                                         # road km = straight-line km x 1.35 (driving only)
 LATE_MARGIN, EARLY_MAX = 5, 10            # on time = reach the building 5-10 min before class
-DWELL_S = (15, 20)
+DWELL_S = (50, 70)
 RUNS = 10
 FLEET = int(sys.argv[1]) if len(sys.argv) > 1 else None     # what-if: buses looping on each route
 DAYS = ["mon", "tue", "wed", "thu", "fri"]
@@ -77,7 +78,7 @@ def cycle_min(route, dwell_min):
     """Round trip of one bus: along the route and back to the first stop, plus a stop at every stop."""
     pos = route["pos"]
     km = pos[-1][1] + hav(route["coord"][-1], route["coord"][0])
-    return km / SPEED * 60 + len(pos) * dwell_min
+    return km * ROAD_FACTOR / SPEED * 60 + len(pos) * dwell_min
 
 
 def headway(route, raw, dwell_min, rng=None):
@@ -167,7 +168,7 @@ def run(seed, routes, near, trips):
 
     def at(k, t0, p):                            # time the bus reaches stop p of route k
         _, km, n = routes[k]["pos"][p]
-        return t0 + km / SPEED * 60 + n * dwell
+        return t0 + km * ROAD_FACTOR / SPEED * 60 + n * dwell
 
     opts = {}                                    # (dorm stop, building) -> rides sorted by board time
     for o, b in {(o, b) for _, o, b, _ in trips}:

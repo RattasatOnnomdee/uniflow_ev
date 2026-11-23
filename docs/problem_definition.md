@@ -29,7 +29,7 @@
 | นักศึกษา | คณะวิทยาศาสตร์และเทคโนโลยีที่พักหอใน 1,124 คน | `data/raw/หอใน.xlsx` |
 | วันที่คิด | จันทร์–ศุกร์ (สายรถและตารางเดินรถเหมือนกันทุกวัน) | คำแนะนำอาจารย์ |
 | คาบที่สนใจ | คาบแรกของแต่ละวันเท่านั้น | ตารางเรียนแต่ละสาขาใน `data/raw/` |
-| ป้ายหอ (6) | Dorm (B03–B08), Dorm_C1 (C01), Dorm_C2 (C02–C03), Dorm_C5 (C04–C06), Dorm_C9 (C07–C11), Green (E, F, M) | `data/config/dorm_stop.csv` |
+| ป้ายหอ (6) | Dorm (B03–B08), Dorm_C1 (C01), Dorm_C2 (C02–C03), Dorm_C5 (C04–C06), Dorm_C9 (C07–C11), Green (E, F, M) | `data/stops/dorm_stop.csv` |
 | ตึกเรียน (9) | LC1, LC2, LC3, LC4, LC5, SC, SC3, LI, EGR ใช้ตำแหน่งตึก ไม่ใช่ป้าย | ศูนย์กลางตึกจาก `data/map` (LI ใช้ป้าย Social เพราะไม่มีในแผนที่) |
 | จุดพักรถ (1) | ศูนย์ประชุม (`Convention`) รถทุกคันออกจากที่นี่และกลับมาจอดที่นี่ | `data/raw/stops.csv` ("ศูนย์ประชุม / จุดพักรถ EV"), ทีมกำหนด 2026-11-23 |
 | จุดทั้งหมด | 6 ป้ายหอ + 9 ตึก + 1 จุดพักรถ = 16 จุด | `data/clean/points.csv` |
@@ -364,7 +364,7 @@ C8 เป็นเงื่อนไขแบบ soft คือไม่ห้�
 | ป้ายสายรถเก่า 5 สาย | `docs/reference/route_cards/` | ข้อมูลจริง: ป้ายทางการของมหาวิทยาลัย |
 | ตารางรถเก่า (ป้ายที่ผ่าน เวลาเดินรถ ความถี่) | `data/raw/routes.json` | ข้อมูลจริง: ทีมพิมพ์จากป้ายสายรถ |
 | แผนที่ถนนและตึก | `data/map/` | ข้อมูลจริง: ดาวน์โหลดจาก OpenStreetMap |
-| ตึกหอไหนขึ้นรถป้ายไหน | `data/config/dorm_stop.csv` | ทีม |
+| ตึกหอไหนขึ้นรถป้ายไหน | `data/stops/dorm_stop.csv` | ทีม |
 
 ### 10.2 เงื่อนไขของปัญหา
 
@@ -451,7 +451,7 @@ C8 เป็นเงื่อนไขแบบ soft คือไม่ห้�
 ### 11.1 ตารางและ key
 
 ```
-              config/dorm_stop.csv
+              stops/dorm_stop.csv
               PK: dorm (B03, C01, …)
                  │ home_stop
                  ▼
@@ -470,7 +470,7 @@ mon…fri ─┐                             ▲
 | `data/clean/students.csv` | `student_id` เช่น `S0001` | `mon`…`fri` → `schedule.subject_id`<br>`stop` → `points.point_id`<br>`dorm` → `dorm_stop.dorm` |
 | `data/clean/points.csv` | `point_id` เช่น `Dorm_C5`, `LC3` | — |
 | `data/clean/distance_km.csv` | แถว `point_id` × คอลัมน์ `point_id` | ทั้งสองแกน → `points.point_id` |
-| `data/config/dorm_stop.csv` | `dorm` เช่น `C04` | `home_stop` → `points.point_id` |
+| `data/stops/dorm_stop.csv` | `dorm` เช่น `C04` | `home_stop` → `points.point_id` |
 
 **ตัวอย่างการ join หนึ่งครั้ง:** หาว่านักศึกษา S0001 วันอังคารต้องไปไหน
 
@@ -559,7 +559,7 @@ UNIFLOW_HEADWAY=10 python3 scripts/run_experiment.py 2000 10  # แบบ B: อ
 | `histories.csv` | Z ที่ดีที่สุดหลังการประเมินแต่ละครั้ง สำหรับกราฟ convergence |
 | `best.json` | solution ที่ดีที่สุดของแต่ละการรัน |
 | `stats_friedman.csv`, `stats_pairs.csv` | ผลทดสอบทางสถิติ (`scripts/stats.py`) |
-| `timetable.xlsx`, `timetable_print.pdf/.html/.xlsx` | ตารางเดินรถของ solution ที่ดีที่สุด (`scripts/timetable.py`, `scripts/export_timetable.py`) |
+| `timetable.xlsx`, `timetable_print.pdf/.html/.xlsx`, `timetables/<ALGO>/` | ตารางเดินรถของ solution ที่ดีที่สุด (`scripts/timetable.py`, `scripts/export_timetable.py`) **เก็บเฉพาะแบบ D** โฟลเดอร์ของแบบอื่นเก็บแค่ตัวเลขผล |
 
 #### ผลแบบ D: routing อย่างเดียว (ผลหลัก)
 
@@ -694,7 +694,7 @@ UNIFLOW_FIXED_FLEET=6 python3 scripts/run_experiment.py 2000 10    # -> results/
 
 สรุป: แบบ B ให้บริการดีกว่าเล็กน้อย แต่ใช้รอบรถมากกว่าประมาณ 4.6 เท่า แบบ A จึงเหมาะกับการเปรียบเทียบอัลกอริทึม และประหยัดกว่า
 
-**Trade-off ของน้ำหนัก** (รันก่อนเพิ่มจุดพักรถ: `results/experiment_v3_lambda_0.5/`, `results/experiment_v3_lambda_0.9/`, SA เฉลี่ย 10 การรัน):
+**Trade-off ของน้ำหนัก** (รันก่อนเพิ่มจุดพักรถ, SA เฉลี่ย 10 การรัน, ไฟล์ผล λ1 = 0.5 และ 0.9 ไม่ได้เก็บไว้แล้ว ตัวเลขจากตอนรัน):
 
 | λ1 | คนสาย | รอเกิน 10 นาที (นาที/ครั้ง) | รอบรถ/วัน |
 |---|---|---|---|
@@ -714,7 +714,7 @@ UNIFLOW_FIXED_FLEET=6 python3 scripts/run_experiment.py 2000 10    # -> results/
 | v1 ไม่มีกฎถึงเร็ว | ถึงก่อนกี่นาทีก็ได้ | สายแค่ 0.7% แต่ solution ส่งรถเกือบทั้งหมดตอน 07:30 นักศึกษารอที่ตึกเฉลี่ย 75–112 นาที ใช้จริงไม่ได้ | `results/experiment_v1_no_early_rule/` |
 | v2 ห้ามถึงเร็วเด็ดขาด | ถึงได้เฉพาะ 5–10 นาทีก่อนเรียน ถ้าไม่มีนับเป็นสาย | เข้มเกินจริง (ถึงเร็ว 11 นาทีนับเท่ากับสาย) ผลแกว่งมาก (SA เฉลี่ยสาย 28%) | `results/experiment_v2_hard_10min/` |
 | v3 ไม่ควรถึงเร็ว (C8 soft) | ชอบ 5–10 นาที ถ้าไม่มีขึ้นรอบสำรอง และปรับ Z ตามนาทีที่รอเกิน | SA Z 0.047, สาย 1.5%, 41 รอบ/วัน | `results/experiment_v3_free_departures/` |
-| v3 + ทุก 10 นาที | แบบ B ยังไม่มีจุดพักรถ | Z ≈ 0.27, สาย 0.4–1.1%, ประมาณ 183 รอบ/วัน (โฟลเดอร์ผลถูกล้างแล้ว ตัวเลขจาก log ของการรัน) | `results/experiment_headway_10/` (ว่าง) |
+| v3 + ทุก 10 นาที | แบบ B ยังไม่มีจุดพักรถ | Z ≈ 0.27, สาย 0.4–1.1%, ประมาณ 183 รอบ/วัน (ตัวเลขจาก log ของการรัน) | ไม่ได้เก็บไว้ |
 | v4 + จุดพักรถ | C9: ออกจากและกลับศูนย์ประชุม ทั้งแบบ A และ B | ดูข้อ 12.3 ผลใกล้ v3 แต่ใช้รถมากขึ้น 1–3 คัน | `results/experiment_depot_free_departures/`, `results/experiment_depot_headway_10/` |
 | v5 แบบ C | 5 สาย × 6 คัน รอบละ 1 คัน ไม่มีรถเสริม ขึ้นคันก่อนหน้าได้ถ้าเต็ม | ดูข้อ 12.3 | `results/experiment_depot_fleet6_1bus/` |
 | **v6 แบบ D (ผลหลัก)** | routing อย่างเดียว ตารางล็อก Z ใช้ระยะทาง ถ้ารถเต็มรอคันหลัง | ดูข้อ 12.3 (รันครั้งแรกด้วยกติกาขึ้นคันก่อนหน้า แล้วทีมเปลี่ยนเป็นรอคันหลัง จึงหยุดและรันใหม่) | `results/experiment_depot_routing_only/` |

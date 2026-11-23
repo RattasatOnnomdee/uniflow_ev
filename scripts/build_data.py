@@ -146,7 +146,7 @@ def build_students(first, rng):
     cases_by = first.groupby(["program", "year"])["case"].unique()
     wide = first.pivot(index="case", columns="day", values="subject_id").reindex(columns=DAYS)
 
-    stop_of = pd.read_csv(ROOT / "data" / "config" / "dorm_stop.csv").set_index("dorm")["home_stop"]
+    stop_of = pd.read_csv(ROOT / "data" / "stops" / "dorm_stop.csv").set_index("dorm")["home_stop"]
     rows, year_turn = [], {p: 0 for p in programs}
     for i in range(n):
         p = prog[i]
@@ -184,7 +184,7 @@ DEPOT = "Convention"          # stops.csv: "ศูนย์ประชุม / 
 
 def build_points():
     stops = pd.read_csv(RAW / "stops.csv").set_index("id")
-    dorm_stops = pd.read_csv(ROOT / "data" / "config" / "dorm_stop.csv")["home_stop"].unique()
+    dorm_stops = pd.read_csv(ROOT / "data" / "stops" / "dorm_stop.csv")["home_stop"].unique()
     get = osm_centres()
 
     rows = [(s, "dorm", stops.at[s, "name_th"], stops.at[s, "lat"], stops.at[s, "lon"], "stops.csv")
