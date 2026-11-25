@@ -8,3 +8,4 @@ __pycache__/
 # run logs and temporary files
 *.log
 runs_partial.csv
+/.claude
