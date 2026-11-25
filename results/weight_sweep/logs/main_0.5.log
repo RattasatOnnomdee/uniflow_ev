@@ -1,0 +1,69 @@
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+40 runs, budget 2000, lambda = (0.5, 0.5), 9 processes -> /Users/rattasatonnomdee/Desktop/Uniflow_EV_Final/results/experiment_depot_routing_only
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+done SA   seed 2: Z 0.2363  late 8.9%  B 289  (243s)
+done SA   seed 1: Z 0.2418  late 6.6%  B 289  (243s)
+done SA   seed 0: Z 0.2615  late 8.7%  B 285  (254s)
+done GA   seed 0: Z 0.2851  late 6.7%  B 288  (261s)
+done PSO  seed 0: Z 0.3117  late 10.6%  B 285  (269s)
+done GA   seed 1: Z 0.2667  late 6.6%  B 290  (279s)
+done PSO  seed 1: Z 0.2976  late 3.8%  B 288  (313s)
+done ACO  seed 1: Z 0.2810  late 6.4%  B 289  (337s)
+done ACO  seed 0: Z 0.2812  late 2.8%  B 290  (349s)
+done GA   seed 2: Z 0.2767  late 10.1%  B 287  (233s)
+done SA   seed 3: Z 0.2167  late 5.6%  B 290  (233s)
+done PSO  seed 2: Z 0.3255  late 15.5%  B 285  (271s)
+done ACO  seed 2: Z 0.2759  late 5.2%  B 289  (277s)
+done PSO  seed 3: Z 0.3210  late 9.8%  B 284  (254s)
+done GA   seed 3: Z 0.2905  late 5.8%  B 287  (275s)
+done SA   seed 4: Z 0.2403  late 2.9%  B 289  (218s)
+done ACO  seed 3: Z 0.2744  late 5.8%  B 286  (278s)
+done GA   seed 4: Z 0.2829  late 9.9%  B 287  (245s)
+done PSO  seed 4: Z 0.3023  late 7.6%  B 287  (225s)
+done ACO  seed 4: Z 0.2349  late 3.1%  B 289  (225s)
+done SA   seed 5: Z 0.2376  late 2.6%  B 289  (225s)
+done GA   seed 5: Z 0.2491  late 8.9%  B 286  (209s)
+done SA   seed 6: Z 0.2132  late 6.0%  B 290  (200s)
+done PSO  seed 5: Z 0.3446  late 16.9%  B 286  (237s)
+done ACO  seed 5: Z 0.2659  late 8.6%  B 288  (263s)
+done GA   seed 6: Z 0.2755  late 2.4%  B 289  (233s)
+done PSO  seed 6: Z 0.3276  late 8.4%  B 287  (239s)
+done SA   seed 7: Z 0.2464  late 7.8%  B 286  (223s)
+done ACO  seed 6: Z 0.2574  late 4.1%  B 289  (252s)
+done PSO  seed 7: Z 0.3216  late 10.8%  B 285  (227s)
+done GA   seed 7: Z 0.3045  late 6.2%  B 286  (245s)
+done SA   seed 8: Z 0.2320  late 3.1%  B 291  (226s)
+done ACO  seed 7: Z 0.2670  late 8.3%  B 288  (249s)
+done PSO  seed 8: Z 0.3471  late 15.0%  B 285  (213s)
+done GA   seed 8: Z 0.2647  late 4.0%  B 287  (230s)
+done ACO  seed 8: Z 0.2435  late 5.3%  B 288  (225s)
+done SA   seed 9: Z 0.2159  late 5.6%  B 290  (181s)
+done GA   seed 9: Z 0.2875  late 7.4%  B 287  (186s)
+done ACO  seed 9: Z 0.2617  late 6.8%  B 288  (186s)
+done PSO  seed 9: Z 0.3231  late 7.7%  B 284  (211s)
+
+           Z         late_rate         early_min_per_trip              B         buses         rounds_per_bus        
+        mean     std      mean     std               mean     std   mean     std  mean     std           mean     std
+algo                                                                                                                 
+ACO   0.2643  0.0155    0.0564  0.0195             0.8959  0.2552  288.4  1.0750  27.5  1.2693          10.52  0.4590
+GA    0.2783  0.0155    0.0679  0.0244             0.7340  0.3346  287.4  1.2649  27.1  1.5239          10.62  0.5884
+PSO   0.3222  0.0159    0.1063  0.0411             0.5006  0.4780  285.6  1.3499  27.7  1.3375          10.33  0.5012
+SA    0.2342  0.0152    0.0577  0.0233             0.7985  0.3981  288.8  1.8738  25.7  1.4181          11.27  0.6413
