@@ -51,7 +51,6 @@ python3 notebooks/make_notebook.py && jupyter nbconvert --to notebook --execute 
 อื่น ๆ:
 
 - what-if ตารางเก่าใช้รถวนสายละ 6 คัน `python3 scripts/old_timetable.py 6`
-- ผลกวาด λ ของสูตร Z เดิม (ก่อน 2026-11-25) อยู่ใน `results/weight_sweep_v1_old_Z/`
 
 ผลของแบบที่ทดลองก่อนหน้า (A, B, C, D รอบแรก, v1–v3) และโค้ดของแบบเหล่านั้น อยู่ใน commit `d7b8424`
 ผลของแบบเส้นตรง × 1.35 (ก่อน 2026-11-24) อยู่ใน commit `02027cc`
@@ -85,7 +84,7 @@ scripts/
 results/
   experiment_depot_routing_only/   ผลการทดลอง: runs.csv, best.json, histories.csv, stats_*.csv,
                                    ตารางเดินรถ timetable*.{xlsx,csv,html,pdf}, timetables/<ALGO>/ = ของแต่ละอัลกอริทึม
-  weight_sweep/                    ผลกวาด λ1 = 0.1–0.9, กราฟ Pareto (weight_sweep_v1_old_Z/ = สูตรเดิม)
+  weight_sweep/                    ผลกวาด λ1 = 0.1–0.9, กราฟ Pareto
   pop_sensitivity/, param_sensitivity/   ผลทดสอบความไว
   road_network_validation/         ผลตรวจระยะถนน
 ```

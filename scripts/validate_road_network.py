@@ -155,7 +155,7 @@ def main():
         ev_o, ev_n = evaluate(old_best[key], data_old, SEEDS_FINAL), evaluate(old_best[key], data, SEEDS_FINAL)
         say(f"  same solution simulated: late {ev_o['late_rate']:.1%} -> {ev_n['late_rate']:.1%}, "
             f"km/day {ev_o['D']:.0f} -> {ev_n['D']:.0f}, Z {ev_o['Z']:.3f} -> {ev_n['Z']:.3f} "
-            "(Z after uses the new D_old)")
+            "(Z uses D_min)")
 
     # ---------------------------------------------------------------- test 5: algorithms
     say("\nTEST 5  every algorithm runs on the new matrix (budget 150, seed 0)")

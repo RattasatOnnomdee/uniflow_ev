@@ -41,7 +41,6 @@ LAMBDA = (0.5, 0.5)           # equal weights of the two 0-1 terms (advisor 2026
 #            54 departures x 5 routes, each sending at least 1 bus on the shortest round that exists
 #            (depot -> one dorm stop -> one building -> depot = 3.936 km, Green -> LC1) = 270 x 3.936 km.
 #            model.d_min(data) recomputes it; test_simulate.py checks the constant.
-# Before 2026-11-25: Z = 0.7 (L + 0.5 E/60)/N + 0.3 D/D_OLD (mixed units: trips + minutes; D/D_OLD not bounded).
 D_MIN = 1062.72
 # D_OLD = road km per day of the old timetable = 204 rounds x loop length on the same road network
 #         (scripts/old_timetable.py part 1). Kept for comparison only, not in Z.

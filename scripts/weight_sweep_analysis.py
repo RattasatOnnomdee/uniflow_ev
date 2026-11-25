@@ -11,8 +11,7 @@ Output: results/weight_sweep/
   fig_lambda_effect.png, fig_pareto.png
 
 Knee rule (fixed before looking at the results, section 5 of the analysis):
-  axes = the two terms of Z: x = f_D = 1 - D_min / km, y = f_late = late rate (both 0-1, 2026-11-25;
-  before: x = km / D_old); front ends = lowest late rate and lowest km;
+  axes = the two terms of Z: x = f_D = 1 - D_min / km, y = f_late = late rate (both 0-1); front ends = lowest late rate and lowest km;
   knee = front point furthest from the straight line between the two ends.
 
 Run:  python3 scripts/weight_sweep_analysis.py
