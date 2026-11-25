@@ -2,8 +2,10 @@
 
 Steps (docs/problem_definition.md, sections 3-6):
   1. Times. Every bus leaves the depot (convention centre), drives empty to the route's first dorm stop, serves
-     the route and drives empty back. Time to reach each point = road km (straight line x 1.35) / 20 km/h
-     + 50-70 s at every stop before it. Cycle time = to the last building + stop + empty run back to the depot.
+     the route and drives empty back. Time to reach each point = road-network km / 20 km/h
+     + 50-70 s at every stop before it (two buildings that share one bus stop, e.g. LC2 and LC3, back to back
+     = one stop). Cycle time = to the last building + stop + empty run back to the depot.
+     A route with a leg that has no road path is infeasible: Z = inf (rejected).
   2. Rides. For each (dorm stop, building) pair: every departure of every route that visits both.
   3. Buses per departure (m). With 60 s stops, each student counts 1/k on each of the k rides that
      reach the building 5-10 min before class (or 1 on the fallback ride below);
@@ -16,18 +18,19 @@ Steps (docs/problem_definition.md, sections 3-6):
        - students board in order of that departure time (random order within the same time);
          if the departure is full they take the next ride;
        - late = arrive after class start - 5 min, or no ride at all;
-       - early = minutes waited beyond 10 min before class (E, summed).
+       - early = minutes waited beyond 10 min before class (E, summed) and the number of such trips
+         (soft constraint C8: reported next to Z, not inside it).
      Because every route visits all dorm stops before the buildings, the most people on a bus is when it
      leaves the last dorm stop, so capacity = 35 x m per departure.
   5. B = sum of m (per day), D = sum of m x round km (per day). L, E = mean over seeds over 5 days.
-     Z = lambda1 * (L + 0.5 * E / 60) / N + lambda2 * D / D_old
-     (1 hour of extra waiting costs as much as half a late student)
+     Z = lambda1 * L / N + lambda2 * (1 - D_min / D)      both terms are shares in [0, 1], both minimised
+     (D_min = 1062.72 km/day, a lower bound fixed from the data before searching, see model.py)
 """
 import math
 
 import numpy as np
 
-from model import (BUS_PER_ROUTE, CAP, D_OLD, DWELL_S, EARLY_COST, EARLY_MAX, FLEET, LAMBDA, LATE_MARGIN,
+from model import (BUS_PER_ROUTE, CAP, D_MIN, DWELL_S, EARLY_MAX, FLEET, LAMBDA, LATE_MARGIN,
                    SPEED)
 
 SEEDS_SEARCH = (0, 1, 2)          # same seeds for every solution while searching
@@ -42,10 +45,20 @@ def route_times(route, data, dwell_s):
     seq = [data.idx[p] for p in route["dorms"] + route["blds"]]
     home = data.idx[data.depot] if data.depot else seq[0]
     lead = data.dist[home, seq[0]]                                   # empty run depot -> first dorm
-    km = lead + np.concatenate([[0.0], np.cumsum([data.dist[a, b] for a, b in zip(seq, seq[1:])])])
-    off = km / SPEED * 60 + np.arange(len(seq)) * dwell_s / 60
+    legs = np.array([data.dist[a, b] for a, b in zip(seq, seq[1:])])
+    km = lead + np.concatenate([[0.0], np.cumsum(legs)])
+    stop_no = np.cumsum(np.concatenate([[1], legs > 0])) - 1         # same bus stop back to back = one stop
+    off = km / SPEED * 60 + stop_no * dwell_s / 60
     cycle = off[-1] + dwell_s / 60 + data.dist[seq[-1], home] / SPEED * 60
     return dict(zip(seq, off)), cycle
+
+
+def route_feasible(route, data):
+    """True if every leg depot -> dorms -> buildings -> depot has a road path."""
+    seq = [data.idx[p] for p in route["dorms"] + route["blds"]]
+    home = data.idx[data.depot] if data.depot else seq[0]
+    path = [home] + seq + [home]
+    return all(np.isfinite(data.dist[a, b]) for a, b in zip(path, path[1:]))
 
 
 def route_loop_km(route, data):
@@ -142,17 +155,25 @@ def fleet(sol, data, deps, rides):
 
 def evaluate(sol, data, seeds=SEEDS_SEARCH, detail=False):
     """Run the simulation. Returns dict with L, B, Z (and more when detail=True)."""
+    bad = [k + 1 for k, r in enumerate(sol) if not route_feasible(r, data)]
+    if bad:                                   # no road path on some leg: reject (never count it as 0 km)
+        return {"L": float(data.N), "late_rate": 1.0, "f_D": 1.0, "E": 0.0, "early_min_per_trip": 0.0,
+                "early_rate": 0.0, "B": 0,
+                "D": float("inf"), "Z": float("inf"), "infeasible_routes": bad, "feasible": False,
+                "wait_mean_min": None, "wait_max_min": None, "skipped_departures": None,
+                "buses": 0, "rounds_per_bus": 0, "seat_use": 0}
     mid = sum(DWELL_S) / 2
     deps, rides = build_rides(sol, data, mid)
     m, want = fleet(sol, data, deps, rides)
     B = int(m.sum())
 
-    lates, earlies, riders = [], [], 0
+    lates, earlies, early_n, riders = [], [], [], 0
+    wait_sum, wait_n, wait_max = 0.0, 0, 0.0          # minutes at the building before class (reporting only)
     for seed in seeds:
         rng = np.random.default_rng(seed)
         dwell = rng.uniform(*DWELL_S)
         deps_s, rides_s = build_rides(sol, data, dwell)
-        late, early = 0, 0.0
+        late, early, n_early = 0, 0.0, 0
         for day in data.trips:
             n = len(day[0])
             pick = choose(day, rides_s, rng)
@@ -174,21 +195,29 @@ def evaluate(sol, data, seeds=SEEDS_SEARCH, detail=False):
                 seats[dep[p]] -= 1
                 riders += 1
                 wait = day[2][i] - arrive[p]                     # minutes before class
+                if wait >= 0:
+                    wait_sum, wait_n, wait_max = wait_sum + wait, wait_n + 1, max(wait_max, wait)
                 if wait < LATE_MARGIN:
                     late += 1
                 elif wait > EARLY_MAX:
-                    early += wait - EARLY_MAX                    # extra waiting beyond 10 min
+                    early += wait - EARLY_MAX                    # extra waiting beyond 10 min (reported, C8)
+                    n_early += 1
         lates.append(late)
         earlies.append(early)
+        early_n.append(n_early)
 
     L = float(np.mean(lates))
     E = float(np.mean(earlies))                                  # extra waiting minutes over 5 days
     l1, l2 = LAMBDA
-    late_eff = L + EARLY_COST * E / 60                           # 1 hour extra wait = 0.5 late student
     loop = [route_loop_km(r, data) for r in sol]
     D = float(sum(mm * loop[k] for (k, _, _), mm in zip(deps, m)))   # km driven per day, empty runs included
-    Z = l1 * late_eff / data.N + l2 * D / D_OLD
-    out = {"L": L, "late_rate": L / data.N, "E": E, "early_min_per_trip": E / data.N, "B": B, "D": D, "Z": Z}
+    f_late, f_D = L / data.N, 1 - D_MIN / D                      # both in [0, 1], both minimised
+    Z = l1 * f_late + l2 * f_D
+    out = {"L": L, "late_rate": f_late, "f_D": f_D, "E": E, "early_min_per_trip": E / data.N,
+           "early_rate": float(np.mean(early_n)) / data.N, "B": B, "D": D, "Z": Z,
+           # reporting only (not in Z): wait at the building before class, departures that got no bus
+           "wait_mean_min": round(wait_sum / max(1, wait_n), 2), "wait_max_min": round(float(wait_max), 1),
+           "skipped_departures": int((m == 0).sum()), "feasible": True}
     if detail:
         def peak(route=None):                                  # most buses on the road at the same time
             ev = sorted([(t, mm) for (kk, t, c), mm in zip(deps, m) if route in (None, kk)] +

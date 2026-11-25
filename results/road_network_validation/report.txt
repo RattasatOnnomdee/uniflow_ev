@@ -1,0 +1,57 @@
+graph: 1072 nodes, 2352 directed edges, 26 removed (access private/no, motorway/trunk); largest strongly connected part 1048 of 1072 nodes
+
+TEST 1  210 ordered pairs; road / straight line: median 1.53x, min 1.00x, max 4.93x; pairs with D[i][j] != D[j][i]: 100 of 105; unreachable: 0; shared stops (0 km, different points): LC2-LC3, LC4-LC5
+  largest detours (road vs straight line between the stops):
+    LC1 -> Green: 0.11 km straight, 0.53 km road (4.9x)
+    SC -> SC3: 0.14 km straight, 0.49 km road (3.4x)
+    SC3 -> SC: 0.14 km straight, 0.49 km road (3.4x)
+    LC2 -> SC: 0.37 km straight, 1.21 km road (3.3x)
+    LC3 -> SC: 0.37 km straight, 1.21 km road (3.3x)
+    LI -> SC: 0.26 km straight, 0.82 km road (3.1x)
+
+TEST 2  LC2 and LC3
+  LC2: building centre 14.073541,100.606220; bus stop LC3 14.072164,100.606137; road edge 2419089642->2373203061 (ถนนปรีดี พนมยงค์, residential), 27 m along a 226 m edge, pin 4.1 m from the road, stop on the left of the travel direction
+  LC3: building centre 14.072622,100.606300; bus stop LC3 14.072164,100.606137; road edge 2419089642->2373203061 (ถนนปรีดี พนมยงค์, residential), 27 m along a 226 m edge, pin 4.1 m from the road, stop on the left of the travel direction
+  straight line between building centres 0.103 km (old model 0.139 km road); road network LC2 -> LC3 0.000 km (same bus stop: the team's stop notes say LC2 is reached on foot from the LC3 stop; no separate LC2 stop exists in data/raw/stops.csv)
+  across the road LC3 -> LC3_Opp: straight line 30 m, road 0.369 km; route: ถนนปรีดี พนมยงค์ [residential]
+  across the road LC3_Opp -> LC3: straight line 30 m, road 0.084 km; route: ถนนปรีดี พนมยงค์ [residential]
+  LC3 -> LC4: road 0.299 km via ถนนปรีดี พนมยงค์ [residential]
+  LC4 -> LC3: road 0.257 km via ถนนปรีดี พนมยงค์ [residential]
+  LC1 -> LC3: road 0.423 km via ถนนปรีดี พนมยงค์ [residential]
+
+TEST 3  route feasibility on the road network
+  best solutions of the previous experiment (50 solutions, 250 routes): 250 feasible, 0 infeasible
+  1000 random repaired solutions: 1000 valid (including the road-path rule), 1000 drivable
+  old route 1A: 10 stops, loop 6.80 km on the road network: drivable
+  old route 1B: 10 stops, loop 6.57 km on the road network: drivable
+  old route 2: 19 stops, loop 9.12 km on the road network: drivable
+  old route 3: 15 stops, loop 6.72 km on the road network: drivable
+  old route 5: 15 stops, loop 6.54 km on the road network: drivable
+  artificial cut Dorm -> LC3 (check of the rule only): problems = ['route 0: no road path Dorm -> LC3'], Z = inf
+
+TEST 4  travel time before (building centres, straight line x 1.35) and after (bus stops, road network)
+  solution SA_3 (best of the previous experiment)
+    route 1 Green | LC2>LC5>LC4: loop 3.99 -> 4.05 km, round trip 16.0 -> 15.1 min
+    route 2 Dorm_C9>Dorm_C5>Dorm_C2>Dorm | LC1>LC2>LC5>LC4: loop 6.51 -> 6.81 km, round trip 27.5 -> 27.4 min
+    route 3 Green>Dorm_C9 | LI>SC>EGR: loop 4.91 -> 6.16 km, round trip 19.7 -> 23.5 min
+    route 4 Dorm>Dorm_C2>Dorm_C5>Dorm_C9 | LI>SC>SC3>LC3: loop 6.70 -> 8.46 km, round trip 28.1 -> 33.4 min
+    route 5 Green | LC1>LC3>SC3: loop 3.93 -> 4.67 km, round trip 15.8 -> 18.0 min
+  all pairs: driving minutes before 3.1 on average, after 3.6
+  same solution simulated: late 1.4% -> 10.1%, km/day 1530 -> 1741, Z 0.320 -> 0.427 (Z after uses the new D_old)
+
+TEST 5  every algorithm runs on the new matrix (budget 150, seed 0)
+  RS: valid True, drivable True, Z 0.6019, late 27.2%, 6 s
+  SA: valid True, drivable True, Z 0.5035, late 21.4%, 7 s
+  GA: valid True, drivable True, Z 0.5296, late 17.8%, 7 s
+  PSO: valid True, drivable True, Z 0.5805, late 26.4%, 6 s
+  ACO: valid True, drivable True, Z 0.4699, late 12.2%, 11 s
+
+TEST 6  simulation checks
+  route 1: 54 departures 07:30-16:20, gaps [np.int64(10)] min, bus rounds 59, most buses on the road 4 (limit 6), loop 4.05 km
+  route 2: 54 departures 07:30-16:20, gaps [np.int64(10)] min, bus rounds 59, most buses on the road 6 (limit 6), loop 6.81 km
+  route 3: 54 departures 07:30-16:20, gaps [np.int64(10)] min, bus rounds 58, most buses on the road 6 (limit 6), loop 6.16 km
+  route 4: 54 departures 07:30-16:20, gaps [np.int64(10)] min, bus rounds 57, most buses on the road 6 (limit 6), loop 8.46 km
+  route 5: 54 departures 07:30-16:20, gaps [np.int64(10)] min, bus rounds 56, most buses on the road 4 (limit 6), loop 4.67 km
+  departures every 10 min: True; max buses per route 6 <= 6: True; total buses 26
+  late 482.5 of 4789 trips (10.1%), extra wait 0.75 min per trip, bus rounds 289, km/day 1741.0 (= sum of buses x loop km: 1741.0)
+  route 1, 07:30 departure: Green 07:35, LC2 07:38, LC5 07:40, LC4 07:40, back at depot 07:45

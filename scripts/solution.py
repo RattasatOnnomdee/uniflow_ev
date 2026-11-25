@@ -42,6 +42,11 @@ def problems(sol, data):
             out.append(f"route {k}: unknown point")
         if r["deps"] != DEPS:
             out.append(f"C2: route {k} departures must be every 10 min 07:30-16:20")
+        seq = [data.idx[p] for p in r["dorms"] + r["blds"] if p in data.idx]
+        home = data.idx[data.depot] if data.depot else (seq[0] if seq else None)
+        path = [home] + seq + [home] if seq else []
+        out += [f"route {k}: no road path {data.ids[a]} -> {data.ids[b]}"
+                for a, b in zip(path, path[1:]) if not np.isfinite(data.dist[a, b])]
     covered = {p for r in sol for p in r["blds"]}
     out += [f"C3: {b} has no route" for b in data.blds if b not in covered]
     covered = {p for r in sol for p in r["dorms"]}

@@ -33,7 +33,7 @@ def route(*deps):
 
 
 def check(name, got, expect, tol=1e-9):
-    ok = all(abs(got[k] - v) < tol for k, v in expect.items())
+    ok = all(got[k] == v or abs(got[k] - v) < tol for k, v in expect.items())   # == also matches inf
     print(("PASS " if ok else "FAIL ") + name, {k: got[k] for k in expect}, "expected", expect)
     assert ok
 
@@ -78,10 +78,32 @@ check("depot: on time", evaluate([route(450)], depot_world(3, 466)), {"L": 0, "B
 check("depot: empty run makes it late", evaluate([route(450)], depot_world(3, 464)), {"L": 3, "B": 1})
 
 # 9. distance term. Depot world D -- X -- A: one round = D->A 3 km + A->X 1.5 km + X->D 1.5 km = 6 km;
-#    2 departures x 1 bus -> D = 12 km per day, and Z = 0.7 x (L + 0.5 E / 60) / N + 0.3 x D / D_old.
+#    2 departures x 1 bus -> D = 12 km per day, and Z = l1 x L / N + l2 x (1 - D_min / D).
+#    (D_min is the real campus bound, so f_D is negative in this toy world: only the formula is checked.)
 r9 = evaluate([route(450, 460)], depot_world(3, 466))
 check("km per day", r9, {"D": 12.0, "B": 2})
-check("Z uses km", r9, {"Z": 0.7 * (r9["L"] + 0.5 * r9["E"] / 60) / 3 + 0.3 * 12.0 / simulate.D_OLD})
+l1, l2 = simulate.LAMBDA
+check("Z = l1 L/N + l2 (1 - D_min/D)", r9, {"Z": l1 * r9["L"] / 3 + l2 * (1 - simulate.D_MIN / 12.0)})
+
+# 9b. D_min in model.py is the lower bound recomputed from the real data (270 rounds x shortest round).
+from model import D_MIN, d_min, load_data
+check("D_MIN matches the data", {"D_MIN": round(d_min(load_data()), 2)}, {"D_MIN": D_MIN})
+
+# 10. road network: distances are one-way (D[i][j] != D[j][i]) and "no road" is inf, never 0.
+#     A -> X 1.5 km, X -> A 2.5 km (a detour on the way back): one round = 4 km, 2 departures -> 8 km per day.
+ONEWAY = np.array([[0.0, 1.5], [2.5, 0.0]])
+r10 = evaluate([route(450, 460)], Data(["A", "X"], ["A"], ["X"], ONEWAY, world(3, OK).trips))
+check("one-way distances", r10, {"D": 8.0, "L": 0})
+NOROAD = np.array([[0.0, np.inf], [1.5, 0.0]])
+r11 = evaluate([route(450)], Data(["A", "X"], ["A"], ["X"], NOROAD, world(3, OK).trips))
+check("no road path -> rejected", r11, {"Z": float("inf"), "L": 3})
+
+# 11. two buildings at the same bus stop (two buildings served by one stop): X and Y are 0 km apart, the bus stops once.
+#     Time to Y = time to X, so a class at Y 07:40 is on time exactly like X.
+SHARED = np.array([[0.0, 1.5, 1.5], [1.5, 0.0, 0.0], [1.5, 0.0, 0.0]])
+t12 = simulate.route_times({"dorms": ["A"], "blds": ["X", "Y"], "deps": [450]},
+                           Data(["A", "X", "Y"], ["A"], ["X", "Y"], SHARED, world(3, OK).trips), 20)[0]
+check("shared stop: one stop, same time", {"dt": t12[2] - t12[1]}, {"dt": 0.0})
 
 simulate.SPEED, simulate.DWELL_S = _REAL
 print("all tests passed")

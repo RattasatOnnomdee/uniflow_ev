@@ -1,0 +1,67 @@
+lambda1 values: [np.float64(0.1), np.float64(0.2), np.float64(0.3), np.float64(0.4), np.float64(0.5), np.float64(0.6), np.float64(0.7), np.float64(0.8), np.float64(0.9)]; runs: 360 ({0.1: 40, 0.2: 40, 0.3: 40, 0.4: 40, 0.5: 40, 0.6: 40, 0.7: 40, 0.8: 40, 0.9: 40}); all final solutions drivable: True
+
+mean of 10 runs per lambda (all algorithms pooled):
+         late_rate        km    f_D  early_rate  early_min_per_trip  wait_mean_min  wait_max_min   buses
+lambda1                                                                                                 
+0.1          0.524  1406.495  0.243       0.175               0.306          9.208        14.112  18.300
+0.2          0.386  1461.010  0.271       0.191               0.320          8.841        14.040  20.350
+0.3          0.309  1524.250  0.300       0.224               0.443          9.010        14.393  21.500
+0.4          0.117  1850.183  0.420       0.353               0.695          9.339        14.972  24.875
+0.5          0.072  2056.370  0.477       0.328               0.732          9.207        15.045  27.000
+0.6          0.054  2182.358  0.508       0.336               0.694          9.273        15.822  27.800
+0.7          0.048  2309.812  0.534       0.344               0.718          9.324        17.155  28.325
+0.8          0.045  2469.925  0.566       0.313               0.678          9.076        18.155  28.950
+0.9          0.047  2539.762  0.578       0.305               0.652          8.950        17.425  29.200
+
+algorithm ranking per lambda (Friedman on Z, mean rank, lower = better):
+ lambda1  chi2        p               order
+     0.1 25.32 0.000013 SA < GA < PSO < ACO
+     0.2 27.12 0.000006 SA < GA < PSO < ACO
+     0.3 27.12 0.000006 SA < GA < ACO < PSO
+     0.4 27.00 0.000006 SA < ACO < GA < PSO
+     0.5 26.76 0.000007 SA < ACO < GA < PSO
+     0.6 21.96 0.000066 SA < GA < ACO < PSO
+     0.7 22.20 0.000059 SA < ACO < GA < PSO
+     0.8 25.56 0.000012 SA < GA < ACO < PSO
+     0.9 24.00 0.000025 SA < GA < ACO < PSO
+
+Pareto front of the 360 final solutions (late rate vs km/day): 22 points
+ lambda1 algo  seed  late_rate     km    f_D  early_rate  wait_mean_min  knee
+     0.1   SA     1     0.5454 1331.2 0.2017      0.2664           9.75 False
+     0.1   SA     4     0.5341 1340.0 0.2069      0.2676           9.72 False
+     0.1   SA     7     0.5137 1340.5 0.2072      0.2376           9.56 False
+     0.1   SA     0     0.4502 1362.6 0.2201      0.1137           8.98 False
+     0.2   SA     0     0.3999 1381.7 0.2309      0.1570           9.03 False
+     0.2   SA     1     0.3447 1389.4 0.2351      0.2376           9.13 False
+     0.2   SA     9     0.3431 1396.7 0.2391      0.2662           9.34 False
+     0.3   SA     4     0.3374 1410.2 0.2464      0.2690           8.66 False
+     0.3   SA     0     0.2771 1428.3 0.2560      0.2264           8.88 False
+     0.3   SA     1     0.2421 1449.0 0.2666      0.2201           8.67 False
+     0.3   SA     7     0.1651 1629.2 0.3477      0.5124          10.29 False
+     0.4   SA     8     0.1054 1668.7 0.3631      0.2297           8.87 False
+     0.4   SA     6     0.0624 1675.0 0.3655      0.2452           9.35 False
+     0.4   SA     5     0.0595 1678.6 0.3669      0.2461           9.35  True
+     0.5   SA     9     0.0555 1703.9 0.3763      0.2398           8.78 False
+     0.6   SA     2     0.0499 1716.4 0.3808      0.2474           9.26 False
+     0.5   SA     8     0.0306 1875.5 0.4334      0.3058           9.44 False
+     0.5   SA     5     0.0259 1929.9 0.4493      0.4199          10.13 False
+     0.6   SA     9     0.0175 1937.8 0.4516      0.2892           9.38 False
+     0.6   SA     6     0.0127 1970.1 0.4606      0.4368          10.11 False
+     0.7   SA     7     0.0092 2060.5 0.4842      0.3381           9.80 False
+     0.9   SA     2     0.0052 2301.4 0.5382      0.2811           8.79 False
+
+knee: SA seed 5 (found with lambda1 = 0.4): late 5.95%, 1679 km/day, f_D 0.367, early >10 min 24.6%
+  weighted sum picks the knee for lambda1 in [0.36, 0.59] (at the knee 1 km/day = 1.26 to 3.21 late trips per week)
+
+Spearman correlations:
+                        set   n  late_vs_km  late_vs_wait  km_vs_wait  late_vs_E  late_vs_early_rate
+final solutions, all lambda 360      -0.740        -0.108      -0.043     -0.405              -0.449
+         final, lambda1=0.1  40       0.027         0.397      -0.295      0.433               0.354
+         final, lambda1=0.2  40       0.176        -0.128      -0.447      0.236              -0.142
+         final, lambda1=0.3  40      -0.018        -0.009       0.493      0.145              -0.178
+         final, lambda1=0.4  40      -0.301        -0.007       0.218     -0.106               0.074
+         final, lambda1=0.5  40       0.149        -0.125      -0.293     -0.075              -0.066
+         final, lambda1=0.6  40       0.386        -0.082      -0.134     -0.047              -0.086
+         final, lambda1=0.7  40       0.411        -0.288      -0.374     -0.175              -0.198
+         final, lambda1=0.8  40       0.445        -0.206      -0.306     -0.070              -0.111
+         final, lambda1=0.9  40       0.339        -0.357      -0.295     -0.215              -0.097
