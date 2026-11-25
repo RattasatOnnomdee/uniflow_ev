@@ -3,7 +3,6 @@
 Every algorithm gets the same budget = number of different solutions it may evaluate,
 and returns the best solution it found and its history (best Z after each evaluation).
 
-  RS   random search: keep drawing random solutions                         (baseline)
   SA   simulated annealing: one move at a time, sometimes accept a worse solution
   GA   genetic algorithm: population, tournament selection, route crossover, mutation by moves
   PSO  particle swarm: each particle copies routes from its own best and from the swarm best
@@ -25,7 +24,7 @@ class Budget:
 
     def __init__(self, data, n):
         self.data, self.n = data, n
-        self.cache, self.history = {}, []
+        self.cache, self.history, self.archive = {}, [], []
         self.best, self.best_z = None, math.inf
 
     def left(self):
@@ -36,39 +35,55 @@ class Budget:
         if key not in self.cache:                     # same solution again: free, not counted
             if not self.left():
                 return math.inf
-            z = evaluate(sol, self.data)["Z"]
+            ev = evaluate(sol, self.data)
+            z = ev["Z"]
             self.cache[key] = z
+            self.archive.append(dict(eval=len(self.history) + 1, Z=z, late_rate=ev["late_rate"],
+                                     early_rate=ev["early_rate"], early_min_per_trip=ev["early_min_per_trip"],
+                                     km=ev["D"], B=ev["B"]))
             if z < self.best_z:
                 self.best, self.best_z = copy.deepcopy(sol), z
             self.history.append(self.best_z)
         return self.cache[key]
 
     def result(self, name):
-        return {"algo": name, "best": self.best, "Z": self.best_z, "history": self.history}
-
-
-# ---------------------------------------------------------------- RS
-
-def random_search(data, budget, seed):
-    rng, B = np.random.default_rng(seed), Budget(data, budget)
-    while B.left():
-        B.z(random_solution(data, rng))
-    return B.result("RS")
+        return {"algo": name, "best": self.best, "Z": self.best_z, "history": self.history,
+                "archive": self.archive}
 
 
 # ---------------------------------------------------------------- SA
 
-SA_T0 = 0.0144         # at the start a solution worse by 0.01 is accepted with probability 0.5
-SA_T_END = SA_T0 / 100
+SA_T0 = 0.0144         # fallback only: a solution worse by 0.01 is accepted with probability 0.5 (lambda = 0.7)
+SA_T_END_RATIO = 1 / 100
+SA_CALIBRATE = 20      # moves tried from the start solution to set T0 (they count in the budget)
+
+
+def sa_start_temperature(cur, cur_z, B, data, rng):
+    """T0 from data, so SA behaves the same whatever the scale of Z (e.g. other lambda weights):
+    the median worsening among SA_CALIBRATE random moves is accepted with probability 0.5 at the start
+    (the rule behind the old fixed value). Returns T0 and the best solution seen."""
+    worse = []
+    for _ in range(SA_CALIBRATE):
+        if not B.left():
+            break
+        new = random_move(cur, data, rng)
+        z = B.z(new)
+        if math.isfinite(z) and z > cur_z:
+            worse.append(z - cur_z)
+        if z < cur_z:
+            cur, cur_z = new, z
+    t0 = float(np.median(worse)) / math.log(2) if worse else SA_T0
+    return t0, cur, cur_z
 
 
 def simulated_annealing(data, budget, seed):
     rng, B = np.random.default_rng(seed), Budget(data, budget)
     cur = random_solution(data, rng)
     cur_z = B.z(cur)
+    t0, cur, cur_z = sa_start_temperature(cur, cur_z, B, data, rng)
     steps = 0
     while B.left():
-        T = SA_T0 * (SA_T_END / SA_T0) ** (len(B.history) / budget)      # geometric cooling
+        T = t0 * SA_T_END_RATIO ** (len(B.history) / budget)             # geometric cooling t0 -> t0 / 100
         new = random_move(cur, data, rng)
         new_z = B.z(new)
         if new_z <= cur_z or rng.random() < math.exp(-(new_z - cur_z) / T):
@@ -79,9 +94,14 @@ def simulated_annealing(data, budget, seed):
     return B.result("SA")
 
 
+# ---------------------------------------------------------------- shared setup
+# Fair comparison (advisor 2026-11-24): every population algorithm uses the SAME population size, and every
+# algorithm (SA included) gets the SAME budget of unique evaluated solutions. SA works on one solution at a time.
+POP = 30
+
 # ---------------------------------------------------------------- GA
 
-GA_POP, GA_TOUR, GA_ELITE, GA_PCROSS, GA_PMUT = 30, 3, 2, 0.9, 0.7
+GA_POP, GA_TOUR, GA_ELITE, GA_PCROSS, GA_PMUT = POP, 3, 2, 0.9, 0.7
 
 
 def crossover(a, b, data, rng):
@@ -119,7 +139,7 @@ def genetic_algorithm(data, budget, seed):
 
 # ---------------------------------------------------------------- PSO
 
-PSO_SWARM, PSO_W, PSO_C1, PSO_C2 = 20, 0.6, 0.4, 0.4
+PSO_SWARM, PSO_W, PSO_C1, PSO_C2 = POP, 0.6, 0.4, 0.4          # swarm was 20 before 2026-11-25
 
 
 def particle_swarm(data, budget, seed):
@@ -163,7 +183,7 @@ def particle_swarm(data, budget, seed):
 
 # ---------------------------------------------------------------- ACO
 
-ACO_ANTS, ACO_ALPHA, ACO_BETA, ACO_RHO = 20, 1.0, 2.0, 0.1
+ACO_ANTS, ACO_ALPHA, ACO_BETA, ACO_RHO = POP, 1.0, 2.0, 0.1      # ants were 20 before 2026-11-25
 
 
 def ant_colony(data, budget, seed):
@@ -178,11 +198,13 @@ def ant_colony(data, budget, seed):
     bld_i = [data.idx[p] for p in data.blds]
     eta = np.ones((n + 1, n + 1))
     eta[:n, :n] = 1 / (data.dist + 0.05)              # closer = more attractive
-    eta[:, END] = 1 / data.dist[data.dist > 0].mean()
+    eta[:, END] = 1 / data.dist[(data.dist > 0) & np.isfinite(data.dist)].mean()
     tau = np.ones((n + 1, n + 1))                     # pheromone on edges (row n = start of a route)
 
     def pick(cands, frm):
         w = tau[frm, cands] ** ACO_ALPHA * eta[frm, cands] ** ACO_BETA
+        if not w.sum() > 0:                           # every candidate unreachable by road: pick any, repair/Z rejects
+            w = np.ones(len(cands))
         return cands[int(rng.choice(len(cands), p=w / w.sum()))]
 
     def build():
@@ -225,5 +247,4 @@ def ant_colony(data, budget, seed):
     return B.result("ACO")
 
 
-ALGORITHMS = {"RS": random_search, "SA": simulated_annealing, "GA": genetic_algorithm,
-              "PSO": particle_swarm, "ACO": ant_colony}
+ALGORITHMS = {"SA": simulated_annealing, "GA": genetic_algorithm, "PSO": particle_swarm, "ACO": ant_colony}

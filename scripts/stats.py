@@ -1,13 +1,13 @@
 """Are the algorithms really different, or is it luck?
 
-Data: final Z of each run in <results folder>/runs.csv (5 algorithms x 10 runs).
+Data: final Z of each run in <results folder>/runs.csv (4 algorithms x 10 runs: SA, GA, PSO, ACO).
 Run k of every algorithm uses the same seed k, so the runs are paired by seed ("blocks").
 
 1. Friedman test (all algorithms at once, non-parametric, paired by seed)
    H0: all algorithms perform the same.  p < 0.05 -> at least one is different.
    Also reports the mean rank of each algorithm (1 = best in that seed).
 2. Wilcoxon signed-rank test for every pair (paired by seed), with Holm correction
-   because we test 10 pairs at once (more tests = more chance of a false "difference").
+   because we test 6 pairs at once (more tests = more chance of a false "difference").
 
 Non-parametric tests are used because Z is not normally distributed and we only have 10 runs.
 

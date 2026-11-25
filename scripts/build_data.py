@@ -5,7 +5,8 @@ Outputs (data/clean/):
   students.csv     one row per student: student_id, program, year, dorm, stop, mon ... fri (first subject_id of the day)
   points.csv       6 dorm stops + 9 class buildings + 1 depot (ศูนย์ประชุม, the EV rest point where every
                    route starts and ends) with lat/lon and x/y in metres
-  distance_km.csv  straight-line distance between every pair of points
+  distance_km.csv  straight-line distance between every pair of points (kept for comparison only)
+  road_distance_km.csv, stop_mapping.csv  road-network km between the points' bus stops (scripts/road_network.py)
 
 Run:  python3 scripts/build_data.py
 """
@@ -17,6 +18,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+import road_network
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -40,6 +43,15 @@ BUILDING_SOURCE = {
     "SC3": ("way", "574201560"),       # อาคารเรียนรวม 3
     "EGR": ("way", "233616809"),       # คณะวิศวกรรมศาสตร์
     "LI": ("stop", "Social"),          # not in the map: use the stop the team used for LI
+}
+
+# The bus stop a bus uses for each building (data/raw/stops.csv). The building position above stays for maps;
+# driving uses the stop. LC2 and LC5 have no stop pin from the team: their stops are the nearest point of the
+# drivable OpenStreetMap service road behind each building (verified=no in stops.csv, team choice 2026-11-24;
+# before that they shared the LC3 / LC4 stops). The other stops are the team's pins on the building's side.
+BUILDING_STOP = {
+    "LC1": "Lecture", "LC2": "LC2", "LC3": "LC3", "LC4": "LC4", "LC5": "LC5",
+    "SC": "SC1", "SC3": "SC2_SC3", "LI": "Social", "EGR": "Engineering",
 }
 
 # ---------------------------------------------------------------- schedules
@@ -200,6 +212,10 @@ def build_points():
     rows.append((DEPOT, "depot", stops.at[DEPOT, "name_th"], stops.at[DEPOT, "lat"], stops.at[DEPOT, "lon"],
                  "stops.csv"))
     p = pd.DataFrame(rows, columns=["point_id", "type", "name", "lat", "lon", "source"])
+    # where the bus stops: dorm stops and the depot are stops already; buildings use BUILDING_STOP
+    p["stop_id"] = [BUILDING_STOP.get(r.point_id, r.point_id) for r in p.itertuples()]
+    p["stop_lat"] = p["stop_id"].map(stops["lat"])
+    p["stop_lon"] = p["stop_id"].map(stops["lon"])
 
     # flat x/y in metres around the mean point, for drawing a 2D map
     lat0, lon0 = p["lat"].mean(), p["lon"].mean()
@@ -247,6 +263,8 @@ def main():
     dist = pd.DataFrame([[round(haversine_km(a, b), 4) for b in ll] for a in ll],
                         index=points["point_id"], columns=points["point_id"])
     dist.to_csv(OUT / "distance_km.csv")
+    # road-network km between the points' bus stops (scripts/road_network.py): what the model drives on
+    road_network.build(points)
 
     # ---- report
     bld = schedule.set_index("subject_id")["building"]

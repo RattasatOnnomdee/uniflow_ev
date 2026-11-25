@@ -2,9 +2,93 @@
 import nbformat as nbf
 from nbformat.v4 import new_markdown_cell as md, new_code_cell as code
 
+import ast as _ast
+
+from function_notes import NOTES       # Thai one-line description of every function (shown above its cell)
+
 C = []
+MISSING = []                           # functions without a description (printed at the end)
+
+
 def M(s): C.append(md(s.strip("\n")))
-def K(s): C.append(code(s.strip("\n")))
+
+
+def _chunks(text):
+    """Split code into pieces: every top-level def/class on its own, the other statements kept together in order.
+    Comment lines right above a def go with that def."""
+    try:
+        body = _ast.parse(text).body
+    except SyntaxError:
+        return [("code", None, text)]
+    lines = text.split("\n")
+    starts = []
+    for n in body:
+        first = min([n.lineno] + [d.lineno for d in getattr(n, "decorator_list", [])]) - 1
+        while first > 0 and lines[first - 1].lstrip().startswith("#"):
+            first -= 1
+        starts.append(first)
+    out = []
+    for i, n in enumerate(body):
+        piece = "\n".join(lines[starts[i]:starts[i + 1] if i + 1 < len(body) else len(lines)])
+        if isinstance(n, (_ast.FunctionDef, _ast.ClassDef)):
+            out.append(("def", n.name, piece))
+        elif out and out[-1][0] == "code":
+            out[-1] = ("code", None, out[-1][2] + "\n" + piece)
+        else:
+            out.append(("code", None, piece))
+    if starts and starts[0] > 0:                                  # comments / blank lines before the first statement
+        head = "\n".join(lines[:starts[0]])
+        if head.strip():
+            out[0] = (out[0][0], out[0][1], head + "\n" + out[0][2])
+    return out
+
+
+def K(s):
+    """Code cell(s). Each top-level function or class gets its own cell with a short Thai note above it,
+    so the notebook can be read one function at a time."""
+    pieces = _chunks(s.strip("\n"))
+    if sum(k == "def" for k, _, _ in pieces) == 0:
+        C.append(code(s.strip("\n")))
+        return
+    for kind, name, piece in pieces:
+        piece = piece.strip("\n")
+        if not piece.strip():
+            continue
+        if kind == "def":
+            note = NOTES.get(name)
+            if note is None:
+                MISSING.append(name)
+            what = "คลาส" if piece.lstrip().startswith(("class", "@")) and "class " + name in piece else "ฟังก์ชัน"
+            C.append(md(f"#### {what} `{name}`" + (f"\n\n{note}" if note else "")))
+        C.append(code(piece))
+
+SCRIPTS = "/Users/rattasatonnomdee/Desktop/Uniflow_EV_Final/scripts/"
+
+
+def src(file, names=None, drop=("ROOT",)):
+    """Code of a script without its docstring and imports (optionally only the given top-level names)."""
+    text = open(SCRIPTS + file).read()
+    out = []
+    for node in _ast.parse(text).body:
+        if isinstance(node, (_ast.Import, _ast.ImportFrom)):
+            continue
+        if isinstance(node, _ast.Expr) and isinstance(getattr(node, "value", None), _ast.Constant):
+            continue
+        name = getattr(node, "name", None)
+        if name is None and isinstance(node, _ast.Assign):
+            tg = node.targets[0]
+            first = tg.elts[0] if isinstance(tg, _ast.Tuple) else tg
+            name = first.id if isinstance(first, _ast.Name) else None
+        if name in drop:
+            continue
+        if names is not None and name not in names:
+            continue
+        seg = _ast.get_source_segment(text, node)
+        if isinstance(node, (_ast.FunctionDef, _ast.ClassDef)) and node.decorator_list:
+            seg = "\n".join("@" + _ast.get_source_segment(text, d) for d in node.decorator_list) + "\n" + seg
+        out.append(seg)
+    return "\n\n\n".join(out)
+
 
 M("""
 # Uniflow EV: ลำดับการทำงานทั้งหมด (พร้อมโค้ด)
@@ -12,9 +96,21 @@ M("""
 notebook นี้มีโค้ดของทุกขั้นตอนอยู่ในตัว รันจากบนลงล่างจะได้ผลเหมือนสคริปต์ทุกอย่าง
 แต่ละขั้นจะพิมพ์ `▶ ขั้นที่ …` บอกว่ากำลังทำอะไรอยู่
 
-- โค้ดชุดเดียวกันเก็บไว้ใน `scripts/build_data.py` (ขั้นที่ 1–5), `scripts/old_timetable.py` (ขั้นที่ 7–8) และ `scripts/model.py`, `solution.py`, `simulate.py`, `test_simulate.py` (ขั้นที่ 10), `moves.py`, `algorithms.py` (ขั้นที่ 11), `stats.py`, `timetable.py`, `run_experiment.py`, `export_timetable.py` (ขั้นที่ 12) สำหรับรันจาก terminal
+**Notebook กับ scripts:**
+
+| ต้องการ | ใช้ |
+|---|---|
+| อ่านทำความเข้าใจระบบและโค้ดทั้งหมด | **notebook นี้อย่างเดียวพอ** ไม่ต้องเปิดโฟลเดอร์ `scripts/` เพราะโค้ดเหมือนกันทุกบรรทัด |
+| รันการทดลองจริง | `scripts/` ตามคำสั่งในขั้นที่ 16 (รันหลาย process พร้อมกันได้ เร็วกว่ารันใน notebook หลายเท่า) |
+| แก้โค้ด | แก้ที่ `scripts/` (ต้นฉบับ) แล้วรัน `python3 notebooks/make_notebook.py` ห้ามแก้โค้ดใน notebook ตรง ๆ เพราะจะถูกเขียนทับ |
+
+**วิธีอ่าน:** ทุกฟังก์ชันและคลาสอยู่ในเซลล์ของตัวเอง เหนือเซลล์มีหัวข้อ `ฟังก์ชัน ชื่อ` และคำอธิบายภาษาไทย 1 บรรทัด
+(ทำอะไร → ได้อะไรออกมา) ค่าคงที่และโค้ดที่เรียกใช้ฟังก์ชันอยู่ในเซลล์แยกต่างหาก คำอธิบายทั้งหมดเก็บไว้ใน `notebooks/function_notes.py`
+
+- โค้ดชุดเดียวกันเก็บไว้ใน `scripts/build_data.py` (ขั้นที่ 1–5), `scripts/old_timetable.py` (ขั้นที่ 7–8) และ `scripts/model.py`, `solution.py`, `simulate.py`, `test_simulate.py` (ขั้นที่ 10), `moves.py`, `algorithms.py` (ขั้นที่ 11), `stats.py`, `timetable.py`, `run_experiment.py`, `export_timetable.py` (ขั้นที่ 12), `weight_sweep_analysis.py` (ขั้นที่ 13), `pop_sensitivity.py` (ขั้นที่ 14), `param_sensitivity.py` (ขั้นที่ 15) สำหรับรันจาก terminal
   **ถ้าแก้โค้ดที่ใดที่หนึ่ง ต้องแก้อีกที่ให้ตรงกันด้วย**
-- นิยามปัญหาและที่มาของแต่ละส่วนอยู่ใน `docs/problem_definition.md`
+- นิยามปัญหาและที่มาของแต่ละส่วนอยู่ใน `docs/problem_definition.md` สมการทางคณิตศาสตร์ (เซต, ตัวแปร, objective, constraint C1–C12, seed, พารามิเตอร์) อยู่ใน `docs/mathematical_model.md`
+- ขั้นที่ใช้เวลานาน (การทดลอง 12–15) ใน notebook จะนิยามฟังก์ชันให้อ่าน แล้ววิเคราะห์จากผลที่รันไว้แล้วใน `results/` คำสั่งรันอยู่ในขั้นที่ 16
 
 | ขั้น | ทำอะไร | ผลลัพธ์ |
 |---|---|---|
@@ -22,15 +118,19 @@ notebook นี้มีโค้ดของทุกขั้นตอนอ�
 | 1 | อ่านตารางเรียนทุกสาขา แล้วรวมเป็นตารางเดียว | ตารางคาบเรียนดิบ |
 | 2 | ให้แต่ละคาบมี subject_id และหาคาบแรกของแต่ละวัน | `data/clean/schedule.csv` |
 | 3 | สร้างนักศึกษา 1,124 คน | `data/clean/students.csv` |
-| 4 | สร้าง 16 จุด (รวมจุดพักรถศูนย์ประชุม) และตารางระยะทาง | `data/clean/points.csv`, `distance_km.csv` |
+| 4 | สร้าง 15 จุด (รวมจุดพักรถศูนย์ประชุม) ผูกกับป้ายรถจริง และตารางระยะทางตามถนนจริง | `data/clean/points.csv`, `stop_mapping.csv`, `road_distance_km.csv` |
 | 5 | ตรวจผล และดูความต้องการเดินทาง | N, B_min |
-| 6 | วาดแผนที่ 16 จุด | กราฟ |
+| 6 | แผนที่ 15 จุดบนถนนจริง, ตรวจระยะถนนเทียบเส้นตรง, ตัวอย่าง LC2/LC3 | แผนที่, ตาราง |
 | 7 | นับรอบรถของตารางเก่า | B_old |
 | 8 | จำลองคนสายของตารางเก่า | สัดส่วนคนสาย |
 | 9 | คำนวณ Z ของตารางเก่า | Z_old |
 | 10 | ระบบใหม่: ค่าคงที่, รูปแบบ solution, ตัวจำลอง, ทดสอบ, สุ่ม 1,000 ชุด | Z ของ random baseline |
-| 11 | อัลกอริทึม RS, SA, GA, PSO, ACO และลองรันสั้น ๆ | ทุกตัวทำงานได้ |
-| **12** | **แบบ D (ผลหลัก): routing อย่างเดียว ตารางล็อกทุก 10 นาที Z = คนสาย + ระยะทาง**: ผล, สถิติ, ตารางเดินรถ, แผนที่, เทียบทุกแบบ, โค้ดที่รันจาก terminal | **ผลหลัก** |
+| 11 | อัลกอริทึม SA, GA, PSO, ACO และลองรันสั้น ๆ | ทุกตัวทำงานได้ |
+| **12** | **แบบ D (ผลหลัก): routing อย่างเดียว ตารางล็อกทุก 10 นาที Z = คนสาย + ระยะทาง**: ผล, สถิติ, ตารางเดินรถ, แผนที่บนถนนจริง, โค้ดที่รันจาก terminal | **ผลหลัก** |
+| 13 | Fitness function: สูตร หน่วย อัตราแลกเปลี่ยนของ λ และผลการกวาด λ | ตาราง, Pareto front |
+| 14 | ความไวต่อขนาดประชากร (POP 20 / 30 / 50) | ผลของ POP, อันดับทุก POP |
+| 15 | ความไวต่อพารามิเตอร์ของแต่ละอัลกอริทึม (ทีละตัว ต่ำ / ฐาน / สูง) | ผลของพารามิเตอร์, อันดับเมื่อทุกตัวใช้ค่าดีที่สุด |
+| 16 | ลำดับการรันทั้งหมดจาก terminal และแผนที่ สคริปต์ ↔ ขั้น | คำสั่งครบชุด |
 """)
 
 M("""
@@ -62,7 +162,6 @@ BUILDINGS = ["LC1", "LC2", "LC3", "LC4", "LC5", "SC", "SC3", "LI", "EGR"]
 FACULTY = "Faculty of Science and Technology"
 
 CAP = 35                      # seats per bus
-ROAD_FACTOR = 1.35            # road km = straight-line km x 1.35
 SPEED = 20.0                  # km/h average on campus
 DWELL_S = (50, 70)            # seconds stopped at each stop
 W0, W1 = 7 * 60 + 30, 18 * 60 # service window 07:30-18:00 (minutes after midnight)
@@ -274,12 +373,13 @@ students.head(8)
 K("students.groupby('program').size().rename('students').to_frame().T")
 
 M("""
-## ขั้นที่ 4: 16 จุด และตารางระยะทาง
+## ขั้นที่ 4: 15 จุด ป้ายรถจริง และตารางระยะทางตามถนน
 
-- **ป้ายหอ 6 ป้าย:** พิกัดจาก `stops.csv` (ทีมปักเอง)
+- **ป้ายหอ 5 ป้าย:** พิกัดจาก `stops.csv` (ทีมปักเอง)
 - **จุดพักรถ 1 จุด:** ศูนย์ประชุม (`Convention` ใน `stops.csv`) รถทุกคันออกจากที่นี่และกลับมาจอดที่นี่ (C9, ทีมกำหนด)
 - **ตึกเรียน 9 ตึก:** ใช้จุดกึ่งกลางของรูปตึกในแผนที่ OpenStreetMap ยกเว้น LI ที่ไม่มีในแผนที่ จึงใช้พิกัดป้าย Social แทน
-- **ระยะทาง:** ระยะเส้นตรงบนผิวโลก (haversine)
+- **ป้ายรถของตึก:** รถจอดที่ป้ายจริงใน `stops.csv` ไม่ใช่กลางตึก (LC2 และ LC5 ไม่มีป้ายที่ทีมปักไว้ จึงใช้จุดที่ใกล้ที่สุดบนถนนซอยหลังตึกจาก OpenStreetMap: LC2 ห่างกลางตึกประมาณ 35 ม., LC5 ประมาณ 72 ม. ยังต้องยืนยันว่ารถจอดได้จริง)
+- **ระยะทาง:** ระยะตามโครงข่ายถนนจริง (OpenStreetMap, ข้อ 4.3) ระยะเส้นตรง (haversine) เก็บไว้เทียบเท่านั้น
 - **x/y (เมตร):** แปลงจาก lat/lon ไว้วาดแผนที่ 2 มิติ
 
 ### 4.1 ตึกแต่ละตึกอยู่ตรงไหนในแผนที่
@@ -295,6 +395,12 @@ BUILDING_SOURCE = {
     "SC3": ("way", "574201560"),       # อาคารเรียนรวม 3
     "EGR": ("way", "233616809"),       # คณะวิศวกรรมศาสตร์
     "LI": ("stop", "Social"),          # not in the map: use the stop the team used for LI
+}
+
+# the bus stop of each building (stops.csv); LC2 and LC5: nearest point of the OSM service road behind them (verified=no)
+BUILDING_STOP = {
+    "LC1": "Lecture", "LC2": "LC2", "LC3": "LC3", "LC4": "LC4", "LC5": "LC5",
+    "SC": "SC1", "SC3": "SC2_SC3", "LI": "Social", "EGR": "Engineering",
 }
 
 
@@ -339,6 +445,10 @@ def build_points():
     rows.append((DEPOT, "depot", stops.at[DEPOT, "name_th"], stops.at[DEPOT, "lat"], stops.at[DEPOT, "lon"],
                  "stops.csv"))
     p = pd.DataFrame(rows, columns=["point_id", "type", "name", "lat", "lon", "source"])
+    # where the bus stops: dorm stops and the depot are stops already; buildings use BUILDING_STOP
+    p["stop_id"] = [BUILDING_STOP.get(r.point_id, r.point_id) for r in p.itertuples()]
+    p["stop_lat"] = p["stop_id"].map(stops["lat"])
+    p["stop_lon"] = p["stop_id"].map(stops["lon"])
 
     # flat x/y in metres around the mean point, for drawing a 2D map
     lat0, lon0 = p["lat"].mean(), p["lon"].mean()
@@ -354,7 +464,7 @@ def haversine_km(a, b):
     return 2 * 6371.0088 * math.asin(math.sqrt(h))
 
 
-print("▶ ขั้นที่ 4: สร้าง 16 จุดและตารางระยะทาง ...")
+print("▶ ขั้นที่ 4: สร้าง 15 จุดและตารางระยะทางเส้นตรง (ไว้เทียบ) ...")
 points = build_points()
 points.to_csv(OUT / "points.csv", index=False)
 ll = list(zip(points["lat"], points["lon"]))
@@ -364,10 +474,93 @@ dist.to_csv(OUT / "distance_km.csv")
 print(f"   {len(points)} จุด -> data/clean/points.csv, distance_km.csv")
 points
 ''')
-M("ตารางระยะทาง (กม.):")
+M("ระยะเส้นตรงระหว่างกลางตึก (กม.) ใช้เทียบเท่านั้น:")
 K("dist.round(2)")
-M("เวลาวิ่งระหว่างจุด (นาที) = ระยะเส้นตรง × 1.35 (ระยะถนน) ÷ 20 กม./ชม. × 60:")
-K("(dist * ROAD_FACTOR / SPEED * 60).round(1)")
+M("""
+### 4.3 ระยะทางตามโครงข่ายถนนจริง
+
+ใช้แผนที่ถนนสำหรับรถ (`data/map/tu_rangsit_drive.graphml` จาก OpenStreetMap ผ่าน OSMnx ไม่มีทางเดินเท้าหรือทางจักรยาน)
+ตัดถนนที่ access = private/no และทางด่วนออก แล้วผูกป้ายแต่ละป้ายกับ **ถนนฝั่งที่รถวิ่งผ่าน**
+
+- ประเทศไทยขับชิดซ้าย ป้ายที่อยู่ทางซ้ายของทิศ u → v จึงใช้โดยรถที่วิ่ง u → v
+  ป้ายสองฝั่งถนนจึงอยู่คนละทิศ รถต้องไปกลับรถที่ทางแยกจริง ไม่ข้ามถนนตรง ๆ
+- ป้ายต้องห่างถนนไม่เกิน 30 ม. และถ้า `stops.csv` ระบุชื่อถนน จะผูกกับถนนชื่อนั้นเท่านั้น
+- ระยะ a → b = ส่วนที่เหลือของถนนช่วงของ a + ทางสั้นสุดตามถนน (ความยาวจริงของถนนแต่ละช่วง) + ระยะถึง b
+- **D[a][b] ไม่จำเป็นต้องเท่ากับ D[b][a]** (ถนนทางเดียว และป้ายอยู่คนละฝั่ง) ไม่มีทาง = inf (ไม่ใช่ 0)
+
+โค้ดชุดเดียวกับ `scripts/road_network.py`
+""")
+K("""import math
+from dataclasses import dataclass
+from functools import lru_cache
+
+import networkx as nx
+import osmnx as ox
+from pyproj import Transformer
+from shapely.geometry import LineString, Point
+
+CLEAN = OUT
+
+""" + src("road_network.py") + '''
+
+
+print("▶ ขั้นที่ 4.3: ผูกป้ายกับถนน และหาระยะทางตามถนน ...")
+rn = net()
+print(f"   ถนน {len(rn.G)} จุดเชื่อม, {rn.G.number_of_edges()} ช่วงทาง (ตัดออก {rn.removed})")
+mapping, road_km = build(points)
+print(f"   -> data/clean/stop_mapping.csv, road_distance_km.csv; ไม่มีทาง {int(np.isinf(road_km.to_numpy()).sum())} คู่")
+mapping[["point_id", "stop_id", "road", "side", "snap_m", "oneway"]]
+''')
+M("ระยะทางตามถนน (กม.) แถว = จาก, คอลัมน์ = ถึง:")
+K("road_km.round(2)")
+M("เวลาวิ่งระหว่างจุด (นาที) = ระยะถนน ÷ 20 กม./ชม. × 60:")
+K("(road_km / SPEED * 60).round(1)")
+M("""
+### 4.4 ฟังก์ชันวาดถนนจริง (ใช้ในแผนที่ทุกขั้นต่อจากนี้)
+
+- `draw_roads` วาดถนนที่รถวิ่งได้ทั้งหมด (สีเทา)
+- `leg_xy(a, b)` คืนเส้นทางที่รถวิ่งจริงจากป้าย a ไปป้าย b ตามกติกาเดียวกับระยะในข้อ 4.3
+  (เริ่มจากจุดที่ป้ายอยู่บนถนน วิ่งตามทางสั้นสุด แล้วหยุดที่ป้าย b ฝั่งที่รถวิ่ง)
+- ใช้การแปลงพิกัดเดียวกับ `x_m`, `y_m` ใน `points.csv`
+""")
+K('''
+from shapely.ops import substring
+
+lat0, lon0 = points["lat"].mean(), points["lon"].mean()     # same flat projection as x_m, y_m in points.csv
+snaps = point_snaps(points)                                 # point id -> where its bus stop sits on the road
+
+
+def to_xy(lat, lon):
+    return (lon - lon0) * 111_320 * math.cos(math.radians(lat0)), (lat - lat0) * 110_574
+
+
+def line_xy(g):
+    return [to_xy(la, lo) for lo, la in g.coords]
+
+
+def leg_xy(a, b):
+    """x/y of the road driven from snap a to snap b (RoadNet.leg_lonlat, same rule as RoadNet.dist_m)."""
+    return [to_xy(la, lo) for lo, la in rn.leg_lonlat(a, b)]
+
+
+def draw_roads(ax, alpha=0.6):
+    seen = set()
+    for u, v, k in rn.G.edges(keys=True):
+        if (v, u) in seen:
+            continue
+        seen.add((u, v))
+        xs, ys = zip(*line_xy(rn.edge_geom(u, v, k)))
+        ax.plot(xs, ys, color="#ced4da", lw=0.9, alpha=alpha, zorder=0)
+
+
+def zoom(ax, pad=150):
+    x, y = points["x_m"], points["y_m"]
+    ax.set_xlim(x.min() - pad, x.max() + pad); ax.set_ylim(y.min() - pad, y.max() + pad)
+    ax.set_aspect("equal")
+
+
+print("▶ ขั้นที่ 4.4: ฟังก์ชันวาดถนนพร้อมใช้")
+''')
 
 M("""
 ## ขั้นที่ 5: ตรวจผล และดูความต้องการเดินทาง
@@ -406,47 +599,104 @@ plt.tight_layout()
 ''')
 
 M("""
-## ขั้นที่ 6: แผนที่ 16 จุดแบบกราฟ
+## ขั้นที่ 6: แผนที่ 15 จุดบนถนนจริง
 
-วาดเป็นกราฟ: วงกลม = จุด, เส้น = ระยะเส้นตรงระหว่างจุด (เมตร)
-
-- วงกลมสีฟ้า = ป้ายหอ
-- วงกลมสีส้ม = ตึกเรียน
-- สี่เหลี่ยมสีเทา = จุดพักรถศูนย์ประชุม
-
-ในแบบจำลอง รถวิ่งจากจุดใดไปจุดใดก็ได้ (ทุกคู่เชื่อมกัน 120 เส้น) ถ้าวาดครบทุกเส้น ภาพจะอ่านไม่ออก
-จึงวาดเฉพาะเส้นระหว่าง "จุดเพื่อนบ้าน" ด้วยวิธี Delaunay triangulation ซึ่งเชื่อมทุกจุดเข้าด้วยกันโดยไม่มีเส้นตัดกัน
-ระยะของทุกคู่ดูได้จากตารางระยะทางในขั้นที่ 4
+- เส้นสีเทา = ถนนที่รถวิ่งได้ (OpenStreetMap)
+- **วงกลม = ป้ายรถจริง** ที่รถจอด: สีฟ้า = ป้ายหอ, สีส้ม = ป้ายของตึกเรียน, สี่เหลี่ยมสีเทา = จุดพักรถศูนย์ประชุม
+- กากบาทสีส้ม = กลางตึกเรียน เส้นประ = เดินจากป้ายไปตึก
+- ลูกศรเล็กที่ป้าย = ทิศที่รถวิ่งผ่านป้ายนั้น (ขับชิดซ้าย ป้ายอยู่ซ้ายมือของรถ)
 """)
 K('''
-from scipy.spatial import Delaunay
+print("▶ ขั้นที่ 6: วาดแผนที่บนถนนจริง ...")
+P = points.set_index("point_id")
+fig, ax = plt.subplots(figsize=(15, 11))
+draw_roads(ax)
+face = {"dorm": "#4dabf7", "building": "#ff922b", "depot": "#868e96"}
+labels = {}
+for p, r in P.iterrows():
+    labels.setdefault(r.stop_id, []).append(p)
+for p, r in P.iterrows():
+    sx, sy = to_xy(r.stop_lat, r.stop_lon)
+    if r.type == "building":                                   # building centre and the walk to its stop
+        bx, by = to_xy(r.lat, r.lon)
+        ax.plot([sx, bx], [sy, by], ls="--", color=face["building"], lw=1, zorder=2)
+        ax.scatter(bx, by, marker="x", s=60, c=face["building"], zorder=3)
+    s = snaps[p]                                               # travel direction at the stop
+    g = rn.edge_geom(s.u, s.v, s.key)
+    f = s.offset_m / s.length_m if s.length_m else 0
+    seg = line_xy(substring(g, max(0, f - 0.15), min(1, f + 0.15), normalized=True))
+    (x1, y1), (x2, y2) = seg[0], seg[-1]
+    ax.annotate("", (x2, y2), (x1, y1), arrowprops=dict(arrowstyle="->", color="black", lw=1.2), zorder=4)
+    ax.scatter(sx, sy, s=150, c=face[r.type], marker="s" if r.type == "depot" else "o", edgecolors="black",
+               zorder=5)
+for stop, ps in labels.items():
+    r = P.loc[ps[0]]
+    sx, sy = to_xy(r.stop_lat, r.stop_lon)
+    ax.annotate(" / ".join(ps), (sx, sy), xytext=(8, 8), textcoords="offset points", fontsize=10, weight="bold",
+                zorder=6, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
+zoom(ax); ax.axis("off")
+ax.set_title("15 points on the road network: bus stops (circles), building centres (x), walk (dashed)")
+print(f"   ป้ายรถ {len(labels)} ป้าย สำหรับ {len(P)} จุด (ทุกจุดมีป้ายของตัวเอง)")
+''')
 
-print("▶ ขั้นที่ 6: วาดแผนที่ ...")
-xy = points.set_index("point_id")[["x_m", "y_m"]]
-kind = points.set_index("point_id")["type"]
+M("""
+### 6.1 ตรวจระยะทางตามถนน เทียบกับระยะเส้นตรง
 
-ids = list(xy.index)
-edges = set()                                    # neighbour pairs from Delaunay triangles
-for tri in Delaunay(xy.to_numpy()).simplices:
-    for i in range(3):
-        a, b = ids[tri[i]], ids[tri[(i + 1) % 3]]
-        edges.add(tuple(sorted((a, b))))
+ระยะเส้นตรงระหว่างป้าย (haversine) เทียบกับระยะที่รถวิ่งจริง ทุกคู่ทั้งสองทิศ
+คู่ที่ระยะถนนยาวกว่าเส้นตรงมาก คือคู่ที่รถต้องอ้อมไปกลับรถ หรือป้ายอยู่ฝั่งตรงข้ามกับทิศที่รถมา
+""")
+K('''
+rows = []
+for a in P.index:
+    for b in P.index:
+        if a == b:
+            continue
+        h = haversine_km((P.at[a, "stop_lat"], P.at[a, "stop_lon"]), (P.at[b, "stop_lat"], P.at[b, "stop_lon"]))
+        rows.append(dict(From=a, To=b, haversine_km=round(h, 3), road_km=road_km.at[a, b],
+                         diff_pct=round((road_km.at[a, b] - h) / h * 100, 1) if h > 0 else None))
+cmp_tab = pd.DataFrame(rows)
+ok = cmp_tab[cmp_tab.haversine_km > 0]
+ratio = ok.road_km / ok.haversine_km
+asym = sum(abs(road_km.iat[i, j] - road_km.iat[j, i]) > 0.01 for i in range(len(P)) for j in range(i + 1, len(P)))
+print(f"▶ ขั้นที่ 6.1: {len(cmp_tab)} คู่ ระยะถนน/เส้นตรง: มัธยฐาน {ratio.median():.2f} เท่า "
+      f"(ต่ำสุด {ratio.min():.2f}, สูงสุด {ratio.max():.2f}); คู่ที่ไปกับกลับยาวไม่เท่ากัน {asym} จาก "
+      f"{len(P) * (len(P) - 1) // 2} คู่")
+print("   10 คู่ที่ต้องอ้อมมากที่สุด:")
+ok.assign(ratio=ratio.round(2)).nlargest(10, "ratio")
+''')
 
-fig, ax = plt.subplots(figsize=(13, 10))
-for a, b in sorted(edges):
-    (x1, y1), (x2, y2) = xy.loc[a], xy.loc[b]
-    ax.plot([x1, x2], [y1, y2], color="black", lw=1.2, zorder=1)
-    ax.text((x1 + x2) / 2, (y1 + y2) / 2, f"{dist.at[a, b] * 1000:.0f} m", fontsize=8, ha="center", va="center",
-            bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.9), zorder=2)
-for p, (x, y) in xy.iterrows():
-    face = {"dorm": "#cfe3ff", "building": "#ffd9b0", "depot": "#d0d0d0"}[kind[p]]
-    ax.scatter(x, y, s=260, c=face, marker="s" if kind[p] == "depot" else "o", edgecolors="black", linewidths=1.2,
-               zorder=3)
-    ax.annotate(p, (x, y), xytext=(9, 9), textcoords="offset points", fontsize=10, weight="bold", zorder=4,
-                bbox=dict(boxstyle="round,pad=0.15", fc=face, ec="none", alpha=0.9))
-ax.set_aspect("equal"); ax.margins(0.08); ax.axis("off")
-ax.set_title("16 points: neighbouring pairs (Delaunay), straight-line distance")
-print(f"   วาด {len(edges)} เส้น จากทั้งหมด {len(xy) * (len(xy) - 1) // 2} คู่")
+M("""
+### 6.2 ตัวอย่าง LC2 / LC3: ป้ายสองฝั่งถนน
+
+- LC2 มีป้ายแยกบนถนนซอยหลังตึก (ฝั่งเหนือ) ไม่ได้อยู่บนถนนปรีดี พนมยงค์เหมือน LC3
+- ป้าย LC3 กับป้ายฝั่งตรงข้าม (LC3_Opp) ห่างกันประมาณ 30 ม. เป็นเส้นตรง
+  แต่รถต้องวิ่งไปกลับรถที่ทางแยก ระยะจริงจึงยาวกว่ามาก และไปกับกลับไม่เท่ากัน
+""")
+K('''
+stops_raw = stop_table()
+side = {k: rn.snap_stop(k, stops_raw.at[k, "lat"], stops_raw.at[k, "lon"], stops_raw.at[k, "road"])
+        for k in ("LC3", "LC3_Opp")}
+fig, axes = plt.subplots(1, 2, figsize=(16, 6))
+for ax, (a, b), c in zip(axes, (("LC3", "LC3_Opp"), ("LC3_Opp", "LC3")), ("#d9480f", "#1f6fb2")):
+    draw_roads(ax, alpha=1)
+    xs, ys = zip(*leg_xy(side[a], side[b]))
+    ax.plot(xs, ys, color=c, lw=3, zorder=3)
+    ax.annotate("", (xs[-1], ys[-1]), (xs[-2], ys[-2]), arrowprops=dict(arrowstyle="->", color=c, lw=3), zorder=4)
+    for k in side:
+        x, y = to_xy(stops_raw.at[k, "lat"], stops_raw.at[k, "lon"])
+        ax.scatter(x, y, s=140, c="#ff922b" if k == "LC3" else "white", edgecolors="black", zorder=5)
+        ax.annotate(k, (x, y), xytext=(6, 6), textcoords="offset points", weight="bold", zorder=6)
+    for bname in ("LC2", "LC3"):
+        x, y = to_xy(P.at[bname, "lat"], P.at[bname, "lon"])
+        ax.scatter(x, y, marker="x", s=80, c="#ff922b", zorder=5)
+        ax.annotate(f"{bname} building", (x, y), xytext=(6, -12), textcoords="offset points", fontsize=8)
+    d = rn.dist_m(side[a], side[b])
+    cx, cy = to_xy(stops_raw.at["LC3", "lat"], stops_raw.at["LC3", "lon"])
+    ax.set_xlim(cx - 320, cx + 320); ax.set_ylim(cy - 180, cy + 260); ax.set_aspect("equal")
+    h = haversine_km(*[(stops_raw.at[k, "lat"], stops_raw.at[k, "lon"]) for k in (a, b)])
+    ax.set_title(f"{a} -> {b}: straight {h * 1000:.0f} m, road {d:.0f} m")
+    print(f"   {a} -> {b}: เส้นตรง {h * 1000:.0f} ม., ตามถนน {d:.0f} ม. ผ่าน {' > '.join(rn.path_roads(rn.path(side[a], side[b])))}")
+plt.tight_layout()
 ''')
 
 M("""
@@ -501,7 +751,7 @@ old_rounds
 M("""
 ## ขั้นที่ 8: จำลองคนสายของตารางเก่า
 
-ใช้กฎเดียวกับระบบใหม่: ระยะถนน (เส้นตรง × 1.35) 20 กม./ชม. จอดป้ายละ 50–70 วินาที รถจุ 35 คน และเลือกรอบที่ถึงตึก 5–10 นาทีก่อนเรียน (ถ้าไม่มีใช้รอบสำรอง)
+ใช้กฎเดียวกับระบบใหม่: ระยะตามโครงข่ายถนน 20 กม./ชม. จอดป้ายละ 50–70 วินาที รถจุ 35 คน และเลือกรอบที่ถึงตึก 5–10 นาทีก่อนเรียน (ถ้าไม่มีใช้รอบสำรอง)
 
 ข้อตกลงเพิ่มเติมสำหรับระบบเก่า:
 - ส่งรถ 1 คันต่อรอบ
@@ -516,41 +766,12 @@ K('''
 WALK, WALK_MAX_KM = 5.0, 0.5
 
 
-def build_routes():
-    stops = pd.read_csv(RAW / "stops.csv").set_index("id")
-    coord = {i: (r.lat, r.lon) for i, r in stops.iterrows()}
-    groups = ROUTES["groups"]
-
-    def resolve(e):
-        if isinstance(e, dict):                      # a "via" point: a stop id or a road point
-            v = e["via"]
-            return (v, coord[v]) if isinstance(v, str) else (None, tuple(v))
-        sid = groups[e][0] if e in groups else e     # printed name -> stop id
-        return sid, coord[sid]
-
-    out = []
-    for r in ROUTES["routes"]:
-        seq = [resolve(e) for e in r["stops"]]
-        if r.get("return_same_way"):                 # START -> END, then back the same way
-            back = [resolve(e) for e in r["stops"]
-                    if not (isinstance(e, dict) and e.get("outbound_only"))][::-1][1:]
-            back = back[:-1] + [resolve(e) for e in r.get("return_via_end", [])] + back[-1:]
-            seq = seq + back
-        km = [0.0]
-        for a, b in zip(seq, seq[1:]):
-            km.append(km[-1] + haversine_km(a[1], b[1]))
-        pos, n = [], 0                               # (stop id, km from start, stops before it)
-        for (sid, _), dd in zip(seq, km):
-            if sid:
-                pos.append((sid, dd, n))
-                n += 1
-        out.append(dict(name=r["name"], start=tmin(r["start"]), end=tmin(r["end"]), hw=r["headway_min"], pos=pos))
-    return out, coord
+''' + src("old_timetable.py", names=["build_routes"]).replace("road_network.net()", "net()") + '''
 
 
 old_routes, stop_coord = build_routes()
 for r in old_routes:
-    print(f"สาย {r['name']}: {len(r['pos'])} ป้าย, ยาว {r['pos'][-1][1]:.1f} กม. (เส้นตรง)")
+    print(f"สาย {r['name']}: {len(r['pos'])} ป้าย, 1 วง {r['loop_km']:.2f} กม. (ตามถนน)")
 ''')
 M("""
 ### 8.1.1 แผนที่สายรถเก่าแบบกราฟ
@@ -558,8 +779,7 @@ M("""
 วาดป้ายของสายรถเก่าทั้ง 5 สายเป็นกราฟแบบเดียวกับขั้นที่ 6
 
 - วงกลมเล็ก = ป้ายรถเก่า (ชื่อป้ายตาม `stops.csv`)
-- เส้น = ช่วงที่รถวิ่งจากป้ายหนึ่งไปป้ายถัดไป พร้อมระยะเส้นตรง (เมตร)
-- สีของเส้น = สีของสาย ถ้าหลายสายวิ่งช่วงเดียวกันจะเป็นสีดำ
+- เส้นสี = ถนนที่รถแต่ละสายวิ่งจริง (ทางสั้นสุดระหว่างป้ายตามลำดับบนป้ายสายรถ) เลื่อนเส้นเล็กน้อยให้เห็นสายที่วิ่งทับกัน
 - ★ = ต้นสาย
 
 ภาพนี้ช่วยให้เห็นว่าระบบเก่าวิ่งผ่านจุดไหนบ้าง ภาพเล็กด้านล่างแยกให้ดูทีละสาย เทียบกับ 15 จุดของเรา
@@ -572,54 +792,54 @@ def to_xy(lat, lon):
     return (lon - lon0) * 111_320 * math.cos(math.radians(lat0)), (lat - lat0) * 110_574
 
 
-# unique stop-to-stop segments over all old routes, and which routes use them
-seg_routes = {}
-for k, r in enumerate(old_routes):
-    ids = [s for s, _, _ in r["pos"]]
-    for a, b in zip(ids, ids[1:]):
-        if a != b:
-            seg_routes.setdefault(tuple(sorted((a, b))), set()).add(k)
-old_stops = sorted({s for seg in seg_routes for s in seg})
+def route_road_xy(snap_list, close=True):
+    """x/y of a whole route driven on the roads through the given snaps (back to the start if close)."""
+    seq = list(snap_list) + ([snap_list[0]] if close else [])
+    pts = []
+    for a, b in zip(seq, seq[1:]):
+        pts += leg_xy(a, b)
+    return pts
+
+
+old_stops = sorted({s for r in old_routes for s, _, _ in r["pos"]})
 sxy = {s: to_xy(*stop_coord[s]) for s in old_stops}
 
 fig, ax = plt.subplots(figsize=(16, 13))
-for (a, b), ks in seg_routes.items():
-    (x1, y1), (x2, y2) = sxy[a], sxy[b]
-    color = ROUTES["routes"][next(iter(ks))]["color"] if len(ks) == 1 else "black"
-    ax.plot([x1, x2], [y1, y2], color=color, lw=2, zorder=1)
-    ax.text((x1 + x2) / 2, (y1 + y2) / 2, f"{haversine_km(stop_coord[a], stop_coord[b]) * 1000:.0f}",
-            fontsize=7, ha="center", va="center",
-            bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.85), zorder=2)
+draw_roads(ax)
+for k, r in enumerate(old_routes):
+    xs, ys = zip(*route_road_xy(r["snaps"]))
+    off = (k - 2) * 6                                       # small shift so overlapping routes stay visible
+    ax.plot(np.array(xs) + off, np.array(ys) + off, color=ROUTES["routes"][k]["color"], lw=2.2, alpha=0.85,
+            zorder=2, label=f"route {r['name']}: {r['loop_km']:.2f} km per loop")
 for s, (x, y) in sxy.items():
-    ax.scatter(x, y, s=110, c="white", edgecolors="black", linewidths=1.2, zorder=3)
-    ax.annotate(s, (x, y), xytext=(7, 7), textcoords="offset points", fontsize=8, zorder=4,
+    ax.scatter(x, y, s=70, c="white", edgecolors="black", linewidths=1, zorder=3)
+    ax.annotate(s, (x, y), xytext=(6, 6), textcoords="offset points", fontsize=7, zorder=4,
                 bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.8))
 for k, r in enumerate(old_routes):
     x, y = sxy[r["pos"][0][0]]
-    ax.scatter(x, y, s=500, marker="*", c=ROUTES["routes"][k]["color"], edgecolors="black", zorder=5)
-for k, r in enumerate(old_routes):
-    ax.plot([], [], color=ROUTES["routes"][k]["color"], lw=3, label=f"route {r['name']}")
-ax.plot([], [], color="black", lw=3, label="shared by 2+ routes")
-ax.legend(loc="lower left"); ax.set_aspect("equal"); ax.margins(0.03); ax.axis("off")
-ax.set_title(f"old timetable: {len(old_stops)} stops, {len(seg_routes)} segments (straight-line metres)")
+    ax.scatter(x, y, s=400, marker="*", c=ROUTES["routes"][k]["color"], edgecolors="black", zorder=5)
+ax.legend(loc="lower left"); ax.set_aspect("equal"); ax.axis("off")
+ax.set_title(f"old timetable on the road network: {len(old_stops)} stops (★ = start of route)")
 ''')
 K('''
 def draw_base(ax):
+    draw_roads(ax, alpha=0.5)
     for typ, c in (("dorm", "tab:blue"), ("building", "tab:orange"), ("depot", "dimgray")):
         p = points[points["type"] == typ]
-        ax.scatter(p["x_m"], p["y_m"], s=70, c=c, marker="s" if typ == "depot" else "o", alpha=0.35, zorder=2)
-        for _, r in p.iterrows():
-            ax.annotate(r["point_id"], (r["x_m"], r["y_m"]), xytext=(4, 4), textcoords="offset points",
-                        fontsize=7, alpha=0.6)
-    ax.set_aspect("equal"); ax.grid(alpha=.3)
+        xs, ys = zip(*[to_xy(a, b) for a, b in zip(p["stop_lat"], p["stop_lon"])])
+        ax.scatter(xs, ys, s=70, c=c, marker="s" if typ == "depot" else "o", alpha=0.45, zorder=2)
+        for pid, x, y in zip(p["point_id"], xs, ys):
+            ax.annotate(pid, (x, y), xytext=(4, 4), textcoords="offset points", fontsize=7, alpha=0.7)
+    zoom(ax)
 
 
 def draw_route(ax, k, lw=2.0):
     r, color = old_routes[k], ROUTES["routes"][k]["color"]
-    xs, ys = zip(*[sxy[s] for s, _, _ in r["pos"]])
+    xs, ys = zip(*route_road_xy(r["snaps"]))
     ax.plot(xs, ys, "-", color=color, lw=lw, alpha=0.85, zorder=3)
-    ax.scatter(xs, ys, s=12, c="black", zorder=4)
-    ax.scatter(xs[:1], ys[:1], s=180, marker="*", c=color, edgecolors="black", zorder=5)
+    sx, sy = zip(*[sxy[s] for s, _, _ in r["pos"]])
+    ax.scatter(sx, sy, s=12, c="black", zorder=4)
+    ax.scatter(sx[:1], sy[:1], s=180, marker="*", c=color, edgecolors="black", zorder=5)
 
 
 fig, axes = plt.subplots(2, 3, figsize=(18, 11))
@@ -672,7 +892,7 @@ def run_old(seed, routes, near, trips):
 
     def at(k, t0, p):                            # time the bus reaches stop p of route k
         _, km, n = routes[k]["pos"][p]
-        return t0 + km * ROAD_FACTOR / SPEED * 60 + n * dwell
+        return t0 + km / SPEED * 60 + n * dwell
 
     # every way to ride from dorm stop o to building b: (leave dorm, reach building, bus, board idx, alight idx)
     opts = {}
@@ -751,50 +971,26 @@ M("""
 M("""
 ## ขั้นที่ 9: Z ของตารางเก่า
 
-    Z = λ1 · (L + 0.5 · E / 60) / N + λ2 · D / D_old
+    Z = λ1 · L / N + λ2 · (1 − D_min / D)          ทั้งสองพจน์ไม่มีหน่วย อยู่ในช่วง 0–1 และ minimize ทั้งคู่
 
-- D = กิโลเมตรถนนที่รถวิ่งรวมต่อวัน, D_old = ของตารางเก่า = 204 รอบ × ความยาว 1 วงของแต่ละสาย × 1.35 (ระยะถนน)
-- รอเกิน 1 ชั่วโมงนับเท่ากับสายครึ่งครั้ง ตารางเก่ามี D = D_old พจน์ระยะทางจึงเท่ากับ 1 พอดี ระบบใหม่ต้องได้ Z ต่ำกว่าค่านี้
-- น้ำหนัก λ1 = 0.7, λ2 = 0.3 (ดูเหตุผลในข้อ 6.1 ของ `docs/problem_definition.md`)
+- L / N = สัดส่วนเที่ยวที่สาย, D = กิโลเมตรถนนที่รถวิ่งรวมต่อวัน
+- D_min = 1,062.72 กม./วัน = 54 รอบ × 5 สาย × วงที่สั้นที่สุดที่มีได้ (ศูนย์ประชุม → Green → LC1 → กลับ = 3.936 กม.)
+  เป็นขอบล่างที่คำนวณจากข้อมูลก่อนค้นหา (`model.d_min` ในขั้นที่ 10)
+- ตารางเก่า D = D_old = 1,485.2 กม./วัน (204 รอบ × ความยาว 1 วงของแต่ละสาย ตามโครงข่ายถนนเดียวกัน)
+- น้ำหนัก λ1 = λ2 = 0.5 (ยืนยันด้วยการกวาด λ ในขั้นที่ 13) สมการทั้งหมดอยู่ใน `docs/mathematical_model.md`
+- การถึงก่อนเกิน 10 นาที (C8) ไม่อยู่ใน Z แต่รายงานแยก
 """)
 K('''
 print("▶ ขั้นที่ 9: คำนวณ Z ของตารางเก่า")
-lam1, lam2 = 0.7, 0.3
-L_norm = (old_late.mean() * N + 0.5 * old_E.mean() / 60) / N
-D_norm = 1.0                     # the old timetable drives exactly D_old
-Z_old = lam1 * L_norm + lam2 * D_norm
+lam1, lam2 = 0.5, 0.5
+D_MIN_KM, D_OLD_KM = 1062.72, 1485.2   # model.D_MIN and model.D_OLD (loaded in step 10)
+f_late = old_late.mean()                # share of trips that are late
+f_D = 1 - D_MIN_KM / D_OLD_KM            # the old timetable drives D_old km per day
+Z_old = lam1 * f_late + lam2 * f_D
 print(f"   N = {N}, B_old = {B_old} รอบ/วัน")
-print(f"   Z_old = {lam1} x {L_norm:.3f} + {lam2} x {D_norm:.0f} = {Z_old:.3f}")
+print(f"   Z_old = {lam1} x {f_late:.3f} + {lam2} x (1 - {D_MIN_KM}/{D_OLD_KM}) = {lam1} x {f_late:.3f} + {lam2} x {f_D:.3f} = {Z_old:.3f}")
 ''')
 
-import ast as _ast
-
-SCRIPTS = "/Users/rattasatonnomdee/Desktop/Uniflow_EV_Final/scripts/"
-
-
-def src(file, names=None, drop=("ROOT",)):
-    """Code of a script without its docstring and imports (optionally only the given top-level names)."""
-    text = open(SCRIPTS + file).read()
-    out = []
-    for node in _ast.parse(text).body:
-        if isinstance(node, (_ast.Import, _ast.ImportFrom)):
-            continue
-        if isinstance(node, _ast.Expr) and isinstance(getattr(node, "value", None), _ast.Constant):
-            continue
-        name = getattr(node, "name", None)
-        if name is None and isinstance(node, _ast.Assign):
-            tg = node.targets[0]
-            first = tg.elts[0] if isinstance(tg, _ast.Tuple) else tg
-            name = first.id if isinstance(first, _ast.Name) else None
-        if name in drop:
-            continue
-        if names is not None and name not in names:
-            continue
-        seg = _ast.get_source_segment(text, node)
-        if isinstance(node, (_ast.FunctionDef, _ast.ClassDef)) and node.decorator_list:
-            seg = "\n".join("@" + _ast.get_source_segment(text, d) for d in node.decorator_list) + "\n" + seg
-        out.append(seg)
-    return "\n\n\n".join(out)
 
 
 M("""
@@ -820,7 +1016,7 @@ K("import os\nfrom dataclasses import dataclass, field\n\n" + src("model.py") + 
 
 print("▶ ขั้นที่ 10.1: โหลดข้อมูลของระบบใหม่ ...")
 data = load_data()
-print(f"   {len(data.dorms)} ป้ายหอ, {len(data.blds)} ตึก, N = {data.N}, D_old = {D_OLD} กม. ต่อวัน, {len(DEPS)} รอบต่อสาย")
+print(f"   {len(data.dorms)} ป้ายหอ, {len(data.blds)} ตึก, N = {data.N}, D_min = {D_MIN} กม. ต่อวัน (คำนวณใหม่ {d_min(data):.2f}), {len(DEPS)} รอบต่อสาย")
 ''')
 
 M("""
@@ -873,9 +1069,10 @@ M("""
    - ถ้าไม่มี ให้ขึ้นรอบที่ถึงช้าที่สุดแต่ยังไม่สาย (รอบสำรอง) ไม่สาย แต่ถึงเร็วเกิน (C8 แบบ soft)
    - ขึ้นรถตามลำดับเวลา ถ้ารอบนั้นเต็มให้ไปรอบถัดไป
    - **สาย** = ถึงตึกช้ากว่าเวลาเรียน − 5 นาที หรือไม่มีรอบเลย
-   - **E** = นาทีที่รอเกิน 10 นาทีก่อนเรียน รวมทุกคน
-5. **ผลลัพธ์:** B = Σ m, L = ค่าเฉลี่ยของคนสาย (5 วัน) จากทุก seed และ
-   Z = 0.7 · (L + 0.5 · E / 60) / N + 0.3 · (B − B_min) / (B_old − B_min)   (รอเกิน 1 ชม. = สายครึ่งครั้ง)
+   - **ถึงก่อนเกิน 10 นาที** (C8) นับจำนวนเที่ยวและนาทีที่รอเกิน รายงานแยก ไม่อยู่ใน Z
+5. **ผลลัพธ์:** B = Σ m, D = Σ m × ระยะ 1 วงตามถนน, L = ค่าเฉลี่ยของคนสาย (5 วัน) จากทุก seed และ
+   Z = 0.5 · L / N + 0.5 · (1 − D_min / D)   (ทั้งสองพจน์อยู่ในช่วง 0–1)
+   ถ้าสายไหนมีช่วงที่ไม่มีถนนไปถึง คำตอบนั้นถูกปฏิเสธ (Z = inf)
 
 ตอนอัลกอริทึมค้นหาใช้ seed 0, 1, 2 เหมือนกันทุก solution จะได้เทียบกันได้ ตอนสรุปผลสุดท้ายใช้ 10 seed
 
@@ -966,11 +1163,10 @@ print("\\nหลัง swap_order:\\n" + to_text(swap_order(s, data, rng)))
 ''')
 
 M("""
-### 11.2 อัลกอริทึม 5 ตัว
+### 11.2 อัลกอริทึม 4 ตัว
 
 | | หลักการ |
 |---|---|
-| **RS** | สุ่ม solution ใหม่เรื่อย ๆ เป็นเส้นฐาน |
 | **SA** | ทำ move ทีละครั้ง ถ้าแย่ลงยังรับได้ด้วยความน่าจะเป็น e^(−ΔZ/T) และค่อย ๆ ลด T |
 | **GA** | chromosome = solution ทั้งชุด, crossover = ลูกได้สายทั้งสายจากพ่อและแม่, mutation = 1 move |
 | **PSO** | particle คัดลอกสายจาก best ของตัวเอง (c1) และ best ของฝูง (c2) แล้วสุ่ม move (w) |
@@ -1010,11 +1206,11 @@ M("""
 
 รอบรถแทบคงที่ (routing เปลี่ยนไม่ได้) จึงวัดต้นทุนด้วย **ระยะทาง**:
 
-    Z = 0.7 · (L + 0.5·E/60) / N  +  0.3 · D / D_old
+    Z = 0.5 · L / N  +  0.5 · (1 − D_min / D)
 
-- D = กิโลเมตรที่รถวิ่งรวมต่อวัน (ทุกคันทุกรอบ ตั้งแต่ออกจนกลับศูนย์ประชุม)
-- D_old = 1,129.9 กม./วัน ของตารางเก่า (204 รอบ × ความยาว 1 วงของแต่ละสาย)
-- 1 กม./วัน ≈ คนสาย 1.8 ครั้ง
+- D = กิโลเมตรที่รถวิ่งรวมต่อวัน (ทุกคันทุกรอบ ตั้งแต่ออกจนกลับศูนย์ประชุม), D_min = 1,062.72 กม./วัน
+- ที่ D ≈ 1,800 กม./วัน: 1 กม./วัน ≈ คนสาย 1.5 เที่ยว
+- GA, PSO, ACO ใช้ประชากร 30 เท่ากัน และทุกอัลกอริทึมได้งบ 2,000 คำตอบเท่ากัน
 
 รันด้วย `python3 scripts/run_experiment.py 2000 10` ผลอยู่ใน `results/experiment_depot_routing_only/`
 """)
@@ -1076,10 +1272,11 @@ RES_D = ROOT / "results" / "experiment_depot_routing_only"
 runs_D = pd.read_csv(RES_D / "runs.csv")
 gD = runs_D.groupby("algo")
 summary_D = pd.DataFrame({"Z": gD.Z.mean(), "Z_sd": gD.Z.std(), "late %": gD.late_rate.mean() * 100,
-                          "km per round": (gD.km.mean() / gD.B.mean()), "extra wait (min/trip)": gD.early_min_per_trip.mean(),
+                          "km per day": gD.km.mean(), "km per round": (gD.km.mean() / gD.B.mean()),
+                          "early >10 min %": gD.early_rate.mean() * 100, "extra wait (min/trip)": gD.early_min_per_trip.mean(),
                           "bus rounds": gD.B.mean(), "buses on road": gD.buses.mean()}).sort_values("Z").round(3)
-summary_D.loc["old timetable"] = [round(Z_old, 3), None, round(old_late.mean() * 100, 1), round(D_OLD / B_old, 2),
-                                  round(old_E.mean() / N, 2), B_old, None]
+summary_D.loc["old timetable"] = [round(Z_old, 3), None, round(old_late.mean() * 100, 1), D_OLD, round(D_OLD / B_old, 2),
+                                  None, round(old_E.mean() / N, 2), B_old, None]
 print("   km per round = กม. ที่รถวิ่ง 1 รอบโดยเฉลี่ย (ศูนย์ประชุม → หอ → ตึก → กลับ, ระยะถนน)")
 summary_D
 ''')
@@ -1103,12 +1300,11 @@ M("""
 ### 12.2 ทดสอบทางสถิติ (แบบ D)
 
 Friedman ทดสอบทุกอัลกอริทึมพร้อมกัน แล้ว Wilcoxon ทีละคู่ปรับด้วย Holm (ใช้ non-parametric เพราะมี 10 การรันและ Z ไม่ได้กระจายแบบปกติ)
-แสดง 2 ชุด: รวม RS (เส้นฐาน) และ 4 อัลกอริทึมหลักอย่างเดียว
 """)
 K('''
 print("▶ ขั้นที่ 12.2: สถิติแบบ D ...")
 table_D = runs_D.pivot(index="seed", columns="algo", values="Z")
-for label, t in (("ทุกตัว (รวม RS)", table_D), ("4 อัลกอริทึมหลัก", table_D.drop(columns="RS"))):
+for label, t in (("SA, GA, PSO, ACO", table_D),):
     chi2, p = stats.friedmanchisquare(*[t[a] for a in t.columns])
     print(f"   {label}: Friedman chi2 = {chi2:.2f}, p = {p:.1e}, อันดับเฉลี่ย {t.rank(axis=1).mean().sort_values().round(1).to_dict()}")
 rows = []
@@ -1171,8 +1367,8 @@ preview(RES_D.name)
 M("""
 ### 12.4 แผนที่เส้นทางแบบ D
 
-- **ซ้าย:** สายรถใหม่ของคำตอบที่ดีที่สุดรวม เส้นประ = รถวิ่งเปล่าจากและกลับศูนย์ประชุม (สี่เหลี่ยมสีเทา)
-- **ขวา:** สายรถเก่า 5 สาย บนตำแหน่งเดียวกัน
+- **ซ้าย:** สายรถใหม่ของคำตอบที่ดีที่สุด วาดตามถนนที่รถวิ่งจริง เส้นประ = รถวิ่งเปล่าจากและกลับศูนย์ประชุม (สี่เหลี่ยมสีเทา)
+- **ขวา:** สายรถเก่า 5 สาย บนถนนเดียวกัน
 """)
 K('''
 fig, axes = plt.subplots(1, 2, figsize=(20, 8))
@@ -1181,19 +1377,20 @@ draw_base(ax)
 for k, r in enumerate(top_D):
     seq = r["dorms"] + r["blds"]
     c = ROUTE_COLORS[k % len(ROUTE_COLORS)]
-    off = (k - (len(top_D) - 1) / 2) * 12
-    for a, b in zip(seq, seq[1:]):
-        (x1, y1), (x2, y2) = pxy.loc[a] + off, pxy.loc[b] + off
-        ax.annotate("", (x2, y2), (x1, y1), arrowprops=dict(arrowstyle="->", color=c, lw=2, alpha=.85))
-    for a, b in ((data.depot, seq[0]), (seq[-1], data.depot)):
-        (x1, y1), (x2, y2) = pxy.loc[a] + off, pxy.loc[b] + off
-        ax.plot([x1, x2], [y1, y2], ls="--", color=c, lw=1, alpha=.5)
-    ax.plot([], [], color=c, lw=3, label=f"สาย {k + 1}: " + " → ".join(seq))
-ax.legend(loc="lower left", fontsize=8); ax.set_title(f"version D: best routes ({key_D.algo} seed {int(key_D.seed)})")
+    off = (k - (len(top_D) - 1) / 2) * 6
+    path = [snaps[data.depot]] + [snaps[p] for p in seq] + [snaps[data.depot]]
+    for i, (a, b) in enumerate(zip(path, path[1:])):
+        xs, ys = zip(*leg_xy(a, b))
+        empty = i == 0 or i == len(path) - 2                  # depot -> first dorm, last building -> depot
+        ax.plot(np.array(xs) + off, np.array(ys) + off, ls="--" if empty else "-", color=c,
+                lw=1.2 if empty else 2.4, alpha=0.55 if empty else 0.9, zorder=3)
+    ax.plot([], [], color=c, lw=3,
+            label=f"route {k + 1} ({route_loop_km(r, data):.2f} km per round): " + " -> ".join(seq))
+ax.legend(loc="lower left", fontsize=8); ax.set_title(f"best routes on the road network ({key_D.algo} seed {int(key_D.seed)})")
 draw_base(axes[1])
 for k in range(len(old_routes)):
     draw_route(axes[1], k, lw=1.5)
-axes[1].set_title("old timetable: 5 routes")
+axes[1].set_title("old timetable: 5 routes on the road network")
 plt.tight_layout()
 ''')
 
@@ -1208,18 +1405,169 @@ M("""
 
 ```bash
 python3 scripts/run_experiment.py 2000 10                                     # -> results/experiment_depot_routing_only/
+python3 scripts/run_experiment.py 2000 10 0.5                                 # λ1 = 0.5 -> results/weight_sweep/lambda_0.5/
 python3 scripts/stats.py results/experiment_depot_routing_only                 # สถิติ
 python3 scripts/export_timetable.py results/experiment_depot_routing_only all  # ตาราง PDF/HTML/Excel ทุกอัลกอริทึม
 ```
 """)
 K("import json, os, time\nfrom concurrent.futures import ProcessPoolExecutor\n\n"
-  + src("run_experiment.py", names=["ALGOS", "one_run", "main"]).replace("def main(", "def run_experiment_main(", 1))
+  + src("run_experiment.py", names=["MAIN_OUT", "SWEEP_OUT", "ALGOS", "one_run", "main"]).replace("def main(", "def run_experiment_main(", 1))
 K(src("export_timetable.py", names=["COLORS", "KIND_CLASS", "CHROME", "SHORT", "short_name", "name_of", "load",
-                                     "routes_info", "route_svg", "html_route", "html_duties", "CSS", "write_html",
+                                     "routes_info", "MAP_W", "_MAP", "map_base", "route_svg", "html_route", "html_duties", "CSS", "write_html",
                                      "write_xlsx", "export"]).replace("def load(", "def load_export(", 1)
+  .replace("road_network.net()", "net()").replace("road_network.point_snaps(", "point_snaps(")
   .replace("sol, top = load(folder, algo)", "sol, top = load_export(folder, algo)", 1)
   + "\n\nprint('▶ ขั้นที่ 12.5: นิยามฟังก์ชันรันการทดลองและทำไฟล์ตารางแล้ว (ไม่ได้เรียกใช้)')")
+
+M("""
+## ขั้นที่ 13: Fitness function และการเลือกน้ำหนัก λ
+
+รายละเอียดการวิเคราะห์อยู่ใน `docs/fitness_function_analysis.md` ขั้นนี้สรุปส่วนที่ต้องใช้ตอบกรรมการ
+
+### 13.1 สูตรที่ทุกอัลกอริทึมใช้ (ตัวเดียวกัน)
+
+    Z = λ1 · L / N  +  λ2 · (1 − D_min / D)          (ยิ่งต่ำยิ่งดี, λ1 = λ2 = 0.5)
+
+| ตัว | ความหมาย | หน่วย |
+|---|---|---|
+| L | เที่ยวที่ถึงตึกช้ากว่าเวลาเรียน − 5 นาที หรือไม่มีรถพาไป (นักศึกษา × วัน) | เที่ยว/สัปดาห์ |
+| N | เที่ยวคาบแรกทั้งหมด = 4,789 (คงที่) | เที่ยว/สัปดาห์ |
+| D | ระยะที่รถทุกคันวิ่งต่อวัน รวมช่วงวิ่งเปล่าไปกลับศูนย์ประชุม ตามโครงข่ายถนน | กม./วัน |
+| D_min | ขอบล่างของ D = 270 รอบ × วงที่สั้นที่สุด 3.936 กม. = 1,062.72 (คงที่ คำนวณก่อนค้นหา) | กม./วัน |
+
+- **หน่วยสอดคล้องกัน:** L/N เป็นเที่ยว/เที่ยว และ D_min/D เป็นกม./กม. ทั้งสองพจน์จึงไม่มีหน่วยและอยู่ในช่วง 0–1
+- **C8 (ถึงก่อนเกิน 10 นาที) ไม่อยู่ใน Z:** รายงานแยกเป็น `early_rate` และ `early_min_per_trip`
+- **ตัวหารคงที่:** N และ D_min เป็นค่าคงที่ จึงเทียบ Z ข้ามคำตอบและข้ามอัลกอริทึมได้
+- **ทุกอัลกอริทึมใช้ Z ตัวเดียวกัน:** GA, SA, PSO และ ACO เรียก `evaluate()` ตัวเดียวกัน ไม่มีตัวไหนแปลง Z เป็นค่าอื่น
+- **SA ปรับอุณหภูมิเริ่มเอง:** ตั้งจากข้อมูล (มัธยฐานของคำตอบที่แย่ลงถูกรับ 50%) จึงไม่ขึ้นกับขนาดของ Z เมื่อเปลี่ยน λ
+- **ตัวชี้วัดรายงานเท่านั้น (ไม่อยู่ใน Z):** เวลารอที่ตึกเฉลี่ยและสูงสุด, รอบที่ไม่มีรถออก
+
+### 13.2 λ แปลเป็นอัตราแลกเปลี่ยน
+
+แปลงน้ำหนักเป็นภาษาคน: ระยะเพิ่ม 1 กม./วัน มีค่าเท่ากับคนสาย r(λ) = λ2 · D_min · N / (λ1 · D²) เที่ยวต่อสัปดาห์
+(ขึ้นกับ D เพราะ f_D ไม่เป็นเส้นตรง ตารางนี้ใช้ D = 1,800 กม./วัน ใกล้ผลของ SA)
+""")
+K('''
+lam_tab = pd.DataFrame({"lambda1": np.round(np.arange(0.9, 0.05, -0.1), 1)})
+lam_tab["lambda2"] = (1 - lam_tab.lambda1).round(1)
+lam_tab["1 km/day = late trips/week"] = (lam_tab.lambda2 * D_MIN * N / (lam_tab.lambda1 * 1800 ** 2)).round(2)
+lam_tab["route 1 km longer (x54 rounds) = late trips/week"] = (lam_tab["1 km/day = late trips/week"] * 54).round(0)
+print(f"▶ ขั้นที่ 13.2: N = {N}, D_min = {D_MIN} กม./วัน, ที่ D = 1,800 กม./วัน")
+lam_tab
+''')
+M("""
+### 13.3 ผลการกวาด λ (λ1 = 0.1 … 0.9 × 4 อัลกอริทึม × 10 seed)
+
+รันจาก terminal: `python3 scripts/run_experiment.py 2000 10 <λ1>` แต่ละค่า แล้ววิเคราะห์ด้วย `scripts/weight_sweep_analysis.py`
+(เซลล์นี้ใช้ผลเท่าที่มีใน `results/weight_sweep/`)
+
+- **กติกาเลือกน้ำหนัก (กำหนดก่อนเห็นผล):** จุด knee ของ Pareto front (แกน f_late vs f_D) คือจุดที่ห่างจากเส้นที่ลากระหว่างสองปลายของ front มากที่สุด
+- **ตรวจความทนของข้อสรุป:** อันดับอัลกอริทึม (Friedman) ต้องคงเดิมในทุก λ ข้อสรุปเรื่องอัลกอริทึมจึงไม่ขึ้นกับการเลือกน้ำหนัก
+""")
+K("import matplotlib\n\n" + src("weight_sweep_analysis.py", names=["SWEEP", "METRICS", "load", "pareto", "knee", "main"]) + '''
+
+
+if any((d / "runs.csv").exists() for d in SWEEP.glob("lambda_*")):
+    print("▶ ขั้นที่ 13.3: วิเคราะห์ผลการกวาด λ ...")
+    main()
+else:
+    print("▶ ขั้นที่ 13.3: ยังไม่มีผลใน results/weight_sweep/ (รันการกวาด λ ก่อน)")
+''')
+
+M("""
+## ขั้นที่ 14: ความไวต่อขนาดประชากร (POP 20 / 30 / 50)
+
+อาจารย์ขอให้ทุกอัลกอริทึมใช้พารามิเตอร์ที่แฟร์ และให้เข้าใจผลของพารามิเตอร์ (feedback 2026-11-24)
+การทดลองหลักใช้ POP = 30 เท่ากันทุกตัว ขั้นนี้รัน GA, PSO, ACO ใหม่ด้วย POP 20 และ 50 โดยคงทุกอย่างอื่นไว้
+(λ = 0.5, งบ 2,000, seed 0–9) ส่วน POP 30 ใช้ผลจากการทดลองหลัก
+
+- งบเท่ากัน POP ใหญ่ขึ้นจึงได้รุ่นน้อยลง: POP 20 ≈ 100 รุ่น, POP 30 ≈ 66 รุ่น, POP 50 ≈ 40 รุ่น
+- คำถาม 1: POP ทำให้ Z ของแต่ละอัลกอริทึมเปลี่ยนไหม (Friedman เทียบ 20/30/50 จับคู่ตาม seed)
+- คำถาม 2: อันดับอัลกอริทึมเหมือนเดิมทุก POP ไหม
+
+รันจาก terminal: `python3 scripts/pop_sensitivity.py` (60 การรัน ประมาณ 15–20 นาที) ผลอยู่ใน `results/pop_sensitivity/`
+""")
+K("import time\nfrom concurrent.futures import ProcessPoolExecutor\n\n"
+  + src("pop_sensitivity.py", names=["MAIN", "OUT", "POPS", "ALGOS", "BUDGET", "one_run", "run", "analyse"])
+  .replace("def one_run(", "def pop_one_run(", 1).replace("ex.map(one_run,", "ex.map(pop_one_run,", 1)
+  .replace("def run(", "def pop_run(", 1).replace("def analyse(", "def pop_analyse(", 1) + '''
+
+
+if all((OUT / f"pop_{p}" / "runs.csv").exists() for p in POPS):
+    print("▶ ขั้นที่ 14: วิเคราะห์ผลขนาดประชากร ...")
+    pop_analyse()
+else:
+    print("▶ ขั้นที่ 14: ยังไม่มีผลใน results/pop_sensitivity/ (รัน python3 scripts/pop_sensitivity.py ก่อน)")
+''')
+K('''
+from IPython.display import Image
+if (OUT / "fig_pop.png").exists():
+    display(Image(filename=str(OUT / "fig_pop.png")))
+''')
+
+M("""
+## ขั้นที่ 15: ความไวต่อพารามิเตอร์ของแต่ละอัลกอริทึม
+
+พารามิเตอร์ของทุกอัลกอริทึมไม่ได้ถูกจูนให้ตัวใดตัวหนึ่ง ขั้นนี้เปลี่ยนพารามิเตอร์หลัก 2 ตัวของ**ทุก**อัลกอริทึม (รวม SA)
+ทีละตัว เป็นค่าต่ำและค่าสูง ส่วนอื่นเหมือนการทดลองหลัก (λ = 0.5, งบ 2,000, POP 30, seed 0–9) ค่าฐานใช้ผลจากการทดลองหลัก
+
+| อัลกอริทึม | พารามิเตอร์ | ต่ำ | ฐาน | สูง |
+|---|---|---|---|---|
+| SA | T_end / T₀ (ลดอุณหภูมิเร็ว/ช้า) | 0.1 | 0.01 | 0.001 |
+| SA | จำนวน move ที่ใช้ตั้ง T₀ | 10 | 20 | 50 |
+| GA | p_mutation | 0.3 | 0.7 | 1.0 |
+| GA | ขนาด tournament | 2 | 3 | 5 |
+| PSO | w (move สุ่ม) | 0.3 | 0.6 | 0.9 |
+| PSO | c1 = c2 (คัดลอกจาก pbest/gbest) | 0.2 | 0.4 | 0.6 |
+| ACO | β (น้ำหนักของระยะ) | 1 | 2 | 4 |
+| ACO | ρ (การระเหย) | 0.05 | 0.1 | 0.3 |
+
+- คำถาม 1: แต่ละพารามิเตอร์ทำให้ Z เปลี่ยนอย่างมีนัยสำคัญไหม (Friedman เทียบต่ำ/ฐาน/สูง)
+- คำถาม 2: ถ้าทุกอัลกอริทึมได้ค่าที่ดีที่สุดของตัวเอง อันดับยังเหมือนเดิมไหม
+  (เข้าข้างทุกตัว เพราะเลือกค่าดีที่สุดบน seed ชุดเดียวกับที่วัดผล ถ้า SA ยังชนะ ข้อสรุปจะแข็งแรง)
+
+รันจาก terminal: `python3 scripts/param_sensitivity.py` (160 การรัน ประมาณ 45 นาที) ผลอยู่ใน `results/param_sensitivity/`
+""")
+K(src("param_sensitivity.py", names=["MAIN", "OUT", "BUDGET", "GRID", "one_run", "run", "analyse"])
+  .replace("def one_run(", "def param_one_run(", 1).replace("ex.map(one_run,", "ex.map(param_one_run,", 1)
+  .replace("def run(", "def param_run(", 1).replace("def analyse(", "def param_analyse(", 1) + '''
+
+
+if (OUT / "runs.csv").exists():
+    print("▶ ขั้นที่ 15: วิเคราะห์ผลพารามิเตอร์ ...")
+    param_analyse()
+    display(Image(filename=str(OUT / "fig_params.png")))
+else:
+    print("▶ ขั้นที่ 15: ยังไม่มีผลใน results/param_sensitivity/ (รัน python3 scripts/param_sensitivity.py ก่อน)")
+''')
+
+M("""
+## ขั้นที่ 16: ลำดับการรันทั้งหมดจาก terminal
+
+รันจากโฟลเดอร์โปรเจกต์ ตามลำดับนี้ (ขั้นที่ใช้เวลานานรันเบื้องหลังได้) ทุกคำสั่งให้ผลเดียวกับ notebook นี้
+
+| ลำดับ | คำสั่ง | ขั้นใน notebook | ผลลัพธ์ | เวลาโดยประมาณ |
+|---|---|---|---|---|
+| 1 | `python3 scripts/build_data.py` | 1–5 | `data/clean/` (schedule, students, points, ระยะถนน) | < 1 นาที |
+| 2 | `python3 scripts/road_network.py` | 4.3 | `stop_mapping.csv`, `road_distance_km.csv` | < 1 นาที |
+| 3 | `python3 scripts/validate_road_network.py` | 6.1–6.2 | ตรวจระยะถนน | < 1 นาที |
+| 4 | `python3 scripts/old_timetable.py` | 7–8 | B_old, D_old, คนสายของตารางเก่า | 1–2 นาที |
+| 5 | `python3 scripts/test_simulate.py` | 10.4 | ทดสอบตัวจำลอง (ต้องผ่านทุกข้อ) | < 1 นาที |
+| 6 | `python3 scripts/run_experiment.py 2000 10` | 12 | `results/experiment_depot_routing_only/` (λ = 0.5) | ≈ 15 นาที |
+| 7 | `python3 scripts/stats.py results/experiment_depot_routing_only` | 12.2 | Friedman, Wilcoxon + Holm | < 1 นาที |
+| 8 | `python3 scripts/timetable.py` | 12.3 | ตารางเดินรถ (Excel) | < 1 นาที |
+| 9 | `python3 scripts/export_timetable.py results/experiment_depot_routing_only all` | 12.3–12.4 | ตาราง PDF/HTML/Excel + แผนที่ ทุกอัลกอริทึม | 1–2 นาที |
+| 10 | `python3 scripts/run_experiment.py 2000 10 <λ1>` สำหรับ λ1 = 0.1 … 0.9 (ยกเว้น 0.5 คัดลอกจากข้อ 6) | 13 | `results/weight_sweep/lambda_<λ1>/` | ≈ 15 นาทีต่อค่า |
+| 11 | `python3 scripts/weight_sweep_analysis.py` | 13.3 | Pareto front, knee, อันดับทุก λ | < 1 นาที |
+| 12 | `python3 scripts/pop_sensitivity.py` | 14 | `results/pop_sensitivity/` | ≈ 20 นาที |
+| 13 | `python3 scripts/param_sensitivity.py` | 15 | `results/param_sensitivity/` | ≈ 45 นาที |
+| 14 | `python3 notebooks/make_notebook.py` แล้ว `jupyter nbconvert --to notebook --execute --inplace notebooks/uniflow_ev.ipynb` | ทั้งหมด | notebook นี้ | ≈ 5 นาที |
+
+**กฎ:** ถ้าแก้สูตร Z, ข้อมูล หรือพารามิเตอร์ ต้องรันใหม่ตั้งแต่ลำดับ 5 ลงไป เพราะผลทุกขั้นต่อจากนั้นขึ้นกับสิ่งเหล่านี้
+""")
 
 nb = nbf.v4.new_notebook(cells=C, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}})
 nbf.write(nb, "/Users/rattasatonnomdee/Desktop/Uniflow_EV_Final/notebooks/uniflow_ev.ipynb")
 print(len(C), "cells")
+if MISSING:
+    print("no Thai note for:", sorted(set(MISSING)))

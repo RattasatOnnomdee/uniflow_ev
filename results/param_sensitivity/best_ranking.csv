@@ -1,0 +1,2 @@
+chi2,p,order,rank_SA,rank_GA,rank_ACO,rank_PSO,Z_SA,Z_GA,Z_PSO,Z_ACO
+23.64,2.9698131231310252e-05,SA < GA < ACO < PSO,1.1,2.4,2.6,3.9,0.2298,0.2728,0.3022,0.2641

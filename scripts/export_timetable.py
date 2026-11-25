@@ -8,6 +8,7 @@ Run:  python3 scripts/export_timetable.py results/experiment_depot_routing_only 
 """
 import html
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -18,6 +19,7 @@ import pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
+import road_network
 from model import CLEAN, DWELL_S, HEADWAY, load_data
 from simulate import SEEDS_FINAL, evaluate, route_loop_km, route_times
 from timetable import assign_buses, bus_duties
@@ -76,41 +78,95 @@ def name_of(points):
 
 # ------------------------------------------------------------------ HTML
 
+MAP_W, MAP_H, MAP_PAD_M = 440, 300, 120                 # svg size (px), margin around the stops (metres)
+_MAP = {}
+
+
+def map_base(points):
+    """Shared by every route map: the x/y projection (same as x_m, y_m), the scale, the stop snaps, the grey roads."""
+    if not _MAP:
+        rn = road_network.net()
+        lat0, lon0 = points["lat"].mean(), points["lon"].mean()
+        to_xy = lambda lat, lon: ((lon - lon0) * 111_320 * math.cos(math.radians(lat0)), (lat - lat0) * 110_574)
+        sxy = {p: to_xy(r.stop_lat, r.stop_lon) for p, r in points.iterrows()}
+        x0 = min(x for x, _ in sxy.values()) - MAP_PAD_M
+        x1 = max(x for x, _ in sxy.values()) + MAP_PAD_M
+        y0 = min(y for _, y in sxy.values()) - MAP_PAD_M
+        y1 = max(y for _, y in sxy.values()) + MAP_PAD_M
+        s = min(MAP_W / (x1 - x0), MAP_H / (y1 - y0))
+        px = lambda x, y: (round((x - x0) * s, 1), round(MAP_H - (y - y0) * s, 1))
+        lonlat_px = lambda pts: [px(*to_xy(la, lo)) for lo, la in pts]
+        roads, seen = [], set()
+        for u, v, k in rn.G.edges(keys=True):                 # each street once (not both directions)
+            if (v, u) in seen:
+                continue
+            seen.add((u, v))
+            line = lonlat_px(rn.edge_geom(u, v, k).coords)
+            if any(0 <= x <= MAP_W and 0 <= y <= MAP_H for x, y in line):
+                roads.append("M" + " L".join(f"{x:.0f},{y:.0f}" for x, y in line))
+        snaps = road_network.point_snaps(points.reset_index())
+        _MAP.update(rn=rn, snaps=snaps, lonlat_px=lonlat_px, roads=" ".join(roads),
+                    stop_px={p: px(*xy) for p, xy in sxy.items()})
+    return _MAP
+
+
 def route_svg(info, points, color):
-    """Small map: all 15 points in grey, this route drawn in order, numbered stops."""
-    xs, ys = points.x_m, points.y_m
-    W, H, pad = 440, 300, 30
-    sx = (W - 2 * pad - 30) / (xs.max() - xs.min())
-    sy = (H - 2 * pad) / (ys.max() - ys.min())
-    s = min(sx, sy)
-    X = lambda p: pad + (points.loc[p, "x_m"] - xs.min()) * s
-    Y = lambda p: H - pad - (points.loc[p, "y_m"] - ys.min()) * s
+    """Small map: roads in grey, this route drawn along the real roads in driving order, numbered stops.
+    Solid = carrying students (first dorm -> last building), dashed = empty run from / back to the depot.
+    The road path of every leg is RoadNet.leg_lonlat, the same path the road distance in the model uses."""
+    m = map_base(points)
     seq = [p for p, _, _ in info["stops"]]
-    parts = [f'<svg viewBox="0 0 {W} {H}" class="map">']
-    for p in points.index:
-        parts.append(f'<circle cx="{X(p):.0f}" cy="{Y(p):.0f}" r="3" fill="#bbb"/>')
+    loop = seq + [seq[0]]                                  # back to the depot (or the first stop) after the last one
     dep = points.loc[seq[0], "type"] == "depot"
-    if dep:                                              # empty run depot -> first dorm stop, dashed
-        parts.append(f'<line x1="{X(seq[0]):.0f}" y1="{Y(seq[0]):.0f}" x2="{X(seq[1]):.0f}" y2="{Y(seq[1]):.0f}" '
-                     f'stroke="{color}" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.6"/>')
-    path = " ".join(f"{X(p):.0f},{Y(p):.0f}" for p in (seq[1:] if dep else seq))
-    parts.append(f'<polyline points="{path}" fill="none" stroke="{color}" stroke-width="2.5" '
-                 f'stroke-linejoin="round" opacity="0.85"/>')
-    parts.append(f'<line x1="{X(seq[-1]):.0f}" y1="{Y(seq[-1]):.0f}" x2="{X(seq[0]):.0f}" y2="{Y(seq[0]):.0f}" '
-                 f'stroke="{color}" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.6"/>')
+
+    def leg_d(a, b):
+        pts = m["lonlat_px"](m["rn"].leg_lonlat(m["snaps"][a], m["snaps"][b]))
+        return "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+
+    empty = {0, len(loop) - 2} if dep else {len(loop) - 2}
+    solid = " ".join(leg_d(a, b) for i, (a, b) in enumerate(zip(loop, loop[1:])) if i not in empty)
+    dash = " ".join(leg_d(a, b) for i, (a, b) in enumerate(zip(loop, loop[1:])) if i in empty)
+    parts = [f'<svg viewBox="0 0 {MAP_W} {MAP_H}" class="map">',
+             f'<path d="{m["roads"]}" fill="none" stroke="#dee2e6" stroke-width="1"/>',
+             f'<path d="{dash}" fill="none" stroke="{color}" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.6" '
+             f'stroke-linejoin="round"/>',
+             f'<path d="{solid}" fill="none" stroke="{color}" stroke-width="3" opacity="0.85" stroke-linejoin="round" '
+             f'stroke-linecap="round"/>']
+    for p in points.index:                                 # every stop of the model, grey
+        x, y = m["stop_px"][p]
+        parts.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="2.5" fill="#adb5bd"/>')
+    at = {}                                                # stops at the same place (LC2 = LC3, LC5 = LC4): one marker
     for i, p in enumerate(seq, start=1):
-        if points.loc[p, "type"] == "depot":             # depot: dark square marked P
-            parts.append(f'<rect x="{X(p) - 9:.0f}" y="{Y(p) - 9:.0f}" width="18" height="18" rx="3" fill="#333"/>'
-                         f'<text x="{X(p):.0f}" y="{Y(p) + 4:.0f}" text-anchor="middle" font-size="11" fill="#fff" '
-                         f'font-weight="700">P</text><text x="{X(p) - 12:.0f}" y="{Y(p) - 13:.0f}" font-size="10" '
+        at.setdefault(m["stop_px"][p], []).append((i, p))
+    placed = []                                            # label boxes already drawn (x, y, w, h)
+    marks = [(mx - 12, my - 12, 24, 24) for mx, my in at]  # marker boxes, labels must not cover them
+    for (x, y), group in at.items():
+        p = group[0][1]
+        own = (x - 12, y - 12, 24, 24)
+        if points.loc[p, "type"] == "depot":               # depot: dark square marked P
+            parts.append(f'<rect x="{x - 9:.0f}" y="{y - 9:.0f}" width="18" height="18" rx="3" fill="#333"/>'
+                         f'<text x="{x:.0f}" y="{y + 4:.0f}" text-anchor="middle" font-size="11" fill="#fff" '
+                         f'font-weight="700">P</text><text x="{x - 40:.0f}" y="{y - 13:.0f}" font-size="10" '
                          f'fill="#333">จุดพักรถ</text>')
             continue
         dorm = points.loc[p, "type"] == "dorm"
-        parts.append(f'<circle cx="{X(p):.0f}" cy="{Y(p):.0f}" r="9" fill="{"#fff" if dorm else color}" '
+        num = ",".join(str(i) for i, _ in group)
+        r = 9 if len(group) == 1 else 12
+        parts.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{"#fff" if dorm else color}" '
                      f'stroke="{color}" stroke-width="2"/>')
-        parts.append(f'<text x="{X(p):.0f}" y="{Y(p) + 3.5:.0f}" text-anchor="middle" font-size="10" '
-                     f'fill="{color if dorm else "#fff"}" font-weight="700">{i}</text>')
-        parts.append(f'<text x="{X(p) + 12:.0f}" y="{Y(p) - 8:.0f}" font-size="10" fill="#333">{p}</text>')
+        parts.append(f'<text x="{x:.0f}" y="{y + 3.5:.0f}" text-anchor="middle" font-size="{10 if r == 9 else 8.5}" '
+                     f'fill="{color if dorm else "#fff"}" font-weight="700">{num}</text>')
+        label = "/".join(q for _, q in group)
+        w = 6 * len(label)                                 # rough label width (px) at font-size 10
+        for lx, ly, anchor in ((x + r + 3, y - 8, "start"), (x - r - 3, y - 8, "end"),
+                               (x + r + 3, y + 16, "start"), (x - r - 3, y + 16, "end")):
+            box = (lx if anchor == "start" else lx - w, ly - 10, w, 12)
+            if not any(box[0] < b[0] + b[2] and b[0] < box[0] + box[2] and box[1] < b[1] + b[3] and b[1] < box[1] + box[3]
+                       for b in placed + [m for m in marks if m != own]):
+                break                                      # first spot clear of earlier labels and other markers
+        placed.append(box)
+        parts.append(f'<text x="{lx:.0f}" y="{ly:.0f}" font-size="10" fill="#333" text-anchor="{anchor}">'
+                     f'{label}</text>')
     parts.append("</svg>")
     return "".join(parts)
 
@@ -152,7 +208,7 @@ def html_route(info, points, color):
              "รถคันที่ = เลขรถจริง รถคันเดียววิ่งได้หลายรอบ เพราะกลับมาที่ศูนย์ประชุมทุกรอบ "
              "แถวที่เวลาเหมือนกัน = ปล่อยหลายคันพร้อมกันในรอบนั้น</p>")
     h.append(f'</div><div>{route_svg(info, points, color)}'
-             '<p class="note">วงกลมขาว = หอ (ขึ้นรถ), วงกลมทึบ = ตึกเรียน (ลงรถ), P = จุดพักรถ (ศูนย์ประชุม), ตัวเลข = ลำดับจุด, เส้นประ = รถวิ่งเปล่าจาก/กลับจุดพัก</p></div></div>')
+             '<p class="note">วงกลมขาว = หอ (ขึ้นรถ), วงกลมทึบ = ตึกเรียน (ลงรถ), P = จุดพักรถ (ศูนย์ประชุม), ตัวเลข = ลำดับจุด, เส้นทึบ = เส้นทางตามถนนจริงช่วงที่รับส่งนักศึกษา, เส้นประ = รถวิ่งเปล่าจาก/กลับจุดพัก (ตามถนนจริง)</p></div></div>')
     h.append("</section>")
     return "".join(h)
 

@@ -1,7 +1,12 @@
 # OS / editor
 .DS_Store
+.claude/
 
 # Python
 __pycache__/
 *.pyc
-.claude
+.ipynb_checkpoints/
+
+# run logs and temporary files
+*.log
+runs_partial.csv
