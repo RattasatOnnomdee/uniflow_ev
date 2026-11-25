@@ -54,16 +54,16 @@ def frame(ax, pad=150):
 def fig_pipeline():
     fig, ax = plt.subplots(figsize=(10, 5.4))
     ax.set_xlim(0, 10), ax.set_ylim(0, 5.4), ax.axis("off")
-    boxes = [(0.3, 3.2, "1. Raw data\n(timetables, dorms,\nstops, old routes, OSM map)"),
-             (3.65, 3.2, "2. Clean data\n(students, schedule, points,\nroad-network distances)"),
+    boxes = [(0.3, 3.2, "1. Raw data\n(timetables, dorms, stops,\nold routes, OSM map)"),
+             (3.65, 3.2, "2. Clean data\n(students, schedule,\npoints, road km)"),
              (7.0, 3.2, "3. Algorithm\n(SA / GA / PSO / ACO)"),
              (7.0, 0.35, "4. Solution + repair\n(5 routes: stop\norder per route)"),
              (3.65, 0.35, "5. Simulation\n(Sequential Random,\nseeds 0, 1, 2)"),
-             (0.3, 0.35, "6. Objective Z\n(late + early,\nkm per day)")]
+             (0.3, 0.35, "6. Objective Z\n0.5·late share +\n0.5·(1 − D_min/D)")]
     for i, (x, y, t) in enumerate(boxes):
         ax.add_patch(FancyBboxPatch((x, y), 2.7, 1.8, boxstyle="round,pad=0.03,rounding_size=0.08",
                                     fc="#fce8dc" if i == 2 else "#e8eef9", ec="#333", lw=1.5))
-        ax.text(x + 1.35, y + 0.9, t, ha="center", va="center", fontsize=12.5)
+        ax.text(x + 1.35, y + 0.9, t, ha="center", va="center", fontsize=11.5)
     arrow = dict(arrowstyle="->", lw=2.2, color="black")
     ax.annotate("", (3.6, 4.1), (3.05, 4.1), arrowprops=arrow)
     ax.annotate("", (6.95, 4.1), (6.4, 4.1), arrowprops=arrow)
@@ -109,7 +109,6 @@ def fig_convergence():
         g = h[h.algo == a].pivot_table(index="eval", columns="seed", values="best_Z").sort_index().ffill()
         ax.plot(g.index, g.mean(axis=1), label=a, color=COLOR[a], lw=2)
     ax.set_xlabel("Evaluations"), ax.set_ylabel("Best Z (mean of 10 runs)")
-    ax.set_ylim(top=0.62)
     ax.grid(alpha=0.3), ax.legend()
     fig.savefig(OUT / "fig_convergence.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
