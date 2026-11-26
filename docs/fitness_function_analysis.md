@@ -1,6 +1,6 @@
 # วิเคราะห์ Fitness Function และน้ำหนัก λ
 
-แบบจำลอง: 5 สาย × 6 คัน ออกทุก 10 นาที ระยะตามโครงข่ายถนน (`scripts/road_network.py`)
+แบบจำลอง: 5 สาย × 6 คัน ออกทุก 10 นาที ระยะตามโครงข่ายถนน
 ฟังก์ชันเป้าหมาย: Z = 0.5 · L/N + 0.5 · (1 − D_min/D) สมการเต็มและ constraint อยู่ใน `docs/mathematical_model.md`
 
 > **การแยกประเภทตัวเลข**
@@ -41,7 +41,7 @@
 - GA, PSO, ACO ใช้ประชากร 30 เท่ากัน งบ 2,000 คำตอบเท่ากันทุกอัลกอริทึม
 - กติกา knee กำหนดไว้ก่อนเห็นผล (ข้อ 1) บนแกนของสองพจน์ใน Z (f_D, f_late)
 
-คำสั่ง: `python3 scripts/run_experiment.py 2000 10 [λ1]` แล้ว `python3 scripts/weight_sweep_analysis.py`
+รันใน notebook ขั้นที่ 13 (`run_experiment(l1=…)` เมื่อ `RUN_EXPERIMENTS = True`)
 ผลอยู่ใน `results/weight_sweep/` (λ1 = 0.5 คือการทดลองหลัก `results/experiment_depot_routing_only/`)
 
 ### 2.2 ผลของ λ ต่อคำตอบ (SA, ค่าเฉลี่ยของ 10 seed)
