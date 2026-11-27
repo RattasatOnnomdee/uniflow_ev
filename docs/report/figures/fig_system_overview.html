@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Mali:wght@500&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;background:#fff}
+svg text{font-family:'Patrick Hand','Mali',cursive}
+</style></head>
+<body>
+<svg id="s" width="1500" height="1110" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+const svg = document.getElementById('s');
+const rc = rough.svg(svg);
+const C = {green:'#2f9e44', purple:'#9c36b5', red:'#e03131', blue:'#1971c2', orange:'#f08c00', black:'#1e1e1e'};
+let seed = 1;
+const opt = (o={}) => Object.assign({roughness:1.1, bowing:1, strokeWidth:2, seed: seed++}, o);
+
+function rr(x,y,w,h,r){return `M${x+r},${y} L${x+w-r},${y} Q${x+w},${y} ${x+w},${y+r} L${x+w},${y+h-r} Q${x+w},${y+h} ${x+w-r},${y+h} L${x+r},${y+h} Q${x},${y+h} ${x},${y+h-r} L${x},${y+r} Q${x},${y} ${x+r},${y} Z`}
+function text(x,y,s,{size=20,color=C.black,anchor='middle',lh=1.25}={}){
+  const lines = s.split('\n');
+  const y0 = y - (lines.length-1)*size*lh/2;
+  lines.forEach((l,i)=>{
+    const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x',x); t.setAttribute('y',y0+i*size*lh); t.setAttribute('fill',color);
+    t.setAttribute('font-size',size); t.setAttribute('text-anchor',anchor); t.setAttribute('dominant-baseline','central');
+    t.textContent=l; svg.appendChild(t);
+  });
+}
+// box centred at (cx, cy)
+function box(cx,cy,w,h,label,color,{size=20,dashed=false,r=14}={}){
+  svg.appendChild(rc.path(rr(cx-w/2,cy-h/2,w,h,r), opt({stroke:color, strokeLineDash: dashed?[10,8]:undefined})));
+  if(label) text(cx,cy,label,{size,color});
+}
+function frame(x,y,w,h,color){ svg.appendChild(rc.path(rr(x,y,w,h,26), opt({stroke:color, strokeWidth:2, strokeLineDash:[12,9]}))); }
+function head(p,q,color){
+  const a=Math.atan2(q[1]-p[1],q[0]-p[0]), L=14, s=0.45;
+  svg.appendChild(rc.linearPath([[q[0]-L*Math.cos(a-s),q[1]-L*Math.sin(a-s)],q,[q[0]-L*Math.cos(a+s),q[1]-L*Math.sin(a+s)]], opt({stroke:color,roughness:0.6})));
+}
+function arrow(pts,color,{dashed=false,curve=false,width=2}={}){
+  const o = opt({stroke:color, strokeWidth:width, strokeLineDash: dashed?[10,8]:undefined});
+  svg.appendChild(curve ? rc.curve(pts,o) : rc.linearPath(pts,o));
+  head(pts[pts.length-2], pts[pts.length-1], color);
+}
+
+// ---------------------------------------------------------------- data
+box(750,45,270,58,'Data Collection',C.green,{size:26});
+box(470,150,250,74,'Class schedules\n22 programs',C.green);
+box(750,150,250,74,'Dorm residents\n(หอใน.xlsx)',C.green);
+box(1030,150,250,74,'OSM road map\n+ real bus stops',C.green);
+arrow([[690,74],[470,111]],C.green,{dashed:true});
+arrow([[750,74],[750,111]],C.green,{dashed:true});
+arrow([[810,74],[1030,111]],C.green,{dashed:true});
+arrow([[470,187],[560,240],[640,262]],C.green,{curve:true,width:3});
+arrow([[750,187],[750,236]],C.green,{width:3});
+arrow([[1030,187],[940,240],[860,262]],C.green,{curve:true,width:3});
+box(750,285,320,96,'Convert into model data\n1,124 students · 4,789 trips\n15 points · road km (Dijkstra)',C.black,{size:19});
+
+// ---------------------------------------------------------------- branches
+arrow([[650,333],[450,342],[300,372]],C.black,{curve:true,width:2.5});
+text(410,290,'before optimization',{size:18,anchor:'end'});
+text(410,314,'score old timetable (late 35%)',{size:15,anchor:'end',color:'#555'});
+arrow([[850,333],[835,355],[790,372]],C.black,{curve:true,width:2.5});
+text(860,358,'after optimization',{size:18,anchor:'start'});
+
+// ---------------------------------------------------------------- simulation
+box(265,400,270,54,'Simulation System',C.purple,{size:24});
+arrow([[265,428],[265,470]],C.purple,{dashed:true});
+frame(28,478,474,580,C.orange);
+frame(58,500,414,392,C.purple);
+const sx=255;
+box(sx,535,300,52,'first-class trips (5 days)',C.purple);
+box(sx,630,300,52,'bus leaves depot every 10 min',C.purple);
+box(sx,725,300,52,'board at dorm stop (cap 35)',C.purple);
+box(sx,820,300,52,'drop at building → late?',C.purple);
+arrow([[sx,562],[sx,602]],C.purple,{dashed:true});
+arrow([[sx,657],[sx,697]],C.purple,{dashed:true});
+arrow([[sx,752],[sx,792]],C.purple,{dashed:true});
+text(sx+20,580,'random seed',{size:15,color:C.purple,anchor:'start'});
+text(sx+20,675,'arrives at dorm',{size:15,color:C.purple,anchor:'start'});
+text(sx+20,770,'full bus → wait next',{size:15,color:C.purple,anchor:'start'});
+arrow([[105,820],[80,740],[90,660],[104,632]],C.purple,{curve:true,dashed:true});
+text(165,920,'late = arrive later than 5 min before class',{size:14,color:C.blue,anchor:'start'});
+arrow([[150,893],[150,946]],C.blue,{dashed:true});
+box(275,990,360,84,'Fitness function\nZ = 0.5·L/N + 0.5·(1 − Dmin/D)',C.blue,{size:21});
+
+// ---------------------------------------------------------------- algorithms
+box(745,410,360,74,'Metaheuristic\nOptimization Algorithms',C.red,{size:24});
+arrow([[928,400],[975,420],[970,470]],C.red,{curve:true,dashed:true});
+frame(540,480,420,460,C.red);
+const ax=670;
+box(ax,535,220,64,'Simulated Annealing\n(SA)',C.red,{size:19});
+box(ax,635,220,64,'Genetic Algorithm\n(GA)',C.red,{size:19});
+box(ax,735,220,64,'Particle Swarm\nOptimization (PSO)',C.red,{size:19});
+box(ax,835,220,64,'Ant Colony\nOptimization (ACO)',C.red,{size:19});
+text(800,640,'each algorithm picks\nonly the stop order\nof 5 routes\n\nscored by the\nsimulation (Z)\n\n2,000 evaluations\nPOP 30 · 10 runs',{size:16,color:C.red,anchor:'start',lh:1.2});
+arrow([[455,990],[500,940],[540,905]],C.blue,{curve:true,dashed:true});
+text(520,985,'Z score',{size:18,color:C.blue,anchor:'start'});
+arrow([[750,940],[740,965],[750,988]],C.red,{curve:true,dashed:true});
+box(750,1035,330,80,'each run → best routes\n+ Z, late %, km/day',C.red,{size:20});
+
+// ---------------------------------------------------------------- evaluation
+box(1150,400,210,54,'Evaluation',C.black,{size:26});
+arrow([[1257,395],[1310,420],[1300,468]],C.black,{curve:true,dashed:true});
+frame(1010,478,290,330,C.black);
+const ex=1155;
+box(ex,520,230,46,'late rate %',C.black,{size:19});
+box(ex,575,230,46,'km per day',C.black,{size:19});
+box(ex,630,230,46,'early > 10 min (report)',C.black,{size:19});
+box(ex,685,230,46,'Friedman · Wilcoxon · Holm',C.black,{size:18});
+box(ex,740,230,46,'λ sweep · POP · params',C.black,{size:19});
+arrow([[915,1035],[985,980],[990,460],[1040,410]],C.black,{curve:true,dashed:true});
+text(1335,600,'vs old\ntimetable',{size:16,color:'#555',anchor:'start'});
+
+// ---------------------------------------------------------------- outputs
+arrow([[1155,808],[1155,858]],C.black,{width:2.5});
+text(1168,834,'best solution (SA)',{size:18,anchor:'start'});
+box(1155,888,250,56,'Outputs',C.green,{size:26});
+arrow([[1280,880],[1360,890],[1380,930]],C.green,{curve:true,dashed:true});
+frame(1005,940,470,150,C.green);
+box(1085,1015,140,100,'timetable\nPDF / XLSX\nper route',C.green,{size:18});
+box(1240,1015,140,100,'route maps\nOSMnx\nnetworkx',C.green,{size:18});
+box(1395,1015,140,100,'report\n& slides',C.green,{size:18});
+document.title='ready';
+</script>
+</body></html>

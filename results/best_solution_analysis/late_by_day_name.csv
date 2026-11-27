@@ -1,0 +1,6 @@
+day_name,trips_per_week,late_per_week,late_rate_%,share_of_all_late_%
+Fri,947.0,31.0,3.27,10.88
+Mon,860.0,66.0,7.67,23.16
+Thu,1013.0,68.0,6.71,23.86
+Tue,990.0,64.0,6.46,22.46
+Wed,979.0,56.0,5.72,19.65
