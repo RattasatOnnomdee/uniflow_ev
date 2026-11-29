@@ -86,8 +86,8 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/uniflow_ev.ipynb -
 ## โครงสร้าง
 
 ```
-data/raw/        ข้อมูลจริง (ตารางเรียน, หอใน.xlsx, ป้ายรถ, ตารางรถเก่า)
-data/stops/      ตึกหอ -> ป้ายรถ, สถานที่ (ทีมกำหนด; ตึก C01 ขึ้นที่ป้าย C2)
+data/raw/        ข้อมูลจริง (ตารางเรียน, หอใน.csv, ป้ายรถ, ตารางรถเก่า routes.json)
+                 และ dorm_stop.csv = ตึกหอ -> ป้ายรถ (ทีมกำหนด; ตึก C01 ขึ้นที่ป้าย C2)
 data/map/        แผนที่ OpenStreetMap (tu_rangsit_drive.graphml = โครงข่ายถนนสำหรับรถ)
 data/clean/      ตารางที่ notebook สร้าง (ขั้นที่ 1–5)
 docs/            เอกสาร รายงาน และรูปป้ายสายรถเก่าใน docs/reference/

@@ -1,19 +1,5 @@
 {
-  "_source": "Official TU Rangsit EV Shuttle Bus route maps (Thammasat Sustainability / life@thammasat rangsit), images in CS403/EV/",
-  "_notes": [
-    "stops: the stop names in the order printed on each route card.",
-    "groups: which stop ids in data/raw/stops.csv can serve each printed name. When a name has several ids (e.g. both sides of a road), scripts/build_routes.py picks the one that fits the direction of travel.",
-    "Routes whose map has arrows (1A, 1B) follow the drawn roads exactly: {\"via\": ...} entries force the road where the shortest path would differ. A via can be a stop id (the bus stops there because it passes it) or a [lat, lon] road point (no stop).",
-    "return_same_way: the map has no arrows - the bus runs START -> END, then returns on the same roads in the other lane (other side of the road) back to START, where it rests.",
-    "Any other stop the bus drives past on the real road is added too: buses stop at every stop they pass.",
-    "Times are weekday service hours; headway_min is the printed 'รถออกทุกๆ' range in minutes.",
-    "return_skip: printed stops a return_same_way route passes on the way back without stopping (no stop on that side).",
-    "return_via_end: road points or stops a return_same_way route must pass on the way back, just before START.",
-    "outbound_only: on a via, the way back of a return_same_way route does not repeat it.",
-    "rest_point: where the bus rests between loops (no passengers). The loop runs START -> ... -> stop opposite START (everyone gets off) -> rest_point -> START.",
-    "All routes: passengers board only for stops ahead in the current loop and get off by the end of the loop (no riding into the next loop).",
-    "baseline_routes: the project's 3-route simulation baseline (2026-11-07), not an official route card. Designed to serve every stop location on campus (a stop or the stop across the road) with no U-turn mid-route; stops may be printed names from groups or plain stop ids. Next bus every 10 minutes."
-  ],
+  "_source": "ป้ายสายรถ EV ทางการ มธ. ศูนย์รังสิต (docs/reference/route_cards/) ทีมพิมพ์ลงไฟล์นี้",
   "groups": {
     "ศูนย์ประชุม": [
       "Convention"
@@ -87,9 +73,7 @@
   },
   "routes": [
     {
-      "id": 1,
       "name": "1A",
-      "color_name": "สายสีแดง",
       "color": "#c62828",
       "start": "07:00",
       "end": "20:50",
@@ -102,8 +86,7 @@
         "ศูนย์ประชุม",
         "สถานีขนส่ง",
         {
-          "via": "SC1",
-          "note": "map: SC road north from สถานีขนส่ง, then west past SC1 to ตลาดวิชา; this is the route card's อาคารเรียนรวมกลุ่มสังคมศาสตร์ stop (SC1 serves the SC building)"
+          "via": "SC1"
         },
         "หอสมุดป๋วยฯ",
         "โรงอาหาร Green Canteen",
@@ -116,9 +99,7 @@
       ]
     },
     {
-      "id": 2,
       "name": "1B",
-      "color_name": "สายสีเหลือง",
       "color": "#d4a017",
       "start": "06:50",
       "end": "20:40",
@@ -137,17 +118,14 @@
         "โรงอาหาร Green Canteen",
         "หอสมุดป๋วยฯ",
         {
-          "via": "SC1_Opp",
-          "note": "map: west on ถนนป๋วย past the Social building, then south past SC1 (other lane); this is the route card's อาคารเรียนรวมกลุ่มสังคมศาสตร์ stop (SC1 serves the SC building)"
+          "via": "SC1_Opp"
         },
         "สถานีขนส่ง",
         "ศูนย์ประชุม"
       ]
     },
     {
-      "id": 3,
       "name": "2",
-      "color_name": "สายสีเขียว",
       "color": "#2e7d32",
       "start": "06:40",
       "end": "20:45",
@@ -156,26 +134,6 @@
         15
       ],
       "return_same_way": true,
-      "return_via_end": [
-        {
-          "via": [
-            14.07031,
-            100.615
-          ],
-          "note": "user: come back west along ถนนป๋วย อึ้งภากรณ์ instead of ถนนประภาศน์ อวยชัย"
-        },
-        {
-          "via": [
-            14.07031,
-            100.6141
-          ],
-          "note": "stay on ถนนป๋วย อึ้งภากรณ์ here, not the service lane beside it"
-        },
-        {
-          "via": "ResearchCenter",
-          "note": "user: after the hospital come back on ถนนป๋วย อึ้งภากรณ์ and stop at ศูนย์วิจัยขั้นสูง before the rest point"
-        }
-      ],
       "stops": [
         "ศูนย์ประชุม",
         {
@@ -183,8 +141,7 @@
             14.06682,
             100.615
           ],
-          "outbound_only": true,
-          "note": "map: leave ศูนย์ประชุม south onto ถนนประภาศน์ อวยชัย, east and north on ถนนธรรมจักร to the hospital (not the car-park service road)"
+          "outbound_only": true
         },
         "รพ.ธรรมศาสตร์ฯ",
         "กลุ่มอาคารสุขศาสตร์",
@@ -195,12 +152,27 @@
         "ป้ายรถโดยสารประจำทาง",
         "ตลาดนัดอินเตอร์โซน",
         "โซนหอพักเอเชียนเกมส์"
+      ],
+      "return_via_end": [
+        {
+          "via": [
+            14.07031,
+            100.615
+          ]
+        },
+        {
+          "via": [
+            14.07031,
+            100.6141
+          ]
+        },
+        {
+          "via": "ResearchCenter"
+        }
       ]
     },
     {
-      "id": 4,
       "name": "3",
-      "color_name": "สายสีม่วง",
       "color": "#6a1b9a",
       "start": "07:00",
       "end": "20:45",
@@ -218,13 +190,10 @@
         "ป้ายรถโดยสารประจำทาง",
         "ตลาดนัดอินเตอร์โซน",
         "โซนหอพักเอเชียนเกมส์"
-      ],
-      "rest_point": "Rest3"
+      ]
     },
     {
-      "id": 5,
       "name": "5",
-      "color_name": "สายสีฟ้า",
       "color": "#1565c0",
       "start": "07:00",
       "end": "18:00",
@@ -242,135 +211,6 @@
         "อุทยานการเรียนรู้ป๋วย 100 ปี",
         "กลุ่มอาคารสุขศาสตร์",
         "รพ.ธรรมศาสตร์ฯ"
-      ]
-    }
-  ],
-  "baseline_routes": [
-    {
-      "id": 1,
-      "name": "1",
-      "label": "วงในตามเข็ม",
-      "color_name": "สายสีแดง",
-      "color": "#c62828",
-      "note": "same roads as official 1A (clockwise inner loop)",
-      "start": "07:00",
-      "end": "21:00",
-      "headway_min": [
-        10,
-        10
-      ],
-      "return_same_way": false,
-      "stops": [
-        "ศูนย์ประชุม",
-        "สถานีขนส่ง",
-        {
-          "via": "SC1",
-          "note": "map: SC road north from สถานีขนส่ง, then west past SC1 to ตลาดวิชา; this is the route card's อาคารเรียนรวมกลุ่มสังคมศาสตร์ stop (SC1 serves the SC building)"
-        },
-        "หอสมุดป๋วยฯ",
-        "โรงอาหาร Green Canteen",
-        "ป้ายรถโดยสารประจำทาง",
-        "ตลาดนัดอินเตอร์โซน",
-        "โซนหอพักเอเชียนเกมส์",
-        "สนามกีฬา",
-        "สถานีขนส่ง",
-        "ศูนย์ประชุม"
-      ]
-    },
-    {
-      "id": 2,
-      "name": "2",
-      "label": "วงในทวนเข็ม",
-      "color_name": "สายสีเหลือง",
-      "color": "#d4a017",
-      "note": "same roads as official 1B (anticlockwise inner loop)",
-      "start": "07:00",
-      "end": "21:00",
-      "headway_min": [
-        10,
-        10
-      ],
-      "return_same_way": false,
-      "stops": [
-        "ศูนย์ประชุม",
-        "สถานีขนส่ง",
-        "สนามกีฬา",
-        "โซนหอพักเอเชียนเกมส์",
-        "ตลาดนัดอินเตอร์โซน",
-        "ป้ายรถโดยสารประจำทาง",
-        "โรงอาหาร Green Canteen",
-        "หอสมุดป๋วยฯ",
-        {
-          "via": "SC1_Opp",
-          "note": "map: west on ถนนป๋วย past the Social building, then south past SC1 (other lane); this is the route card's อาคารเรียนรวมกลุ่มสังคมศาสตร์ stop (SC1 serves the SC building)"
-        },
-        "สถานีขนส่ง",
-        "ศูนย์ประชุม"
-      ]
-    },
-    {
-      "id": 3,
-      "name": "3",
-      "label": "วงนอก",
-      "color_name": "สายสีเขียว",
-      "color": "#2e7d32",
-      "note": "new: hospital, ถนนปรีดี, LSED, SC, ประตูเชียงราก 1, TU Dome, ถนนเอเซี่ยนเกมส์, dorms, back via LC1/LC3/LC4",
-      "start": "07:00",
-      "end": "21:00",
-      "headway_min": [
-        10,
-        10
-      ],
-      "return_same_way": false,
-      "stops": [
-        "ศูนย์ประชุม",
-        {
-          "via": [
-            14.06682,
-            100.615
-          ]
-        },
-        "Hospital",
-        "Health",
-        "Park",
-        "LC4",
-        "LC3_Opp",
-        "Vitthaya",
-        "LSED",
-        "SC2_SC3",
-        "SC1_Opp",
-        "Engineering_Side",
-        "Theater_Opp",
-        "Gate1_Opp",
-        "Dome_Opp",
-        "Dorm_C9_Opp",
-        "Dorm",
-        "Station19",
-        "Lecture",
-        "LC3",
-        "LC4_Opp",
-        "Park_Opp",
-        "Health_Opp",
-        "Hospital",
-        {
-          "via": [
-            14.07031,
-            100.615
-          ],
-          "note": "user: come back west along ถนนป๋วย อึ้งภากรณ์ instead of ถนนประภาศน์ อวยชัย"
-        },
-        {
-          "via": [
-            14.07031,
-            100.6141
-          ],
-          "note": "stay on ถนนป๋วย อึ้งภากรณ์ here, not the service lane beside it"
-        },
-        {
-          "via": "ResearchCenter",
-          "note": "user: after the hospital come back on ถนนป๋วย อึ้งภากรณ์ and stop at ศูนย์วิจัยขั้นสูง before the rest point"
-        },
-        "ศูนย์ประชุม"
       ]
     }
   ]
