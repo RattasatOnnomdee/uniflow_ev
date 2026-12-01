@@ -28,7 +28,7 @@
 | วันที่คิด | จันทร์–ศุกร์ (สายรถและตารางเดินรถเหมือนกันทุกวัน) | คำแนะนำอาจารย์ |
 | คาบที่สนใจ | คาบแรกของแต่ละวันเท่านั้น | ตารางเรียนแต่ละสาขาใน `data/raw/` |
 | ป้ายหอ (5) | Dorm (B03–B08), Dorm_C2 (C01–C03, ป้าย C1 ตัดออกเพราะอยู่ใกล้ C2), Dorm_C5 (C04–C06), Dorm_C9 (C07–C11), Green (E, F, M) | `data/raw/dorm_stop.csv` |
-| ตึกเรียน (9) | LC1, LC2, LC3, LC4, LC5, SC, SC3, LI, EGR 1 ตึก = 1 ป้าย (ป้ายรถที่ใกล้ตึกที่สุด) | ศูนย์กลางตึกจาก `data/map`, ป้ายจาก `data/raw/stops.csv` คู่ตึก–ป้ายอยู่ใน `data/clean/stop_mapping.csv` (LC1 ใช้ป้าย Lecture, SC ใช้ SC1, SC3 ใช้ SC2_SC3, LI ใช้ Social, EGR ใช้ Engineering) |
+| ตึกเรียน (9) | LC1, LC2, LC3, LC4, LC5, SC, SC3, LI, EGR 1 ตึก = 1 ป้าย (ป้ายรถที่ใกล้ตึกที่สุด) | ศูนย์กลางตึกจาก `data/map`, ป้ายจาก `data/raw/stops.csv` คู่ตึก–ป้ายอยู่ในคอลัมน์ `stop_id` ของ `data/clean/points.csv` (LC1 ใช้ป้าย Lecture, SC ใช้ SC1, SC3 ใช้ SC2_SC3, LI ใช้ Social, EGR ใช้ Engineering) |
 | ป้าย LC2, LC5 | ไม่มีป้ายจริง ทีมวางป้ายไว้บนถนนซอยหลังตึก (OSM service road) | ทีมกำหนด 2026-11-24 **ต้องตรวจว่ารถจอดได้จริง** |
 | จุดพักรถ (1) | ศูนย์ประชุม (`Convention`) รถทุกคันออกจากที่นี่และกลับมาจอดที่นี่ | `data/raw/stops.csv` ("ศูนย์ประชุม / จุดพักรถ EV"), ทีมกำหนด 2026-11-23 |
 | จุดทั้งหมด | 5 ป้ายหอ + 9 ตึก + 1 จุดพักรถ = 15 จุด | `data/clean/points.csv` |
@@ -306,8 +306,6 @@ C8 เป็นเงื่อนไขแบบ soft คือไม่ห้�
 **`data/clean/points.csv`**: 15 จุด (type = dorm, building, depot) พร้อมพิกัดตึก lat/lon, ป้ายที่ใช้ (`stop_id`, `stop_lat`, `stop_lon`) และ x/y (เมตร) สำหรับวาดแผนที่ 2 มิติ
 
 **`data/clean/road_distance_km.csv`**: ระยะถนนจากจุดไปจุด (ไม่สมมาตร) ใช้ในแบบจำลอง
-**`data/clean/stop_mapping.csv`**: แต่ละป้ายถูกปักลงถนนเส้นไหน ฝั่งไหน ห่างถนนกี่เมตร
-**`data/clean/distance_km.csv`**: ระยะเส้นตรง (ใช้ในแบบเก่าและการตรวจเทียบเท่านั้น)
 
 สรุปข้อมูล: มีการเดินทางไปคาบแรก (นักศึกษา × วัน) ทั้งหมด 4,792 ครั้ง
 ในจำนวนนี้ 3 ครั้งเป็นคาบที่ตึกปิยชาติ ซึ่งอยู่นอก 9 ตึก จึงไม่นับรวม
@@ -441,7 +439,6 @@ mon…fri ─┐                             ▲
 | `data/clean/students.csv` | `student_id` เช่น `S0001` | `mon`…`fri` → `schedule.subject_id`<br>`stop` → `points.point_id`<br>`dorm` → `dorm_stop.dorm` |
 | `data/clean/points.csv` | `point_id` เช่น `Dorm_C5`, `LC3` | — |
 | `data/clean/road_distance_km.csv` | แถว `point_id` (จาก) × คอลัมน์ `point_id` (ถึง) | ทั้งสองแกน → `points.point_id` |
-| `data/clean/stop_mapping.csv` | `point_id` | `point_id` → `points.point_id` |
 | `data/raw/dorm_stop.csv` | `dorm` เช่น `C04` | `home_stop` → `points.point_id` |
 
 **ตัวอย่างการ join หนึ่งครั้ง:** หาว่านักศึกษา S0001 วันอังคารต้องไปไหน

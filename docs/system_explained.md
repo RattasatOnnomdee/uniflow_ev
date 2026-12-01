@@ -833,7 +833,7 @@ solution = [                       # list ของ 5 สาย
 
 ```python
  1 │ def build(points=None):
- 2 │     """เขียน data/clean/stop_mapping.csv และ road_distance_km.csv → (mapping, ตารางระยะ กม.)"""
+ 2 │     """เขียน data/clean/road_distance_km.csv → (mapping, ตารางระยะ กม.)"""
  3 │     points = pd.read_csv(CLEAN / "points.csv") if points is None else points
  4 │     snaps = point_snaps(points)
  5 │     missing = [p for p, s in snaps.items() if s is None]  # ป้ายที่หาถนนไม่เจอ
@@ -849,9 +849,8 @@ solution = [                       # list ของ 5 สาย
 15 │     ids = list(points["point_id"])
 16 │     km = pd.DataFrame([[rn.dist_m(snaps[a], snaps[b]) / 1000 if a != b else 0.0 for b in ids] for a in ids],  # ระยะถนนทุกคู่ (แถว → คอลัมน์)
 17 │                       index=ids, columns=ids).round(4)
-18 │     mapping.to_csv(CLEAN / "stop_mapping.csv", index=False)
-19 │     km.to_csv(CLEAN / "road_distance_km.csv")
-20 │     return mapping, km
+18 │     km.to_csv(CLEAN / "road_distance_km.csv")
+19 │     return mapping, km
 ```
 
 **อธิบายทีละบรรทัด**
@@ -862,12 +861,12 @@ solution = [                       # list ของ 5 สาย
 - **บรรทัด 4** — ปักทุกจุดลงถนน
 - **บรรทัด 5–7** — ถ้ามีป้ายไหนหาถนนไม่เจอ หยุดโปรแกรมทันทีพร้อมบอกชื่อ (ดีกว่าคำนวณผิดเงียบ ๆ)
 - **บรรทัด 8** — เปิดแผนที่
-- **บรรทัด 9–13** — ทำตาราง 1 แถวต่อจุด: ป้ายอยู่ถนนไหน ฝั่งไหน ห่างถนนกี่เมตร
+- **บรรทัด 9–13** — ทำตาราง 1 แถวต่อจุด: ป้ายอยู่ถนนไหน ฝั่งไหน ห่างถนนกี่เมตร (ไว้แสดงในขั้นที่ 4.3)
 - **บรรทัด 14** — รวมเป็นตาราง
 - **บรรทัด 15** — รายชื่อ 15 จุด
 - **บรรทัด 16–17** — ตาราง 15 × 15: ช่อง (a, b) = `dist_m(a, b) / 1000` เป็นกม. (จุดเดียวกัน = 0)
-- **บรรทัด 18–19** — บันทึกทั้งสองไฟล์
-- **บรรทัด 20** — ส่งออก
+- **บรรทัด 18** — บันทึกตารางระยะลงไฟล์ (ตาราง mapping ไม่บันทึก ใช้แสดงผลอย่างเดียว)
+- **บรรทัด 19** — ส่งออก
 
 ---
 
@@ -3326,10 +3325,9 @@ evaluate(sol)
 | `draw_roads`, `zoom` | วาดถนนทั้งหมดเป็นสีเทา และซูมให้พอดีกับ 15 จุด |
 | `hhmm_half` | แปลงนาทีที่มี .5 เป็นข้อความ เช่น `07:42.5` (ตารางเก่าใช้ความถี่ 17.5 นาที) |
 | `route_road_xy`, `draw_base`, `draw_route` | วาดสายรถเก่าบนแผนที่ |
-| `show_table`, `preview` | แสดงตารางเดินรถใน notebook แบบมีสี |
 | `load_export` | โหลดแผนที่ดีที่สุดจาก `results/` |
 | `routes_info`, `short_name`, `name_of` | สรุปข้อมูลแต่ละสายและตั้งชื่อเล่นของสาย |
-| `map_base`, `route_svg`, `html_route`, `html_duties`, `write_html` | สร้างหน้า HTML ของตารางเดินรถพร้อมแผนที่ SVG |
+| `map_base`, `route_svg`, `html_route`, `html_duties`, `write_html` | สร้างหน้า HTML ชั่วคราว (ต้นฉบับที่ Chrome พิมพ์เป็น PDF) พร้อมแผนที่ SVG |
 | `write_xlsx` | เขียนไฟล์ Excel ของตารางเดินรถ |
 | `export` | รวมทุกอย่าง: ได้ `timetable_print.pdf` (ให้ Chrome พิมพ์จาก HTML) และ `timetable_print.xlsx` |
 | `load`, `main` | วิเคราะห์การกวาด λ (ขั้นที่ 13): ตาราง อันดับ Pareto front knee กราฟ |

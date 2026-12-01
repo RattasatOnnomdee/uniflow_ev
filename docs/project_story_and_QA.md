@@ -51,7 +51,7 @@
 | ตารางเรียน 20 สาขา | ทีมรวบรวมจากเล่มหลักสูตรและตารางเรียน | `data/raw/*_รวมทุกชั้นปี*` |
 | จำนวนนักศึกษาในหอใน แยกคณะและตึกหอ | ข้อมูลจริง | `data/raw/หอใน.csv` |
 | ตำแหน่งป้ายรถ | ทีมดูจากแอป ViaBus แล้วปักบน Google Maps และตั้งชื่อเอง | `data/raw/stops.csv` |
-| ตำแหน่งตึก | จุดกึ่งกลางของรูปตึกใน OpenStreetMap แล้วจับคู่กับป้ายที่ใกล้ที่สุด | `data/map/`, `data/clean/stop_mapping.csv` |
+| ตำแหน่งตึก | จุดกึ่งกลางของรูปตึกใน OpenStreetMap แล้วจับคู่กับป้ายที่ใกล้ที่สุด | `data/map/`, `data/clean/points.csv` (คอลัมน์ `stop_id`) |
 | โครงข่ายถนน | ถนนสำหรับรถยนต์ใน OpenStreetMap | `data/map/tu_rangsit_drive.graphml` |
 | ตารางรถเก่า 5 สาย | ป้ายสายรถทางการของมหาวิทยาลัย | `docs/reference/route_cards/`, `data/raw/routes.json` |
 
@@ -70,7 +70,7 @@
 ไม่มี database จริง ใช้ไฟล์ CSV เป็นตาราง แล้ว join ด้วย pandas
 
 ```
-students.csv ──(mon…fri)──▶ schedule.csv ──(building)──▶ points.csv ◀── distance_km.csv
+students.csv ──(mon…fri)──▶ schedule.csv ──(building)──▶ points.csv ◀── road_distance_km.csv
      │ PK: student_id            PK: subject_id               PK: point_id
      └──(stop)───────────────────────────────────────────────────┘
 ```
@@ -413,7 +413,7 @@ Green มี 3 สาย เพราะเป็นหอที่คนขึ�
 
 **B5. ตำแหน่งตึกและป้ายของตึกมาจากไหน**
 ตึก 8 ตึกใช้จุดกึ่งกลางของรูปตึกใน OpenStreetMap ส่วน LI ไม่มีในแผนที่ จึงใช้ตำแหน่งป้าย Social แทน
-แต่ละตึกใช้ป้ายรถที่ใกล้ที่สุดเป็นจุดขึ้นลง (`data/clean/stop_mapping.csv`) LC2 และ LC5 ไม่มีป้ายจริง ทีมวางป้ายไว้บนถนนซอยหลังตึก
+แต่ละตึกใช้ป้ายรถที่ใกล้ที่สุดเป็นจุดขึ้นลง (คอลัมน์ `stop_id` ใน `data/clean/points.csv`) LC2 และ LC5 ไม่มีป้ายจริง ทีมวางป้ายไว้บนถนนซอยหลังตึก
 
 **B6. ทำไมใช้แค่เทอม 1**
 ตารางเรียนแต่ละเทอมต่างกัน ต้องเลือกเทอมใดเทอมหนึ่งให้ข้อมูลสอดคล้องกัน (AI เสนอ / ทีมยืนยัน)
