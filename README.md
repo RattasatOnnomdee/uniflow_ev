@@ -33,7 +33,7 @@
    - **L/N** = สัดส่วนเที่ยวที่ไปถึงตึกช้า
    - **1 − D_min/D** = ระยะที่รถวิ่งต่อวันเกินขอบล่าง D_min = 1,062.72 กม. (ค่านี้คำนวณจากข้อมูลก่อนค้นหา)
    - ทั้งสองพจน์ไม่มีหน่วย อยู่ในช่วง 0–1 การถึงก่อนเรียนเกิน 10 นาทีรายงานแยก
-   - เงื่อนไขทั้งหมด (C1–C12) เขียนเป็นสมการไว้ใน `docs/mathematical_model.md`
+   - เงื่อนไขทั้งหมด (C1–C12) ตรวจในโค้ดของ notebook (เช่น ฟังก์ชัน `route_feasible` และตัวจำลองในขั้นที่ 10)
 5. **เปรียบเทียบอัลกอริทึมอย่างยุติธรรม:**
    - งบเท่ากัน ประเมินได้ 2,000 คำตอบต่อการรัน และใช้ประชากร 30 เท่ากัน
    - รันอัลกอริทึมละ 10 ครั้ง (seed 0–9) แล้วทดสอบด้วย Friedman และ Wilcoxon + Holm
@@ -180,32 +180,55 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/uniflow_ev.ipynb -
 
 | ไฟล์ | เนื้อหา |
 |---|---|
-| `docs/project_story_and_QA.md` | เล่าทั้งโครงงานแบบเข้าใจง่าย พร้อมชุดคำถามกรรมการและความรู้ CS ที่เกี่ยวข้อง |
-| `docs/problem_definition.md` | นิยามปัญหา สมการ constraints ที่มาของทุกตัวเลข และผลการทดลอง |
-| `docs/mathematical_model.md` | แบบจำลองทางคณิตศาสตร์: เซต, ตัวแปร, objective, constraint C1–C12, seed, พารามิเตอร์ และผลทดสอบความไว |
-| `docs/fitness_function_analysis.md` | วิธีเลือกน้ำหนัก λ และผลการกวาด λ |
-| `docs/report/` | รายงาน (Word + PDF) และรูปประกอบ |
+| `README.md` | ภาพรวมโครงงาน ผลลัพธ์หลัก และวิธีติดตั้ง (ไฟล์นี้) |
 | `notebooks/uniflow_ev.ipynb` | โค้ดและผลทุกขั้น: ข้อมูล 1–6, ตารางเก่า 7–9, ตัวจำลอง 10, อัลกอริทึม 11, ผลหลัก 12, λ 13, ความไว 14–15, รูปรายงาน 16, วิธีรันซ้ำ 17 |
+| `notebooks/demo.ipynb` | ชุดสาธิตประมาณ 10 นาที ดึงโค้ดจาก `uniflow_ev.ipynb` มารันตามลำดับ (ข้อมูล → ตัวจำลอง → รัน 4 อัลกอริทึมสด → ผลและตารางเดินรถ) |
+| `results/experiment_depot_routing_only/timetables/` | ตารางเดินรถพร้อมใช้ (PDF / Excel) |
 
 ผลของแบบที่ทดลองก่อนหน้า (A, B, C, D รอบแรก, v1–v3) และโค้ดของแบบเหล่านั้น อยู่ใน commit `d7b8424`
 ผลของแบบเส้นตรง × 1.35 (ก่อน 2026-11-24) อยู่ใน commit `02027cc` โค้ดรุ่นที่แยกเป็นไฟล์ `scripts/*.py` อยู่ใน commit `2d04f6d`
 
-## โครงสร้าง
+## โครงสร้างโฟลเดอร์
 
 ```
-data/raw/        ข้อมูลจริง (ตารางเรียน, หอใน.csv, ป้ายรถ, ตารางรถเก่า routes.json)
-                 และ dorm_stop.csv = ตึกหอ -> ป้ายรถ (ทีมกำหนด; ตึก C01 ขึ้นที่ป้าย C2)
-data/map/        แผนที่ OpenStreetMap (tu_rangsit_drive.graphml = โครงข่ายถนนสำหรับรถ)
-data/clean/      ตารางที่ notebook สร้าง (ขั้นที่ 1–5)
-docs/            เอกสาร รายงาน และรูปป้ายสายรถเก่าใน docs/reference/
-notebooks/uniflow_ev.ipynb   โค้ดทั้งหมด
-results/
-  experiment_depot_routing_only/   ผลการทดลองหลัก: runs.csv, best.json, histories.csv, archive.csv, stats_*.csv
-                                   timetables/<ALGO>/timetable_print.pdf / .xlsx = ตารางเดินรถพร้อมใช้ของแต่ละอัลกอริทึม
-                                   (คำตอบที่ดีที่สุดรวมคือของ SA)
-  weight_sweep/                    ผลกวาด λ1 = 0.1–0.9, กราฟ Pareto
-  pop_sensitivity/, param_sensitivity/   ผลทดสอบความไว
-  road_network_validation/         ผลตรวจระยะถนนเทียบเส้นตรง (2026-11-24)
+uniflow-ev/
+├── README.md                     
+├── requirements.txt              รายชื่อไลบรารีและเวอร์ชันที่ต้องติดตั้ง
+├── notebooks/
+│   ├── uniflow_ev.ipynb          โค้ดทั้งหมดของโครงงาน (ขั้นที่ 0–17)
+│   └── demo.ipynb                ชุดสาธิต ~10 นาที (เรียกโค้ดจาก uniflow_ev.ipynb)
+├── docs/report/figures/          (สร้างขึ้นเองตอนรัน notebook ขั้นที่ 16) รูปประกอบรายงาน 5 รูป
+├── data/
+│   ├── raw/                      ข้อมูลจริง (ไม่ถูกแก้ไขโดยโค้ด)
+│   │   ├── <สาขา>_...csv         ตารางเรียน 20 สาขาของคณะวิทยาศาสตร์ฯ
+│   │   ├── หอใน.csv              จำนวนนักศึกษาจริงต่อตึกหอ
+│   │   ├── dorm_stop.csv         ตึกหอ → ป้ายรถที่ใช้ขึ้น (ทีมกำหนด; ตึก C01 ขึ้นที่ป้าย C2)
+│   │   ├── stops.csv             ป้ายรถทั้งหมดพร้อมพิกัด (lat, lon)
+│   │   ├── bus.csv               ความจุรถ (35 คน) และความเร็วของรถ
+│   │   └── routes.json           เส้นทาง 5 สายของระบบรถเดิม (พิมพ์จากป้ายสายรถทางการ)
+│   ├── route_cards/              รูปป้ายสายรถเดิมทั้ง 5 สาย (ใช้นับรอบรถตารางเก่า ขั้นที่ 7)
+│   ├── map/
+│   │   ├── tu_rangsit_roads.osm         แผนที่ OpenStreetMap ของวิทยาเขต
+│   │   └── tu_rangsit_drive.graphml     โครงข่ายถนนสำหรับรถ (ใช้คำนวณระยะทาง)
+│   └── clean/                    ตารางที่ notebook สร้าง (ขั้นที่ 1–5)
+│       ├── schedule.csv          คาบแรกของแต่ละวันต่อวิชา (ขั้นที่ 2)
+│       ├── students.csv          นักศึกษาจำลอง 1,124 คน (ขั้นที่ 3)
+│       ├── points.csv            15 จุด: ป้ายหอ 5 + ตึกเรียน 9 + จุดพักรถ (ขั้นที่ 4)
+│       └── road_distance_km.csv  ระยะทางตามถนนระหว่างทุกคู่จุด (ขั้นที่ 4)
+└── results/
+    ├── experiment_depot_routing_only/   ผลการทดลองหลัก (λ = 0.5, 4 อัลกอริทึม × 10 seed)
+    │   ├── runs.csv, best.json          ผลทุกการรันและคำตอบที่ดีที่สุดของแต่ละอัลกอริทึม
+    │   ├── histories.csv, archive.csv   ค่าระหว่างค้นหา (กราฟการลู่เข้า) และคำตอบที่เก็บไว้
+    │   ├── stats_friedman.csv, stats_pairs.csv   ผลทดสอบสถิติ Friedman และ Wilcoxon + Holm
+    │   └── timetables/
+    │       ├── SA/, GA/, PSO/, ACO/     timetable_print.pdf / .xlsx ตารางเดินรถของแต่ละอัลกอริทึม
+    │       └── BEST/                    ตารางเดินรถของคำตอบที่ดีที่สุดรวม (SA seed 6)
+    ├── weight_sweep/                    กวาดน้ำหนัก λ1 = 0.1–0.9 (lambda_0.1/ … lambda_0.9/) + กราฟ Pareto
+    ├── pop_sensitivity/                 ทดสอบความไวของขนาดประชากร 20 / 30 / 50
+    ├── param_sensitivity/               ทดสอบความไวของพารามิเตอร์แต่ละอัลกอริทึม
+    ├── road_network_validation/         ตรวจระยะถนนเทียบแบบเส้นตรงเดิม (previous_model/)
+    ├── best_solution_analysis/          วิเคราะห์คำตอบที่ดีที่สุด: คนสายแยกตามหอ ตึก วัน เวลา และโหลดรถ
+    └── demo_live/                       ผลอ้างอิงสำหรับเทียบตอนรันสดใน demo.ipynb
 ```
 
 ## ต้องใช้
