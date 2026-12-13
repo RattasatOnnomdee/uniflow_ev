@@ -4,6 +4,13 @@
 
 โครงงานพิเศษ สาขาวิทยาการคอมพิวเตอร์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยธรรมศาสตร์
 
+## ผู้จัดทำ
+
+| ผู้จัดทำ | หน้าที่ |
+|---|---|
+| **รัฐศาสตร์** | ออกแบบระบบ และดูแลจัดการระบบทั้งหมดที่เกี่ยวข้องกับโครงงาน |
+| **นนทพัทธ์** | จัดเตรียมข้อมูล ค้นหาข้อมูล และช่วยจัดทำเอกสาร |
+
 ## ปัญหา
 
 - **รถช่วงเช้าไม่พอ:** รถ EV ในมหาวิทยาลัยมี 5 สาย ปล่อยรถทีละคันทุก 10–20 นาที วิ่งวนทั้งวิทยาเขต แต่ก่อนคาบแรกนักศึกษาจำนวนมากต้องถึงตึกในช่วงเดียวกัน เช่น ก่อนคาบ 09:30 วันจันทร์มี 565 คน รถจึงเต็มและนักศึกษาไปสาย
@@ -56,18 +63,118 @@
 - ความเร็วคงที่ และยังไม่มีข้อห้ามเลี้ยว
 - ตารางรถเก่ารับนักศึกษาทุกคณะตลอดวัน การเปรียบเทียบจึงหมายถึงการเดินทางไปคาบแรกของคณะวิทย์เท่านั้น
 
-## เริ่มที่ไหน
+## วิธีติดตั้งและใช้งาน (ทีละขั้น สำหรับคนที่ไม่เคยใช้มาก่อน)
 
-**โค้ดทั้งหมดอยู่ใน `notebooks/uniflow_ev.ipynb` ไฟล์เดียว** เรียงตามลำดับการทำงาน (ขั้นที่ 0–17) 1 ฟังก์ชันต่อ 1 เซลล์ พร้อมคำอธิบายภาษาไทย
+**โค้ดทั้งหมดอยู่ใน `notebooks/uniflow_ev.ipynb` ไฟล์เดียว** เรียงตามลำดับการทำงาน (ขั้นที่ 0–17) 1 ฟังก์ชันต่อ 1 เซลล์ พร้อมคำอธิบายภาษาไทย ข้อมูลและแผนที่ทั้งหมดอยู่ในโปรเจกต์แล้ว **ไม่ต้องโหลดข้อมูลเพิ่มและไม่ต้องต่ออินเทอร์เน็ตตอนรัน** (ต้องใช้อินเทอร์เน็ตแค่ตอน clone และติดตั้งไลบรารี)
 
-- **อ่านและรันดูผล:** เปิด notebook แล้ว Run All (ค่าเริ่มต้น `RUN_EXPERIMENTS = False` โหลดผลที่รันไว้แล้วจาก `results/` ใช้เวลาประมาณ 10–12 นาที)
-- **รันการทดลองใหม่ทั้งหมด:** ตั้ง `RUN_EXPERIMENTS = True` ในขั้นที่ 0 แล้ว Run All (ประมาณ 4–4.5 ชั่วโมง รันหลาย process พร้อมกัน) หรือ
+### ขั้นที่ 1: เตรียมเครื่อง
+
+| สิ่งที่ต้องมี | รายละเอียด |
+|---|---|
+| ระบบปฏิบัติการ | **macOS หรือ Linux** (Windows ให้ใช้ [WSL](https://learn.microsoft.com/th-th/windows/wsl/install) เพราะโค้ดรันหลาย process แบบ `fork` ซึ่ง Windows ไม่รองรับ) |
+| Python | เวอร์ชัน **3.10 ขึ้นไป** (ทดสอบกับ 3.13) ดาวน์โหลดที่ [python.org](https://www.python.org/downloads/) |
+| Git | ดาวน์โหลดที่ [git-scm.com](https://git-scm.com/downloads) (macOS มีให้แล้ว ถ้ายังไม่มี ระบบจะถามให้ติดตั้งเองตอนพิมพ์ `git` ครั้งแรก) |
+| พื้นที่ว่าง | ประมาณ 1 GB (โปรเจกต์ ~350 MB + ไลบรารี) |
+
+เปิดโปรแกรม **Terminal** (macOS: กด `Cmd + Space` พิมพ์ Terminal แล้ว Enter) แล้วเช็กว่ามีครบ:
+
+```bash
+python3 --version
+```
+
+```bash
+git --version
+```
+
+ถ้าขึ้นเลขเวอร์ชัน เช่น `Python 3.13.5` และ `git version 2.x` แสดงว่าพร้อมแล้ว
+
+### ขั้นที่ 2: ดาวน์โหลดโปรเจกต์ (clone)
+
+เลือกโฟลเดอร์ที่จะเก็บโปรเจกต์ เช่น Desktop แล้ว clone ลงมา:
+
+```bash
+cd ~/Desktop
+```
+
+```bash
+git clone https://github.com/RattasatOnnomdee/uniflow-ev.git
+```
+
+```bash
+cd uniflow-ev
+```
+
+จะได้โฟลเดอร์ `uniflow-ev` ที่มี `data/`, `notebooks/`, `results/` และไฟล์นี้อยู่ข้างใน
+
+> ไม่มี Git? กดปุ่มเขียว **Code → Download ZIP** บนหน้า GitHub แล้วแตกไฟล์ จากนั้น `cd` เข้าไปในโฟลเดอร์ที่แตกออกมาแทน
+
+### ขั้นที่ 3: สร้าง virtual environment (แยกไลบรารีของโปรเจกต์นี้ไว้ ไม่ปนกับเครื่อง)
+
+ทำในโฟลเดอร์ `uniflow-ev`:
+
+```bash
+python3 -m venv .venv
+```
+
+```bash
+source .venv/bin/activate
+```
+
+ถ้าสำเร็จ จะเห็น `(.venv)` นำหน้าบรรทัดใน Terminal **ทุกครั้งที่เปิด Terminal ใหม่ต้องพิมพ์ `source .venv/bin/activate` อีกครั้ง** (ต้องอยู่ในโฟลเดอร์ `uniflow-ev`)
+
+### ขั้นที่ 4: ติดตั้งไลบรารี
+
+```bash
+pip install --upgrade pip
+```
+
+```bash
+pip install -r requirements.txt
+```
+
+ใช้เวลาประมาณ 2–5 นาที ไลบรารีที่ติดตั้งคือ pandas, numpy, scipy, matplotlib, openpyxl, osmnx, networkx, shapely, pyproj และ jupyter
+
+### ขั้นที่ 5: เปิด notebook
+
+```bash
+jupyter notebook notebooks/uniflow_ev.ipynb
+```
+
+เบราว์เซอร์จะเปิดหน้า notebook ขึ้นมาเอง (ถ้าไม่เปิด ให้ copy ลิงก์ `http://localhost:8888/...` ที่ขึ้นใน Terminal ไปวางในเบราว์เซอร์) **อย่าปิด Terminal ระหว่างใช้งาน**
+
+> ใช้ VS Code ก็ได้: ติดตั้งส่วนขยาย Python และ Jupyter เปิดไฟล์ `notebooks/uniflow_ev.ipynb` แล้วเลือก kernel เป็น `.venv` ที่มุมขวาบน
+
+### ขั้นที่ 6: รันดูผล
+
+ในหน้า notebook กดเมนู **Run → Run All Cells** (VS Code: ปุ่ม **Run All** ด้านบน)
+
+- ค่าเริ่มต้นคือ `RUN_EXPERIMENTS = False` (อยู่ในขั้นที่ 0) notebook จะ**โหลดผลที่รันไว้แล้ว**จาก `results/` มาแสดง ใช้เวลาประมาณ **10–12 นาที**
+- แต่ละขั้นจะพิมพ์บรรทัด `▶ ขั้นที่ ...` บอกความคืบหน้า ตาราง กราฟ และแผนที่จะแสดงใต้เซลล์
+- ตารางเดินรถพร้อมใช้ (PDF / Excel) อยู่ที่ `results/experiment_depot_routing_only/timetables/<ALGO>/`
+
+### ขั้นที่ 7 (ไม่บังคับ): รันการทดลองใหม่ทั้งหมด
+
+ถ้าต้องการรันอัลกอริทึมทั้ง 4 ตัวใหม่ตั้งแต่ต้น ให้แก้ในเซลล์ขั้นที่ 0 เป็น `RUN_EXPERIMENTS = True` แล้ว Run All
+**ใช้เวลาประมาณ 4–4.5 ชั่วโมง** (ใช้ทุก core ของเครื่อง ยกเว้น 1 core) และ**ผลใหม่จะเขียนทับผลเดิมใน `results/`**
+
+หรือรันผ่าน Terminal โดยไม่ต้องเปิดหน้า notebook ค้างไว้:
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace notebooks/uniflow_ev.ipynb --ExecutePreprocessor.timeout=-1
 ```
 
-- **แก้โค้ด:** แก้ใน notebook แล้วรันตั้งแต่เซลล์ที่แก้ลงไป
+**แก้โค้ด:** แก้ใน notebook แล้วรันตั้งแต่เซลล์ที่แก้ลงไป (หรือ Run All ใหม่)
+
+### ปัญหาที่พบบ่อย
+
+| อาการ | วิธีแก้ |
+|---|---|
+| `command not found: python3` | ยังไม่ได้ติดตั้ง Python ดูขั้นที่ 1 |
+| `ModuleNotFoundError: No module named ...` | ลืม `source .venv/bin/activate` ก่อนเปิด jupyter หรือยังไม่ได้ทำขั้นที่ 4 (ใน VS Code ให้เช็กว่าเลือก kernel `.venv`) |
+| `FileNotFoundError` หาไฟล์ใน `data/` ไม่เจอ | ต้องเปิด notebook จากในโฟลเดอร์ `uniflow-ev` หรือ `uniflow-ev/notebooks` เท่านั้น |
+| ติดตั้ง osmnx / shapely / pyproj ไม่ผ่าน | อัปเดต pip ก่อน (`pip install --upgrade pip`) แล้วลองใหม่ ถ้ายังไม่ได้ ลองใช้ Python 3.11–3.13 |
+| ขึ้น error เกี่ยวกับ `fork` บน Windows | ใช้ WSL (ดูขั้นที่ 1) |
+| ปิด Terminal ไปแล้ว อยากเปิดใหม่ | `cd ~/Desktop/uniflow-ev` → `source .venv/bin/activate` → `jupyter notebook notebooks/uniflow_ev.ipynb` |
 
 ## อ่านอะไรก่อน
 
@@ -103,4 +210,4 @@ results/
 
 ## ต้องใช้
 
-Python 3 กับ pandas, numpy, scipy, matplotlib, openpyxl และ osmnx, networkx, shapely, pyproj (สำหรับโครงข่ายถนน) และ jupyter
+Python 3.10+ กับไลบรารีใน `requirements.txt`: pandas, numpy, scipy, matplotlib, openpyxl และ osmnx, networkx, shapely, pyproj (สำหรับโครงข่ายถนน) และ jupyter (วิธีติดตั้งดูหัวข้อ "วิธีติดตั้งและใช้งาน")
