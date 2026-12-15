@@ -197,7 +197,10 @@ uniflow-ev/
 ├── notebooks/
 │   ├── uniflow_ev.ipynb          โค้ดทั้งหมดของโครงงาน (ขั้นที่ 0–17)
 │   └── demo.ipynb                ชุดสาธิต ~10 นาที (เรียกโค้ดจาก uniflow_ev.ipynb)
-├── docs/report/figures/          (สร้างขึ้นเองตอนรัน notebook ขั้นที่ 16) รูปประกอบรายงาน 5 รูป
+├── final_reports
+│   ├── 69-1_CS403_68-2_29_pps-r2.pdf
+│   └── 69-1_CS403_68-2_29_pps-r2_abstract_th.txt
+│   └── 69-1_CS403_68-2_29_pps-r2_abstract_en.txt
 ├── data/
 │   ├── raw/                      ข้อมูลจริง (ไม่ถูกแก้ไขโดยโค้ด)
 │   │   ├── <สาขา>_...csv         ตารางเรียน 20 สาขาของคณะวิทยาศาสตร์ฯ

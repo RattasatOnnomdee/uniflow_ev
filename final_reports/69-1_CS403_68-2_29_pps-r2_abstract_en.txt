@@ -1,0 +1,31 @@
+ABSTRACT 
+ 
+Thammasat University, Rangsit Campus, operates electric vehicle (EV) 
+shuttle buses on several routes. Before the first class of the day, many students 
+need to reach their buildings within the same short window, while the existing 
+timetable dispatches one bus at a fixed headway, so buses fill up and students arrive 
+late. This project develops a data-driven routing algorithm that uses class timetables 
+as its main input. The case study covers 1,124 Faculty of Science and Technology 
+students living in on-campus dormitories, who make 4,789 first-class trips per week. 
+The model has 5 dormitory stops, 9 class buildings and 1 depot, 
+connected by road-network distances from OpenStreetMap. Thirty buses are split 
+into 5 routes of 6 buses that leave the depot every 10 minutes from 07:30 to 16:20. 
+The algorithms choose only the stop sequence of each route. Each candidate is 
+evaluated with a Sequential Random simulation and an objective with two unitless 
+terms in [0, 1]: the share of late trips and the excess daily distance over a lower 
+bound computed from the data. Simulated Annealing (SA), Genetic Algorithm (GA), 
+Particle Swarm Optimization (PSO) and Ant Colony Optimization (ACO) are compared 
+under the same budget of 2,000 evaluations and the same population size of 30, 
+with 10 runs per algorithm, using the Friedman test and Wilcoxon signed-rank tests 
+with Holm correction. 
+SA performed significantly best (mean objective 0.234), with 5.8% late 
+trips against 35.0% for the old timetable under the same simulation rules, but it 
+drives 1,808 km per day, about 22% more than the old timetable (1,485 km per day). 
+The ranking is SA > ACO ≳ GA > PSO, and SA ranks first at every objective weight 
+tested (λ1 = 0.1–0.9), every population size (20, 30, 50) and every parameter setting 
+tested. Demand-aware routes, combined with releasing extra buses on busy 
+departures, let far more students arrive on time without adding buses, at the cost of 
+more distance, a trade-off that the objective weights control. 
+
+Keywords: bus routing, metaheuristic algorithms, simulation, campus EV shuttle, class 
+timetable 
