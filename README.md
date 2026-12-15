@@ -101,16 +101,16 @@ git clone https://github.com/ComSciThammasatU-CSAR/2569-1-cs403-final-submission
 ```
 
 ```bash
-cd uniflow-ev
+cd uniflow_ev
 ```
 
-จะได้โฟลเดอร์ `uniflow-ev` ที่มี `data/`, `notebooks/`, `results/` และไฟล์นี้อยู่ข้างใน
+จะได้โฟลเดอร์ `uniflow_ev` ที่มี `data/`, `notebooks/`, `results/` และไฟล์นี้อยู่ข้างใน
 
 > ไม่มี Git? กดปุ่มเขียว **Code → Download ZIP** บนหน้า GitHub แล้วแตกไฟล์ จากนั้น `cd` เข้าไปในโฟลเดอร์ที่แตกออกมาแทน
 
 ### ขั้นที่ 3: สร้าง virtual environment (แยกไลบรารีของโปรเจกต์นี้ไว้ ไม่ปนกับเครื่อง)
 
-ทำในโฟลเดอร์ `uniflow-ev`:
+ทำในโฟลเดอร์ `uniflow_ev`:
 
 ```bash
 python3 -m venv .venv
@@ -120,7 +120,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-ถ้าสำเร็จ จะเห็น `(.venv)` นำหน้าบรรทัดใน Terminal **ทุกครั้งที่เปิด Terminal ใหม่ต้องพิมพ์ `source .venv/bin/activate` อีกครั้ง** (ต้องอยู่ในโฟลเดอร์ `uniflow-ev`)
+ถ้าสำเร็จ จะเห็น `(.venv)` นำหน้าบรรทัดใน Terminal **ทุกครั้งที่เปิด Terminal ใหม่ต้องพิมพ์ `source .venv/bin/activate` อีกครั้ง** (ต้องอยู่ในโฟลเดอร์ `uniflow_ev`)
 
 ### ขั้นที่ 4: ติดตั้งไลบรารี
 
@@ -171,10 +171,10 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/uniflow_ev.ipynb -
 |---|---|
 | `command not found: python3` | ยังไม่ได้ติดตั้ง Python ดูขั้นที่ 1 |
 | `ModuleNotFoundError: No module named ...` | ลืม `source .venv/bin/activate` ก่อนเปิด jupyter หรือยังไม่ได้ทำขั้นที่ 4 (ใน VS Code ให้เช็กว่าเลือก kernel `.venv`) |
-| `FileNotFoundError` หาไฟล์ใน `data/` ไม่เจอ | ต้องเปิด notebook จากในโฟลเดอร์ `uniflow-ev` หรือ `uniflow-ev/notebooks` เท่านั้น |
+| `FileNotFoundError` หาไฟล์ใน `data/` ไม่เจอ | ต้องเปิด notebook จากในโฟลเดอร์ `uniflow_ev` หรือ `uniflow_ev/notebooks` เท่านั้น |
 | ติดตั้ง osmnx / shapely / pyproj ไม่ผ่าน | อัปเดต pip ก่อน (`pip install --upgrade pip`) แล้วลองใหม่ ถ้ายังไม่ได้ ลองใช้ Python 3.11–3.13 |
 | ขึ้น error เกี่ยวกับ `fork` บน Windows | ใช้ WSL (ดูขั้นที่ 1) |
-| ปิด Terminal ไปแล้ว อยากเปิดใหม่ | `cd ~/Desktop/uniflow-ev` → `source .venv/bin/activate` → `jupyter notebook notebooks/uniflow_ev.ipynb` |
+| ปิด Terminal ไปแล้ว อยากเปิดใหม่ | `cd ~/Desktop/uniflow_ev` → `source .venv/bin/activate` → `jupyter notebook notebooks/uniflow_ev.ipynb` |
 
 ## อ่านอะไรก่อน
 
@@ -191,7 +191,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/uniflow_ev.ipynb -
 ## โครงสร้างโฟลเดอร์
 
 ```
-uniflow-ev/
+uniflow_ev/
 ├── README.md                     
 ├── requirements.txt              รายชื่อไลบรารีและเวอร์ชันที่ต้องติดตั้ง
 ├── notebooks/
