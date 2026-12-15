@@ -97,7 +97,7 @@ cd ~/Desktop
 ```
 
 ```bash
-git clone https://github.com/ComSciThammasatU-CSAR/2569-1-cs403-final-submission-68-2_29_pps-r2.git
+git clone https://github.com/ComSciThammasatU-CSAR/2569-1-cs403-final-submission-68-2_29_pps-r2.git uniflow_ev
 ```
 
 ```bash
