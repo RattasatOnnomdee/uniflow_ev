@@ -72,9 +72,9 @@
 | สิ่งที่ต้องมี | รายละเอียด |
 |---|---|
 | ระบบปฏิบัติการ | **macOS หรือ Linux** (Windows ให้ใช้ [WSL](https://learn.microsoft.com/th-th/windows/wsl/install) เพราะโค้ดรันหลาย process แบบ `fork` ซึ่ง Windows ไม่รองรับ) |
-| Python | เวอร์ชัน **3.10 ขึ้นไป** (ทดสอบกับ 3.13) ดาวน์โหลดที่ [python.org](https://www.python.org/downloads/) |
+| Python | เวอร์ชัน **3.11 ขึ้นไป** (ทดสอบกับ 3.13) ดาวน์โหลดที่ [python.org](https://www.python.org/downloads/) |
 | Git | ดาวน์โหลดที่ [git-scm.com](https://git-scm.com/downloads) (macOS มีให้แล้ว ถ้ายังไม่มี ระบบจะถามให้ติดตั้งเองตอนพิมพ์ `git` ครั้งแรก) |
-| พื้นที่ว่าง | ประมาณ 1 GB (โปรเจกต์ ~350 MB + ไลบรารี) |
+| พื้นที่ว่าง | ประมาณ 1.5 GB (โปรเจกต์ ~600 MB + ไลบรารี) |
 
 เปิดโปรแกรม **Terminal** (macOS: กด `Cmd + Space` พิมพ์ Terminal แล้ว Enter) แล้วเช็กว่ามีครบ:
 
@@ -201,7 +201,7 @@ uniflow_ev/
 │   └── 69-1_CS403_68-2_29_pps-r2_demo_link.txt
 ├── final_reports
 │   ├── 69-1_CS403_68-2_29_pps-r2.pdf
-│   └── 69-1_CS403_68-2_29_pps-r2_abstract_th.txt
+│   ├── 69-1_CS403_68-2_29_pps-r2_abstract_th.txt
 │   └── 69-1_CS403_68-2_29_pps-r2_abstract_en.txt
 ├── data/
 │   ├── raw/                      ข้อมูลจริง (ไม่ถูกแก้ไขโดยโค้ด)
@@ -238,4 +238,4 @@ uniflow_ev/
 
 ## ต้องใช้
 
-Python 3.10+ กับไลบรารีใน `requirements.txt`: pandas, numpy, scipy, matplotlib, openpyxl และ osmnx, networkx, shapely, pyproj (สำหรับโครงข่ายถนน) และ jupyter (วิธีติดตั้งดูหัวข้อ "วิธีติดตั้งและใช้งาน")
+Python 3.11+ กับไลบรารีใน `requirements.txt`: pandas, numpy, scipy, matplotlib, openpyxl และ osmnx, networkx, shapely, pyproj (สำหรับโครงข่ายถนน) และ jupyter (วิธีติดตั้งดูหัวข้อ "วิธีติดตั้งและใช้งาน")
